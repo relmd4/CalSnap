@@ -76,10 +76,10 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-          mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/CalSnap-v1.7.apk
+          mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/CalSnap-v1.8.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CalSnap-v1.7
-          path: android/app/build/outputs/apk/debug/CalSnap-v1.7.apk
+          name: CalSnap-v1.8
+          path: android/app/build/outputs/apk/debug/CalSnap-v1.8.apk
