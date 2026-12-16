@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>مساري الصحي — v1.5</title>
+<title>CalSnap — v1.6</title>
 <meta name="theme-color" content="#0f172a" />
 <link rel="manifest" href="manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -795,9 +795,10 @@ body {
   <header class="topbar">
     <button class="icon-circle" id="openSettingsBtn" title="الإعدادات">⚙️</button>
     <button class="date-pill" id="datePillBtn">
-      <span>📅</span>
+      <span style="font-weight:800;color:var(--primary);">CalSnap</span>
+      <span style="opacity:0.35;">|</span>
       <span id="currentDateLabel">اليوم</span>
-      <span class="version-tag">v1.5</span>
+      <span class="version-tag">v1.6</span>
     </button>
     <div style="display:flex;align-items:center;gap:6px;">
       <div class="icon-pill" id="streakPill">🔥 <span id="streakCount">0</span></div>
@@ -1069,7 +1070,7 @@ body {
 <div class="modal-backdrop" id="settingsModal">
   <div class="sheet">
     <div class="section-title">
-      <span>الإعدادات</span>
+      <span>إعدادات CalSnap</span>
       <button class="mini-btn" id="closeSettingsModalBtn">✕</button>
     </div>
 
@@ -1124,7 +1125,7 @@ body {
 
     <button class="primary-btn" style="margin-top:14px;" id="saveSettingsBtn">حفظ الإعدادات</button>
     <div style="text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;font-weight:700;color:var(--muted);">
-      مساري الصحي • الإصدار v1.5
+      CalSnap v1.6
     </div>
   </div>
 </div>
@@ -2182,7 +2183,7 @@ document.getElementById("exportDataBtn").onclick = () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "masari-alsihhi-backup.json";
+  a.download = "calsnap-backup.json";
   a.click();
   URL.revokeObjectURL(url);
 };
