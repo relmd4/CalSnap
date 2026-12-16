@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>CalSnap — v1.7</title>
+<title>CalSnap — v1.8</title>
 <meta name="theme-color" content="#0f172a" />
 <link rel="manifest" href="manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +73,18 @@ body {
   gap: 6px;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.streak-pill {
+  border: 1px solid #fed7aa;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  color: #c2410c;
+  font-weight: 800;
+  transition: transform 0.15s ease;
+}
+
+.streak-pill:active {
+  transform: scale(0.95);
 }
 
 .icon-circle {
@@ -201,26 +213,13 @@ body {
 
 .hero-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hero-sub {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.hero-kcal {
-  font-size: 38px;
-  font-weight: 800;
-  line-height: 1.1;
-  margin: 4px 0 10px;
-}
-
-.hero-kcal span {
-  font-size: 15px;
+  font-size: 12px;
   color: var(--muted);
   font-weight: 700;
 }
@@ -240,21 +239,13 @@ body {
   transition: width 0.25s ease;
 }
 
-.status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   background: var(--primary-soft);
   color: var(--primary);
@@ -270,7 +261,423 @@ body {
   color: var(--danger);
 }
 
-/* Macros */
+/* =========================================================
+   1. SMART CENTER HUB (v1.8)
+   ========================================================= */
+.smart-hub-card {
+  padding: 14px 12px 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+}
+
+.hub-three-col {
+  display: grid;
+  grid-template-columns: 68px 1fr 68px;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.hub-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hub-mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 13px;
+  padding: 6px 4px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.hub-mini-btn:active {
+  transform: scale(0.94);
+  background: #eef2f6;
+}
+
+.hub-mini-ico {
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.hub-mini-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hub-center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-ring-box {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hub-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.hub-ring-track {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 13;
+}
+
+.hub-ring-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 13;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+}
+
+.hub-ring-inner {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+}
+
+.hub-ring-sub {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.hub-ring-kcal {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text);
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-ring-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.hub-ring-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Triple Macro Bars inside Smart Hub */
+.hub-macros-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.hub-macro-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 8px 7px;
+}
+
+.hub-macro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.hub-macro-pct {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.hub-macro-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.hub-macro-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.hub-macro-rem {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Weekly Adherence Mini Bar (Saturday -> Friday) */
+.hub-weekly-wrap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.hub-weekly-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.hub-weekly-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-inline-end: 3px;
+}
+
+.hub-weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.week-day-col {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 4px 2px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.week-day-col.selected {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.week-bar-pill {
+  width: 14px;
+  height: 24px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.week-bar-pill.good {
+  background: var(--primary);
+}
+
+.week-bar-pill.over {
+  background: #f97316;
+}
+
+.week-day-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.week-day-col.selected .week-day-lbl {
+  color: var(--text);
+}
+
+/* =========================================================
+   2. AI COACH CARD (v1.8)
+   ========================================================= */
+.ai-coach-card {
+  border: 1px solid #cbd5e1;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ai-coach-card.highlight-pulse {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18), var(--shadow);
+}
+
+.ai-coach-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.coach-btn {
+  border: 1px solid var(--border);
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 13px;
+  padding: 10px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.coach-btn.secondary {
+  background: var(--primary-soft);
+  color: #14532d;
+  border-color: #86efac;
+}
+
+.coach-btn:active {
+  transform: scale(0.97);
+}
+
+.coach-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.coach-loading {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px dashed #94a3b8;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.coach-loading.show {
+  display: flex;
+}
+
+.spinner-ring {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid #cbd5e1;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spinLoader 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+.coach-response-box {
+  margin-top: 10px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #bbf7d0;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.07);
+  display: none;
+}
+
+.coach-response-box.show {
+  display: block;
+}
+
+.coach-response-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.coach-response-body {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.coach-nokey-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  display: none;
+}
+
+.coach-nokey-box.show {
+  display: block;
+}
+
+/* Macros Tabs Card */
 .macro-tabs {
   display: flex;
   gap: 6px;
@@ -777,11 +1184,41 @@ body {
 
 .chart-wrap {
   width: 100%;
-  height: 185px;
+  height: 215px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 10px;
+  padding: 8px;
+}
+
+.weight-eta-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.55;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weight-milestones-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.weight-mile-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
 }
 
 .hidden {
@@ -1015,6 +1452,19 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+@media (max-width: 370px) {
+  .hub-three-col {
+    grid-template-columns: 60px 1fr 60px;
+    gap: 4px;
+  }
+  .hub-ring-box {
+    width: 156px;
+    height: 156px;
+  }
+  .hub-ring-kcal {
+    font-size: 27px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1026,10 +1476,10 @@ body {
       <span style="font-weight:800;color:var(--primary);">CalSnap</span>
       <span style="opacity:0.35;">|</span>
       <span id="currentDateLabel">اليوم</span>
-      <span class="version-tag">v1.7</span>
+      <span class="version-tag">v1.8</span>
     </button>
     <div style="display:flex;align-items:center;gap:6px;">
-      <div class="icon-pill" id="streakPill">🔥 <span id="streakCount">0</span></div>
+      <button type="button" class="icon-pill streak-pill" id="streakPill" title="سلسلة الالتزام المتتالية">🔥 <span id="streakCount">0</span></button>
     </div>
   </header>
 
@@ -1045,21 +1495,140 @@ body {
 
   <!-- TAB 1: HOME -->
   <main id="tab-home">
-    <div class="card">
+    <!-- 1. SMART CENTER HUB -->
+    <div class="card smart-hub-card" id="smartCenterHub">
       <div class="hero-top">
-        <div class="hero-sub" id="leftLabel">المتبقي اليوم</div>
+        <div class="status-badge" id="calorieStatusBadge">● ضمن المسار</div>
         <div class="hero-sub" id="goalSummaryText">الهدف: 2000 سعرة</div>
       </div>
-      <div class="hero-kcal" id="remainingKcal">2000 <span>سعرة</span></div>
-      <div class="segmented-bar">
-        <div class="segmented-fill" id="calorieBarFill" style="width:0%"></div>
+
+      <!-- Balanced 3-Column Layout: Right (Meals) - Center (Calorie Ring) - Left (Quick Actions) -->
+      <div class="hub-three-col">
+        <!-- Right Column (RTL First Child): 4 Vertical Meal Category Shortcuts -->
+        <div class="hub-side-col" aria-label="اختصارات الوجبات">
+          <button type="button" class="hub-mini-btn" data-hub-meal="فطور" title="إضافة فطور">
+            <span class="hub-mini-ico">🌅</span>
+            <span class="hub-mini-lbl">فطور</span>
+          </button>
+          <button type="button" class="hub-mini-btn" data-hub-meal="غداء" title="إضافة غداء">
+            <span class="hub-mini-ico">☀️</span>
+            <span class="hub-mini-lbl">غداء</span>
+          </button>
+          <button type="button" class="hub-mini-btn" data-hub-meal="عشاء" title="إضافة عشاء">
+            <span class="hub-mini-ico">🌙</span>
+            <span class="hub-mini-lbl">عشاء</span>
+          </button>
+          <button type="button" class="hub-mini-btn" data-hub-meal="سناك" title="إضافة سناك">
+            <span class="hub-mini-ico">🍎</span>
+            <span class="hub-mini-lbl">سناك</span>
+          </button>
+        </div>
+
+        <!-- Center Column: Interactive Circular Calorie Ring -->
+        <div class="hub-center-col">
+          <div class="hub-ring-box" id="hubRingInteractive" title="اضغط لعرض تفاصيل السعرات">
+            <svg class="hub-ring-svg" viewBox="0 0 180 180">
+              <circle class="hub-ring-track" cx="90" cy="90" r="74"></circle>
+              <circle class="hub-ring-fill" id="hubRingProgress" cx="90" cy="90" r="74"
+                stroke-dasharray="464.96" stroke-dashoffset="464.96"></circle>
+            </svg>
+            <div class="hub-ring-inner">
+              <div class="hub-ring-sub" id="leftLabel">المتبقي اليوم</div>
+              <div class="hub-ring-kcal" id="remainingKcal">2000</div>
+              <div class="hub-ring-unit">سعرة</div>
+              <div class="hub-ring-stats" id="eatenBurnedText">
+                <span>🍽️ <b id="hubEatenVal">0</b></span>
+                <span style="opacity:0.35;">|</span>
+                <span>🔥 <b id="hubBurnedVal">0</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column (RTL Third Child): 4 Vertical Quick Action Shortcuts -->
+        <div class="hub-side-col" aria-label="اختصارات سريعة">
+          <button type="button" class="hub-mini-btn" id="hubActionWorkoutBtn" title="تسجيل تمرين">
+            <span class="hub-mini-ico">🏃</span>
+            <span class="hub-mini-lbl">تمرين</span>
+          </button>
+          <button type="button" class="hub-mini-btn" id="hubActionWaterBtn" title="إضافة كوب ماء +250ml">
+            <span class="hub-mini-ico">💧</span>
+            <span class="hub-mini-lbl">ماء</span>
+          </button>
+          <button type="button" class="hub-mini-btn" id="hubActionWeightBtn" title="تسجيل الوزن">
+            <span class="hub-mini-ico">⚖️</span>
+            <span class="hub-mini-lbl">وزن</span>
+          </button>
+          <button type="button" class="hub-mini-btn" id="hubActionCoachBtn" title="مدرب CalSnap الذكي">
+            <span class="hub-mini-ico">🤖</span>
+            <span class="hub-mini-lbl">المدرب</span>
+          </button>
+        </div>
       </div>
-      <div class="status-row">
-        <div class="status-badge" id="calorieStatusBadge">● ضمن المسار</div>
-        <div class="hero-sub" id="eatenBurnedText">المأكول: 0 • المحروق: 0</div>
+
+      <!-- Triple Macros Progress Bars (Carbs, Protein, Fat) -->
+      <div class="hub-macros-bars" id="hubTripleMacros"></div>
+
+      <!-- Weekly Adherence Mini Indicator (Saturday to Friday) -->
+      <div class="hub-weekly-wrap">
+        <div class="hub-weekly-header">
+          <span>الالتزام الأسبوعي</span>
+          <div class="hub-weekly-legend">
+            <span><i class="legend-dot" style="background:var(--primary);"></i>ضمن الهدف</span>
+            <span><i class="legend-dot" style="background:#f97316;"></i>تجاوز</span>
+            <span><i class="legend-dot" style="background:#cbd5e1;"></i>فارغ</span>
+          </div>
+        </div>
+        <div class="hub-weekly-grid" id="hubWeeklyGrid"></div>
       </div>
     </div>
 
+    <!-- 2. AI COACH CARD (مدرب CalSnap الذكي) -->
+    <div class="card ai-coach-card" id="aiCoachCard">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>🤖 مدرب CalSnap الذكي</span>
+        <span class="version-tag" style="background:#e0e7ff;color:#3730a3;">Gemini AI</span>
+      </div>
+      <div class="hero-sub" style="margin-bottom:10px;line-height:1.5;">
+        احصل على تحليل فوري لوجباتك وماكروز اليوم، أو اطلب 3 اقتراحات وجبات تناسب سعراتك المتبقية بدقة.
+      </div>
+
+      <div class="ai-coach-actions">
+        <button type="button" class="coach-btn" id="aiCoachAnalyzeDayBtn">
+          <span>🔍</span>
+          <span>حلل يومي</span>
+        </button>
+        <button type="button" class="coach-btn secondary" id="aiCoachSuggestMealBtn">
+          <span>🍽️</span>
+          <span>اقترح لي وجبة</span>
+        </button>
+      </div>
+
+      <!-- Friendly Alert if Gemini API Key is missing -->
+      <div class="coach-nokey-box" id="aiCoachNoKeyAlert">
+        🔑 لتفعيل <b>مدرب CalSnap الذكي</b> وتحليل بيانات يومك، أضف مفتاح <b>Gemini API</b> المجاني في الإعدادات أولاً.
+        <div style="margin-top:7px;">
+          <button type="button" class="mini-btn" onclick="openSettingsForApiKey()">⚙️ فتح الإعدادات لإضافة المفتاح</button>
+        </div>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div class="coach-loading" id="aiCoachLoading">
+        <div class="spinner-ring"></div>
+        <span id="aiCoachLoadingText">جاري تحليل بيانات يومك عبر Gemini...</span>
+      </div>
+
+      <!-- AI Coach Response Box -->
+      <div class="coach-response-box" id="aiCoachResponseBox">
+        <div class="coach-response-head">
+          <span id="aiCoachResponseTitle">✨ تقييم المدرب الذكي</span>
+          <button type="button" class="mini-btn" id="aiCoachClearBtn" style="padding:3px 8px;font-size:11px;">✕ إغلاق</button>
+        </div>
+        <div class="coach-response-body" id="aiCoachResponseBody"></div>
+      </div>
+    </div>
+
+    <!-- Detailed Macros / Extra / Activity Card -->
     <div class="card">
       <div class="macro-tabs">
         <button class="chip-btn active" id="macroTabMain">الماكروز الأساسية</button>
@@ -1069,6 +1638,7 @@ body {
       <div class="macro-grid" id="macroGrid"></div>
     </div>
 
+    <!-- Water Intake Card -->
     <div class="card">
       <div class="water-display">
         <div>
@@ -1086,6 +1656,7 @@ body {
       </div>
     </div>
 
+    <!-- Meals List Card -->
     <div class="card">
       <div class="section-title">
         <span>الوجبات المسجلة</span>
@@ -1130,7 +1701,7 @@ body {
     </div>
   </main>
 
-  <!-- TAB 3: WEIGHT -->
+  <!-- TAB 3: WEIGHT (Visual Weight Journey) -->
   <main id="tab-weight" class="hidden">
     <div class="dark-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1139,20 +1710,43 @@ body {
           <div style="font-size:32px;font-weight:800;" id="currentWeightDisplay">85.0 kg</div>
         </div>
         <div style="text-align:end;">
-          <div style="font-size:12px;opacity:.75;">الهدف</div>
-          <div style="font-size:22px;font-weight:800;" id="goalWeightDisplay">75.0 kg</div>
+          <div style="font-size:12px;opacity:.75;">الوزن المستهدف 🎯</div>
+          <div style="font-size:22px;font-weight:800;color:#4ade80;" id="goalWeightDisplay">75.0 kg</div>
         </div>
       </div>
-      <div class="segmented-bar" style="background:rgba(255,255,255,0.16);margin-top:14px;">
+
+      <div class="weight-milestones-row">
+        <div class="weight-mile-box">
+          <div style="font-size:10px;opacity:.7;">وزن البداية</div>
+          <div style="font-size:14px;font-weight:800;margin-top:2px;" id="startWeightDisplay">86.2 kg</div>
+        </div>
+        <div class="weight-mile-box">
+          <div style="font-size:10px;opacity:.7;">التغيّر الكلي</div>
+          <div style="font-size:14px;font-weight:800;margin-top:2px;" id="totalWeightDeltaDisplay">-1.2 kg</div>
+        </div>
+        <div class="weight-mile-box">
+          <div style="font-size:10px;opacity:.7;">المتبقي للهدف</div>
+          <div style="font-size:14px;font-weight:800;margin-top:2px;" id="remainingWeightDisplay">10.0 kg</div>
+        </div>
+      </div>
+
+      <div class="segmented-bar" style="background:rgba(255,255,255,0.16);margin-top:14px;margin-bottom:8px;">
         <div class="segmented-fill" id="weightProgressBar" style="width:0%"></div>
       </div>
-      <div style="font-size:12px;opacity:.85;" id="weightDiffSummary">ابدأ بتسجيل وزنك لمتابعة المنحنى</div>
+      <div style="font-size:12px;opacity:.9;font-weight:700;" id="weightDiffSummary">ابدأ بتسجيل وزنك لمتابعة المنحنى</div>
     </div>
 
     <div class="card">
-      <div class="section-title"><span>منحنى الوزن</span></div>
+      <div class="section-title">
+        <span>منحنى رحلة الوزن البصري</span>
+        <span class="version-tag" id="weightRateBadge">معدل أسبوعي</span>
+      </div>
       <div class="chart-wrap">
-        <svg id="weightChart" viewBox="0 0 400 160" width="100%" height="100%"></svg>
+        <svg id="weightChart" viewBox="0 0 420 190" width="100%" height="100%"></svg>
+      </div>
+      <div class="weight-eta-box" id="weightEtaBox">
+        <span>📅</span>
+        <span id="weightEtaText">جاري حساب التاريخ المتوقع للوصول للهدف...</span>
       </div>
       <button class="primary-btn" style="margin-top:12px;" id="openWeightModalBtn">+ تسجيل وزن جديد</button>
     </div>
@@ -1494,7 +2088,7 @@ body {
       </div>
     </div>
 
-    <div class="group-label">الذكاء الاصطناعي (Meal Scan)</div>
+    <div class="group-label">الذكاء الاصطناعي (Meal Scan & AI Coach)</div>
     <div class="list-group" style="padding:12px 14px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
         <span style="font-size:13px;font-weight:800;">🔑 مفتاح Gemini API</span>
@@ -1505,7 +2099,7 @@ body {
         <button type="button" class="mini-btn" id="toggleApiKeyVisBtn" title="إظهار/إخفاء">👁️</button>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;">
-        <span style="font-size:11px;color:var(--muted);line-height:1.4;">يُحفظ محلياً على هاتفك فقط لتحليل صور ووصف الوجبات.</span>
+        <span style="font-size:11px;color:var(--muted);line-height:1.4;">يُحفظ محلياً على هاتفك فقط لتحليل صور الوجبات والمدرب الذكي.</span>
         <button type="button" class="mini-btn" id="testApiKeyBtn" style="white-space:nowrap;">اختبار المفتاح</button>
       </div>
       <div id="apiKeyTestResult" style="font-size:11px;font-weight:700;margin-top:6px;display:none;"></div>
@@ -1529,7 +2123,7 @@ body {
 
     <button class="primary-btn" style="margin-top:14px;" id="saveSettingsBtn">حفظ الإعدادات</button>
     <div style="text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;font-weight:700;color:var(--muted);">
-      CalSnap v1.7
+      CalSnap v1.8
     </div>
   </div>
 </div>
@@ -1576,10 +2170,17 @@ const MEAL_CATEGORIES = [
   { key: "سناك", label: "🍎 سناك" }
 ];
 
+function getLocalDateISO(dateObj = new Date()) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 const defaultState = {
   lang: "ar",
-  selectedDate: new Date().toISOString().slice(0, 10),
-  viewMonth: new Date().toISOString().slice(0, 7),
+  selectedDate: getLocalDateISO(),
+  viewMonth: getLocalDateISO().slice(0, 7),
   geminiApiKey: "",
   goals: { kcal: 2000, weight: 75.0, water: 2500 },
   days: {},
@@ -1646,6 +2247,7 @@ let tempMealPhoto = null;
 let editingMealIndex = null;
 let currentStoryIdx = 0;
 let currentSlideIdx = 0;
+let ringShowPercentMode = false;
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1661,6 +2263,36 @@ function ensureDay(dateStr) {
     };
   }
   return state.days[dateStr];
+}
+
+function isDayLogged(dayObj) {
+  if (!dayObj) return false;
+  return Boolean((dayObj.meals && dayObj.meals.length > 0) || Number(dayObj.water) > 0 || Number(dayObj.steps) > 0);
+}
+
+/* Calculate consecutive days streak (🔥 Streaks) */
+function calculateCurrentStreak() {
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const todayStr = getLocalDateISO(today);
+
+  const cursor = new Date(today);
+  // If today has no entries yet, check starting from yesterday so streak remains alive until day ends
+  if (!isDayLogged(state.days[todayStr])) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  let streak = 0;
+  for (let i = 0; i < 3650; i++) {
+    const iso = getLocalDateISO(cursor);
+    if (isDayLogged(state.days[iso])) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
 }
 
 function getDefaultCategoryByTime() {
@@ -1720,7 +2352,6 @@ function localSmartFoodEstimate(rawText) {
     { keys: ["برجر", "burger"], kcal: 520, p: 27.0, c: 44.0, f: 26.0, unit: 1 }
   ];
 
-  // Convert Arabic-Indic digits to Western digits
   const normalized = text.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
   let totalKcal = 0, totalP = 0, totalC = 0, totalF = 0, matchedAny = false;
 
@@ -1835,7 +2466,6 @@ async function analyzeMealWithGemini(textDesc, imageDataUrl) {
   return JSON.parse(cleaned);
 }
 
-
 async function analyzeNutritionLabelWithGemini(imageDataUrl) {
   const apiKey = (state.geminiApiKey || "").trim();
   const [meta, base64Data] = imageDataUrl.split(",");
@@ -1913,6 +2543,140 @@ async function analyzeVoiceAudioWithGemini(audioDataUrl, transcriptHint = "") {
   return JSON.parse(cleaned);
 }
 
+/* Safe HTML formatter for Gemini Coach text responses */
+function formatCoachMarkdownToHtml(rawText) {
+  const escaped = (rawText || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return escaped.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+}
+
+function getDayNutritionSnapshot(dateStr) {
+  const day = ensureDay(dateStr);
+  const meals = day.meals || [];
+  const eaten = Math.round(meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0));
+  const protein = Math.round(meals.reduce((s, m) => s + (Number(m.protein) || 0), 0) * 10) / 10;
+  const carbs = Math.round(meals.reduce((s, m) => s + (Number(m.carbs) || 0), 0) * 10) / 10;
+  const fat = Math.round(meals.reduce((s, m) => s + (Number(m.fat) || 0), 0) * 10) / 10;
+
+  const challengeBurn = state.challenges
+    .filter(c => c.done)
+    .reduce((sum, c) => sum + (Number(c.kcal) || 0), 0);
+  const stepsBurn = Math.round((Number(day.steps) || 0) * 0.04);
+  const totalBurn = challengeBurn + stepsBurn + (Number(day.extraBurn) || 0);
+
+  const effectiveGoal = Number(state.goals.kcal) + totalBurn;
+  const remainingKcal = effectiveGoal - eaten;
+
+  const targetCarbs = Math.max(1, Math.round((effectiveGoal * 0.45) / 4));
+  const targetProtein = Math.max(1, Math.round((effectiveGoal * 0.30) / 4));
+  const targetFat = Math.max(1, Math.round((effectiveGoal * 0.25) / 9));
+
+  return {
+    day,
+    meals,
+    eaten,
+    protein,
+    carbs,
+    fat,
+    totalBurn,
+    effectiveGoal,
+    remainingKcal,
+    targetCarbs,
+    targetProtein,
+    targetFat,
+    remCarbs: Math.round(targetCarbs - carbs),
+    remProtein: Math.round(targetProtein - protein),
+    remFat: Math.round(targetFat - fat)
+  };
+}
+
+async function runAiCoachAction(mode) {
+  const apiKey = (state.geminiApiKey || "").trim();
+  const noKeyAlert = document.getElementById("aiCoachNoKeyAlert");
+  const loadingBox = document.getElementById("aiCoachLoading");
+  const loadingText = document.getElementById("aiCoachLoadingText");
+  const responseBox = document.getElementById("aiCoachResponseBox");
+  const responseTitle = document.getElementById("aiCoachResponseTitle");
+  const responseBody = document.getElementById("aiCoachResponseBody");
+  const btnAnalyze = document.getElementById("aiCoachAnalyzeDayBtn");
+  const btnSuggest = document.getElementById("aiCoachSuggestMealBtn");
+
+  if (!apiKey) {
+    noKeyAlert.classList.add("show");
+    responseBox.classList.remove("show");
+    return;
+  }
+  noKeyAlert.classList.remove("show");
+
+  const snap = getDayNutritionSnapshot(state.selectedDate);
+  const mealsSummary = snap.meals.length
+    ? snap.meals.map(m => `- [${m.category || "وجبة"}] ${m.name}: ${m.kcal} سعرة (بروتين ${m.protein}g، كارب ${m.carbs}g، دهون ${m.fat}g)`).join("\n")
+    : "لا توجد وجبات مسجلة حتى الآن اليوم.";
+
+  let prompt = "";
+  if (mode === "analyze") {
+    loadingText.textContent = "⏳ المدرب الذكي يحلل وجباتك والماكروز والماء...";
+    responseTitle.textContent = "🔍 تحليل يومك من مدرب CalSnap";
+    prompt = `أنت مدرب تغذية ولياقة شخصي ذكي ومشجع تتحدث باللغة العربية الفصحى البسيطة والعملية.
+حلّل بيانات يوم المستخدم (${state.selectedDate}):
+- الهدف اليومي المعدّل: ${snap.effectiveGoal} سعرة (المستهلك: ${snap.eaten} سعرة | المحروق: ${snap.totalBurn} سعرة | المتبقي: ${snap.remainingKcal} سعرة)
+- البروتين: ${snap.protein}g من هدف ${snap.targetProtein}g (المتبقي: ${snap.remProtein}g)
+- الكارب: ${snap.carbs}g من هدف ${snap.targetCarbs}g (المتبقي: ${snap.remCarbs}g)
+- الدهون: ${snap.fat}g من هدف ${snap.targetFat}g (المتبقي: ${snap.remFat}g)
+- شرب الماء: ${snap.day.water || 0} ml من هدف ${state.goals.water} ml
+- الوجبات المسجلة اليوم:
+${mealsSummary}
+
+المطلوب: أعطِ تقييماً مختصراً وعملياً ومباشراً باللغة العربية مقسماً إلى قسمين فقط:
+**✅ نقاط القوة في يومك:** (نقطتان أو 3 نقاط مركزة)
+**🎯 ما يحتاج تعديلاً لبقية اليوم:** (نقطتان أو 3 نصائح عملية محددة بالأرقام للماكروز والماء والسعرات)
+اجعل الرد موجزاً وواضحاً بدون مقدمات طويلة.`;
+  } else {
+    loadingText.textContent = "⏳ جاري اختيار 3 وجبات تناسب ماكروزك المتبقية...";
+    responseTitle.textContent = "🍽️ 3 اقتراحات وجبات تناسب المتبقي لك";
+    prompt = `أنت خبير تغذية عربي وخليجي وعُماني عملي.
+المتبقي للمستخدم لبقية اليوم (${state.selectedDate}):
+- السعرات المتبقية: ${snap.remainingKcal} سعرة حرارية
+- البروتين المتبقي: ${snap.remProtein}g
+- الكارب المتبقي: ${snap.remCarbs}g
+- الدهون المتبقية: ${snap.remFat}g
+- الماء المشروب حتى الآن: ${snap.day.water || 0} / ${state.goals.water} ml
+- ما أكله اليوم مسبقاً:
+${mealsSummary}
+
+المطلوب: اقترح **3 خيارات وجبات أو سناكس عملية ولذيذة** (مناسبة للأكل العربي/الخليجي أو التحضير السريع) تناسب المتبقي بدقة دون تجاوز السعرات (وإذا كان المتبقي قليلاً جداً أو سالباً اقترح خيارات خفيفة جداً منخفضة السعرات أو مشروبات بدون سكر).
+لكل خيار اذكر:
+1. اسم الوجبة ومكوناتها باختصار
+2. القيم التقريبية: (السعرات | البروتين | الكارب | الدهون)
+اجعل الرد مرتباً ومباشراً باللغة العربية.`;
+  }
+
+  btnAnalyze.disabled = true;
+  btnSuggest.disabled = true;
+  responseBox.classList.remove("show");
+  loadingBox.classList.add("show");
+
+  try {
+    const data = await callGeminiWithFallback(apiKey, {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.45 }
+    });
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "لم يتم استلام رد من المدرب.";
+    responseBody.innerHTML = formatCoachMarkdownToHtml(reply.trim());
+    responseBox.classList.add("show");
+  } catch (err) {
+    responseTitle.textContent = "⚠️ تعذّر الاتصال بالمدرب الذكي";
+    responseBody.innerHTML = `حدث خطأ أثناء الاتصال بـ Gemini API: <b>${err.message}</b>\nتأكد من اتصال الإنترنت وصحة المفتاح في الإعدادات.`;
+    responseBox.classList.add("show");
+  } finally {
+    loadingBox.classList.remove("show");
+    btnAnalyze.disabled = false;
+    btnSuggest.disabled = false;
+  }
+}
+
 function applyLanguage() {
   const isAr = state.lang === "ar";
   document.documentElement.lang = state.lang;
@@ -1952,17 +2716,15 @@ function applyLanguage() {
 
 function renderHeaderAndCalendar() {
   const d = new Date(state.selectedDate + "T00:00:00");
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = getLocalDateISO();
   const formatted = d.toLocaleDateString(state.lang === "ar" ? "ar-OM" : state.lang, {
     day: "numeric", month: "short"
   });
   document.getElementById("currentDateLabel").textContent =
     state.selectedDate === todayStr ? `اليوم • ${formatted}` : formatted;
 
-  const activeDatesCount = Object.values(state.days).filter(
-    day => (day.meals && day.meals.length > 0) || day.water > 0 || day.steps > 0
-  ).length;
-  document.getElementById("streakCount").textContent = activeDatesCount;
+  const streak = calculateCurrentStreak();
+  document.getElementById("streakCount").textContent = streak;
 
   const [yStr, mStr] = state.viewMonth.split("-");
   const year = parseInt(yStr, 10);
@@ -1981,7 +2743,7 @@ function renderHeaderAndCalendar() {
     btn.className = "day-cell";
     if (iso === state.selectedDate) btn.classList.add("active");
     const dayObj = state.days[iso];
-    if (dayObj && ((dayObj.meals && dayObj.meals.length) || dayObj.water > 0 || dayObj.steps > 0)) {
+    if (isDayLogged(dayObj)) {
       btn.classList.add("has-data");
     }
     btn.textContent = dayNum;
@@ -1994,47 +2756,153 @@ function renderHeaderAndCalendar() {
   }
 }
 
-function renderHome() {
-  const day = ensureDay(state.selectedDate);
-  const meals = day.meals || [];
-  const eaten = meals.reduce((sum, m) => sum + (Number(m.kcal) || 0), 0);
-  const protein = meals.reduce((sum, m) => sum + (Number(m.protein) || 0), 0);
-  const carbs = meals.reduce((sum, m) => sum + (Number(m.carbs) || 0), 0);
-  const fat = meals.reduce((sum, m) => sum + (Number(m.fat) || 0), 0);
+/* Render Weekly Adherence Mini Indicator (Saturday -> Friday) */
+function renderWeeklyAdherenceBar() {
+  const selDate = new Date(state.selectedDate + "T12:00:00");
+  // JS getDay(): 0=Sun, 1=Mon, ..., 6=Sat. Offset from Saturday: (getDay() + 1) % 7
+  const offsetFromSat = (selDate.getDay() + 1) % 7;
+  const satDate = new Date(selDate);
+  satDate.setDate(selDate.getDate() - offsetFromSat);
 
+  const dayNames = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  const grid = document.getElementById("hubWeeklyGrid");
   const challengeBurn = state.challenges
     .filter(c => c.done)
     .reduce((sum, c) => sum + (Number(c.kcal) || 0), 0);
-  const stepsBurn = Math.round((Number(day.steps) || 0) * 0.04);
-  const totalBurn = challengeBurn + stepsBurn + (Number(day.extraBurn) || 0);
 
-  const effectiveGoal = Number(state.goals.kcal) + totalBurn;
-  const remaining = effectiveGoal - eaten;
+  let html = "";
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(satDate);
+    d.setDate(satDate.getDate() + i);
+    const iso = getLocalDateISO(d);
+    const dObj = state.days[iso];
+    const eaten = dObj && dObj.meals ? dObj.meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0) : 0;
+    const stepsBurn = dObj ? Math.round((Number(dObj.steps) || 0) * 0.04) : 0;
+    const extraBurn = dObj ? (Number(dObj.extraBurn) || 0) : 0;
+    const dayGoal = Number(state.goals.kcal) + stepsBurn + extraBurn + (iso === state.selectedDate ? challengeBurn : 0);
+
+    let barClass = "";
+    if (eaten > 0) {
+      barClass = eaten <= dayGoal ? "good" : "over";
+    }
+    const isSelected = iso === state.selectedDate;
+    html += `
+      <button type="button" class="week-day-col ${isSelected ? "selected" : ""}" data-week-iso="${iso}" title="${iso} (${Math.round(eaten)} سعرة)">
+        <span class="week-bar-pill ${barClass}"></span>
+        <span class="week-day-lbl">${dayNames[i]}</span>
+      </button>
+    `;
+  }
+  grid.innerHTML = html;
+
+  grid.querySelectorAll("[data-week-iso]").forEach(btn => {
+    btn.onclick = () => {
+      state.selectedDate = btn.dataset.weekIso;
+      state.viewMonth = state.selectedDate.slice(0, 7);
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+function renderHome() {
+  const snap = getDayNutritionSnapshot(state.selectedDate);
+  const { day, meals, eaten, protein, carbs, fat, totalBurn, effectiveGoal, remainingKcal } = snap;
   const pct = Math.min(100, Math.max(0, Math.round((eaten / Math.max(1, effectiveGoal)) * 100)));
 
   document.getElementById("goalSummaryText").textContent = `الهدف: ${effectiveGoal} سعرة`;
-  document.getElementById("remainingKcal").innerHTML = `${remaining} <span>سعرة</span>`;
-  document.getElementById("calorieBarFill").style.width = `${pct}%`;
-  document.getElementById("eatenBurnedText").textContent = `المأكول: ${eaten} • المحروق: ${totalBurn}`;
+  document.getElementById("hubEatenVal").textContent = eaten;
+  document.getElementById("hubBurnedVal").textContent = totalBurn;
+
+  // Update Circular Ring SVG (circumference = 2 * PI * 74 = 464.96)
+  const circumference = 464.96;
+  const offset = circumference - (pct / 100) * circumference;
+  const ringEl = document.getElementById("hubRingProgress");
+  ringEl.style.strokeDashoffset = offset.toFixed(2);
 
   const badge = document.getElementById("calorieStatusBadge");
   badge.className = "status-badge";
-  if (remaining < 0) {
+  if (remainingKcal < 0) {
     badge.classList.add("over");
     badge.textContent = "● تجاوز الهدف";
-  } else if (remaining <= 200) {
+    ringEl.style.stroke = "var(--danger)";
+    document.getElementById("leftLabel").textContent = "تجاوز الهدف";
+    document.getElementById("remainingKcal").textContent = ringShowPercentMode ? `${pct}%` : `+${Math.abs(remainingKcal)}`;
+  } else if (remainingKcal <= 200) {
     badge.classList.add("warn");
     badge.textContent = "● قريب من الهدف";
+    ringEl.style.stroke = "var(--warn)";
+    document.getElementById("leftLabel").textContent = ringShowPercentMode ? "المستهلك" : "المتبقي اليوم";
+    document.getElementById("remainingKcal").textContent = ringShowPercentMode ? `${pct}%` : remainingKcal;
   } else {
     badge.textContent = "● ضمن المسار";
+    ringEl.style.stroke = "var(--primary)";
+    document.getElementById("leftLabel").textContent = ringShowPercentMode ? "المستهلك" : "المتبقي اليوم";
+    document.getElementById("remainingKcal").textContent = ringShowPercentMode ? `${pct}%` : remainingKcal;
   }
+
+  // Render Triple Macro Progress Bars (Carbs, Protein, Fat)
+  const tripleMacros = [
+    {
+      label: "الكارب",
+      consumed: carbs,
+      target: snap.targetCarbs,
+      rem: snap.remCarbs,
+      color: "#2563eb"
+    },
+    {
+      label: "البروتين",
+      consumed: protein,
+      target: snap.targetProtein,
+      rem: snap.remProtein,
+      color: "#16a34a"
+    },
+    {
+      label: "الدهون",
+      consumed: fat,
+      target: snap.targetFat,
+      rem: snap.remFat,
+      color: "#d97706"
+    }
+  ];
+
+  document.getElementById("hubTripleMacros").innerHTML = tripleMacros.map(m => {
+    const mPct = Math.min(100, Math.max(0, Math.round((m.consumed / Math.max(1, m.target)) * 100)));
+    const isOver = m.rem < 0;
+    const remText = isOver ? `زيادة +${Math.abs(m.rem)}g` : `متبقي ${m.rem}g`;
+    return `
+      <div class="hub-macro-item">
+        <div class="hub-macro-top">
+          <span>${m.label}</span>
+          <span class="hub-macro-pct">${mPct}%</span>
+        </div>
+        <div class="hub-macro-track">
+          <div class="hub-macro-fill" style="width:${mPct}%;background:${isOver ? "var(--danger)" : m.color};"></div>
+        </div>
+        <div class="hub-macro-rem" style="${isOver ? "color:var(--danger);" : ""}">${remText}</div>
+      </div>
+    `;
+  }).join("");
+
+  // Render Weekly Adherence Bar
+  renderWeeklyAdherenceBar();
+
+  // Hide missing-key alert automatically if key is now set
+  if ((state.geminiApiKey || "").trim()) {
+    document.getElementById("aiCoachNoKeyAlert").classList.remove("show");
+  }
+
+  // Detailed Macro / Extra / Activity Grid
+  const challengeBurn = state.challenges
+    .filter(c => c.done)
+    .reduce((sum, c) => sum + (Number(c.kcal) || 0), 0);
 
   const macroGrid = document.getElementById("macroGrid");
   if (activeMacroTab === "main") {
     macroGrid.innerHTML = `
-      <div class="macro-box"><div class="macro-label">البروتين</div><div class="macro-val">${Math.round(protein * 10) / 10}g</div></div>
-      <div class="macro-box"><div class="macro-label">الكارب</div><div class="macro-val">${Math.round(carbs * 10) / 10}g</div></div>
-      <div class="macro-box"><div class="macro-label">الدهون</div><div class="macro-val">${Math.round(fat * 10) / 10}g</div></div>
+      <div class="macro-box"><div class="macro-label">البروتين</div><div class="macro-val">${protein}g</div></div>
+      <div class="macro-box"><div class="macro-label">الكارب</div><div class="macro-val">${carbs}g</div></div>
+      <div class="macro-box"><div class="macro-label">الدهون</div><div class="macro-val">${fat}g</div></div>
     `;
   } else if (activeMacroTab === "extra") {
     const sugar = Math.round(carbs * 0.2);
@@ -2060,7 +2928,6 @@ function renderHome() {
   if (!meals.length) {
     mealsList.innerHTML = `<div class="hero-sub" style="text-align:center;padding:12px;">لا توجد وجبات مسجلة لهذا اليوم بعد.</div>`;
   } else {
-    // Group and sort meals by category (فطور -> غداء -> عشاء -> سناك)
     const groupedHtml = MEAL_CATEGORIES.map(cat => {
       const catMeals = meals
         .map((m, origIdx) => ({ ...m, origIdx, category: m.category || "غداء" }))
@@ -2127,7 +2994,7 @@ window.deleteMeal = function(idx) {
   const day = ensureDay(state.selectedDate);
   day.meals.splice(idx, 1);
   saveState();
-  renderHome();
+  renderAll();
 };
 
 function renderPlan() {
@@ -2178,41 +3045,174 @@ function updateFastingClock() {
   document.getElementById("fastingTimerDisplay").textContent = `${h}:${m}:${s}`;
 }
 
+/* Smooth Catmull-Rom to Cubic Bezier SVG path builder */
+function buildSmoothBezierPath(points) {
+  if (!points.length) return "";
+  if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+  if (points.length === 2) {
+    const mx = (points[0].x + points[1].x) / 2;
+    return `M ${points[0].x} ${points[0].y} C ${mx} ${points[0].y}, ${mx} ${points[1].y}, ${points[1].x} ${points[1].y}`;
+  }
+  let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i === 0 ? i : i - 1];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return d;
+}
+
+/* 3. VISUAL WEIGHT JOURNEY CURVE & GOAL ETA CALCULATOR */
 function renderWeight() {
-  const latest = state.weights[state.weights.length - 1]?.weight ?? 85.0;
-  const start = state.weights[0]?.weight ?? latest;
+  const sortedWeights = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
+  const latestObj = sortedWeights[sortedWeights.length - 1];
+  const startObj = sortedWeights[0];
+  const latest = Number(latestObj?.weight ?? 85.0);
+  const start = Number(startObj?.weight ?? latest);
   const goal = Number(state.goals.weight) || 75.0;
 
   document.getElementById("currentWeightDisplay").textContent = `${latest} kg`;
   document.getElementById("goalWeightDisplay").textContent = `${goal} kg`;
+  document.getElementById("startWeightDisplay").textContent = `${start} kg`;
+
+  const deltaFromStart = Math.round((latest - start) * 10) / 10;
+  const deltaPrefix = deltaFromStart > 0 ? "+" : "";
+  document.getElementById("totalWeightDeltaDisplay").textContent = `${deltaPrefix}${deltaFromStart} kg`;
+
+  const remToGoal = Math.round(Math.abs(latest - goal) * 10) / 10;
+  document.getElementById("remainingWeightDisplay").textContent = `${remToGoal} kg`;
 
   const totalNeeded = Math.abs(start - goal) || 1;
-  const achieved = Math.max(0, Math.min(100, Math.round((Math.abs(start - latest) / totalNeeded) * 100)));
+  // Progress towards goal direction
+  const movedTowardGoal = goal <= start ? (start - latest) : (latest - start);
+  const achieved = Math.max(0, Math.min(100, Math.round((movedTowardGoal / totalNeeded) * 100)));
   document.getElementById("weightProgressBar").style.width = `${achieved}%`;
-  document.getElementById("weightDiffSummary").textContent = `نسبة التقدم نحو الهدف: ${achieved}%`;
+  document.getElementById("weightDiffSummary").textContent = `نسبة التقدم في رحلة الوزن نحو الهدف: ${achieved}%`;
 
+  // Automatic Estimated Goal Arrival Date Calculation
+  const rateBadge = document.getElementById("weightRateBadge");
+  const etaText = document.getElementById("weightEtaText");
+
+  if (Math.abs(latest - goal) < 0.05) {
+    rateBadge.textContent = "الهدف محقق ✓";
+    etaText.innerHTML = `🎉 تهانينا! لقد وصلت بالفعل إلى وزنك المستهدف (<b>${goal} kg</b>).`;
+  } else if (sortedWeights.length < 2) {
+    rateBadge.textContent = "بانتظار قياس ثانٍ";
+    etaText.textContent = "سجّل قياساً ثانياً في يوم مختلف لحساب التاريخ المتوقع للوصول للهدف تلقائياً.";
+  } else {
+    const firstDateMs = new Date(startObj.date + "T12:00:00").getTime();
+    const lastDateMs = new Date(latestObj.date + "T12:00:00").getTime();
+    const daysElapsed = Math.max(1, Math.round((lastDateMs - firstDateMs) / 86400000));
+    const dailyChange = (latest - start) / daysElapsed;
+    const weeklyChange = Math.round(dailyChange * 7 * 100) / 100;
+    const wSign = weeklyChange > 0 ? "+" : "";
+    rateBadge.textContent = `${wSign}${weeklyChange} kg/أسبوع`;
+
+    const movingRightDirection = (goal < start && dailyChange < -0.004) || (goal > start && dailyChange > 0.004);
+    if (movingRightDirection) {
+      const daysRemaining = Math.min(1825, Math.ceil(Math.abs(latest - goal) / Math.abs(dailyChange)));
+      const etaDate = new Date(lastDateMs + daysRemaining * 86400000);
+      const etaFormatted = etaDate.toLocaleDateString("ar-OM", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      etaText.innerHTML = `التاريخ المتوقع للوصول للهدف: <b>${etaFormatted}</b> (متبقي ~${daysRemaining} يوماً بالمعدل الحالي)`;
+    } else {
+      etaText.textContent = "المعدل الحالي ثابت أو بعيد عن الهدف — التزم بهدف السعرات وسجّل وزنك أسبوعياً لتحديث الموعد المتوقع.";
+    }
+  }
+
+  // Smooth Visual Weight Journey SVG
   const svg = document.getElementById("weightChart");
-  if (!state.weights.length) {
+  if (!sortedWeights.length) {
     svg.innerHTML = "";
   } else {
-    const vals = state.weights.map(w => Number(w.weight));
-    const minV = Math.min(...vals, goal) - 1;
-    const maxV = Math.max(...vals, goal) + 1;
-    const pts = vals.map((v, i) => {
-      const x = state.weights.length === 1 ? 200 : 30 + (i / (state.weights.length - 1)) * 340;
-      const y = 135 - ((v - minV) / Math.max(0.1, maxV - minV)) * 105;
-      return `${x},${y}`;
+    const vals = sortedWeights.map(w => Number(w.weight));
+    const allRefVals = [...vals, goal];
+    const minV = Math.min(...allRefVals) - 1.2;
+    const maxV = Math.max(...allRefVals) + 1.2;
+    const spanV = Math.max(0.5, maxV - minV);
+
+    const chartLeft = 36;
+    const currentEndX = sortedWeights.length === 1 ? 185 : 295;
+    const goalX = 382;
+    const topY = 26;
+    const bottomY = 152;
+    const heightY = bottomY - topY;
+
+    const mapY = v => bottomY - ((v - minV) / spanV) * heightY;
+
+    const loggedPts = sortedWeights.map((w, i) => {
+      const x = sortedWeights.length === 1
+        ? currentEndX
+        : chartLeft + (i / (sortedWeights.length - 1)) * (currentEndX - chartLeft);
+      return {
+        x,
+        y: mapY(Number(w.weight)),
+        weight: Number(w.weight),
+        date: w.date
+      };
     });
+
+    const lastPt = loggedPts[loggedPts.length - 1];
+    const goalPt = { x: goalX, y: mapY(goal) };
+
+    const smoothPath = buildSmoothBezierPath(loggedPts);
+    const areaPath = loggedPts.length > 1
+      ? `${smoothPath} L ${lastPt.x.toFixed(1)} ${bottomY} L ${loggedPts[0].x.toFixed(1)} ${bottomY} Z`
+      : "";
+
+    // Dashed projection curve from Current Weight to Goal Weight
+    const midProjX = (lastPt.x + goalPt.x) / 2;
+    const projectionPath = `M ${lastPt.x.toFixed(1)} ${lastPt.y.toFixed(1)} C ${midProjX.toFixed(1)} ${lastPt.y.toFixed(1)}, ${midProjX.toFixed(1)} ${goalPt.y.toFixed(1)}, ${goalPt.x.toFixed(1)} ${goalPt.y.toFixed(1)}`;
+
     svg.innerHTML = `
-      <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${pts.join(" ")}" />
-      ${pts.map(p => {
-        const [cx, cy] = p.split(",");
-        return `<circle cx="${cx}" cy="${cy}" r="5" fill="#0f172a" />`;
-      }).join("")}
+      <defs>
+        <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#16a34a" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#16a34a" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+
+      <!-- Goal Horizontal Reference Line -->
+      <line x1="20" y1="${goalPt.y.toFixed(1)}" x2="404" y2="${goalPt.y.toFixed(1)}"
+        stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45" />
+
+      <!-- Gradient Area under logged curve -->
+      ${areaPath ? `<path d="${areaPath}" fill="url(#weightAreaGrad)" />` : ""}
+
+      <!-- Dashed Path toward Target Goal -->
+      <path d="${projectionPath}" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" />
+
+      <!-- Smooth Logged Weight Curve -->
+      ${loggedPts.length > 1 ? `<path d="${smoothPath}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" />` : ""}
+
+      <!-- Intermediate Nodes -->
+      ${loggedPts.slice(0, -1).map((p, idx) => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
+        ${idx === 0 ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">${p.weight}</text>` : ""}
+      `).join("")}
+
+      <!-- Active Current Weight Progress Indicator -->
+      <circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="10" fill="#16a34a" opacity="0.2" />
+      <circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="5.5" fill="#16a34a" stroke="#ffffff" stroke-width="2" />
+      <text x="${lastPt.x.toFixed(1)}" y="${(lastPt.y - 12).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${lastPt.weight} kg</text>
+
+      <!-- Target Goal Marker -->
+      <circle cx="${goalPt.x.toFixed(1)}" cy="${goalPt.y.toFixed(1)}" r="6" fill="#0f172a" stroke="#4ade80" stroke-width="2.5" />
+      <text x="${goalPt.x.toFixed(1)}" y="${(goalPt.y - 11).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#16a34a">🎯 ${goal}</text>
     `;
   }
 
-  document.getElementById("weightHistoryList").innerHTML = [...state.weights].reverse().map(w => `
+  document.getElementById("weightHistoryList").innerHTML = [...sortedWeights].reverse().map(w => `
     <div class="meal-item">
       <div class="meal-name">${w.weight} kg</div>
       <div class="meal-meta">${w.date}</div>
@@ -2281,17 +3281,86 @@ function renderAll() {
 }
 
 // Navigation & Calendar Events
-document.querySelectorAll(".nav-item").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const target = btn.dataset.tab;
-    ["home", "plan", "weight", "wellness"].forEach(t => {
-      document.getElementById("tab-" + t).classList.toggle("hidden", t !== target);
-    });
-    document.getElementById("openMealModalBtn").classList.toggle("hidden", target !== "home");
+function switchTab(target) {
+  document.querySelectorAll(".nav-item").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === target);
   });
+  ["home", "plan", "weight", "wellness"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== target);
+  });
+  document.getElementById("openMealModalBtn").classList.toggle("hidden", target !== "home");
+}
+
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
+
+// Topbar Streak Pill Feedback
+document.getElementById("streakPill").onclick = () => {
+  const s = calculateCurrentStreak();
+  if (s > 0) {
+    showToast(`🔥 سلسلة الالتزام: ${s} ${s === 1 ? "يوم" : "أيام"} متتالية! واصل التقدم`);
+  } else {
+    showToast("🔥 سجّل وجبتك الأولى اليوم لبدء سلسلة الالتزام!");
+  }
+};
+
+// Smart Center Hub Shortcuts (Right: Meal Categories | Center: Ring | Left: Actions)
+document.querySelectorAll("[data-hub-meal]").forEach(btn => {
+  btn.onclick = () => {
+    const cat = btn.dataset.hubMeal;
+    const titles = {
+      "فطور": "🌅 إضافة فطور",
+      "غداء": "☀️ إضافة غداء",
+      "عشاء": "🌙 إضافة عشاء",
+      "سناك": "🍎 إضافة سناك"
+    };
+    openFullMealModal({
+      title: titles[cat] || "إضافة وجبة",
+      category: cat
+    });
+  };
+});
+
+document.getElementById("hubRingInteractive").onclick = () => {
+  ringShowPercentMode = !ringShowPercentMode;
+  renderHome();
+};
+
+document.getElementById("hubActionWorkoutBtn").onclick = () => {
+  document.getElementById("customWorkoutNameInput").value = "";
+  document.getElementById("customWorkoutKcalInput").value = "";
+  document.getElementById("quickWorkoutModal").classList.add("open");
+};
+
+document.getElementById("hubActionWaterBtn").onclick = () => {
+  const day = ensureDay(state.selectedDate);
+  day.water = (Number(day.water) || 0) + 250;
+  saveState();
+  renderAll();
+  showToast(`💧 تمت إضافة كوب ماء (+250ml) • المجموع: ${day.water}ml`);
+};
+
+document.getElementById("hubActionWeightBtn").onclick = () => {
+  document.getElementById("weightModal").classList.add("open");
+  setTimeout(() => document.getElementById("weightValueInput").focus(), 120);
+};
+
+document.getElementById("hubActionCoachBtn").onclick = () => {
+  const coachCard = document.getElementById("aiCoachCard");
+  coachCard.scrollIntoView({ behavior: "smooth", block: "center" });
+  coachCard.classList.remove("highlight-pulse");
+  void coachCard.offsetWidth;
+  coachCard.classList.add("highlight-pulse");
+  setTimeout(() => coachCard.classList.remove("highlight-pulse"), 1800);
+};
+
+// AI Coach Button Handlers
+document.getElementById("aiCoachAnalyzeDayBtn").onclick = () => runAiCoachAction("analyze");
+document.getElementById("aiCoachSuggestMealBtn").onclick = () => runAiCoachAction("suggest");
+document.getElementById("aiCoachClearBtn").onclick = () => {
+  document.getElementById("aiCoachResponseBox").classList.remove("show");
+};
 
 document.getElementById("datePillBtn").onclick = () => {
   document.getElementById("monthPanel").classList.toggle("open");
@@ -2335,7 +3404,7 @@ document.querySelectorAll("[data-water]").forEach(btn => {
     const day = ensureDay(state.selectedDate);
     day.water = (Number(day.water) || 0) + Number(btn.dataset.water);
     saveState();
-    renderHome();
+    renderAll();
   };
 });
 
@@ -2343,7 +3412,7 @@ document.getElementById("resetWaterBtn").onclick = () => {
   const day = ensureDay(state.selectedDate);
   day.water = 0;
   saveState();
-  renderHome();
+  renderAll();
 };
 
 // Toast Helper
@@ -2402,7 +3471,6 @@ document.querySelectorAll(".portion-btn").forEach(btn => {
   };
 });
 
-// Keep base values synchronized when user manually edits any nutrition field
 ["mealKcalInput", "mealProteinInput", "mealCarbsInput", "mealFatInput"].forEach(id => {
   document.getElementById(id).addEventListener("input", () => {
     const m = currentPortionMult || 1;
@@ -2449,7 +3517,7 @@ document.getElementById("closeQuickActionsBtn").onclick = () => {
 };
 
 // Backdrop click closes sheets cleanly
-["quickActionsModal", "voiceLogModal", "quickEntryModal", "quickWorkoutModal"].forEach(modalId => {
+["quickActionsModal", "voiceLogModal", "quickEntryModal", "quickWorkoutModal", "weightModal"].forEach(modalId => {
   document.getElementById(modalId).addEventListener("click", (e) => {
     if (e.target.id === modalId) {
       if (modalId === "voiceLogModal") stopVoiceRecordingCleanup();
@@ -2458,7 +3526,7 @@ document.getElementById("closeQuickActionsBtn").onclick = () => {
   });
 });
 
-// Quick Action 1: Meal Scan (Camera/Gallery -> Auto AI Analysis)
+// Quick Action 1: Meal Scan
 document.getElementById("qaMealScanBtn").onclick = () => {
   const inp = document.getElementById("quickMealScanInput");
   inp.value = "";
@@ -2487,7 +3555,7 @@ document.getElementById("quickMealScanInput").onchange = async (e) => {
   }
 };
 
-// Quick Action 3: Nutrition Label Scan (Camera -> Specialized Nutrition Facts AI)
+// Quick Action 3: Nutrition Label Scan
 document.getElementById("qaLabelScanBtn").onclick = () => {
   const inp = document.getElementById("quickLabelScanInput");
   inp.value = "";
@@ -2541,7 +3609,7 @@ document.getElementById("quickLabelScanInput").onchange = async (e) => {
   }
 };
 
-// Quick Action 2: Voice Log (Android WebView / Capacitor Compatible Dual-Engine)
+// Quick Action 2: Voice Log
 let mediaRecorderRef = null;
 let audioChunksRef = [];
 let voiceStreamRef = null;
@@ -2627,7 +3695,6 @@ document.getElementById("voiceRecordBtn").onclick = async () => {
   const statusEl = document.getElementById("voiceStatusText");
   const tBox = document.getElementById("voiceLiveTranscriptBox");
 
-  // If currently recording -> stop and analyze!
   if (isRecordingVoice) {
     isRecordingVoice = false;
     clearInterval(voiceTimerInterval);
@@ -2643,13 +3710,11 @@ document.getElementById("voiceRecordBtn").onclick = async () => {
     return;
   }
 
-  // Start recording
   liveSpeechText = "";
   audioChunksRef = [];
   voiceSeconds = 0;
   document.getElementById("voiceTimerDisplay").textContent = "00:00";
 
-  // Start optional live Web Speech API preview if supported in Android WebView
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SpeechRec) {
     try {
@@ -2761,7 +3826,7 @@ document.getElementById("voiceRecordBtn").onclick = async () => {
   }
 };
 
-// Quick Action 4: Quick Entry (2-Second Name + Category + Calories)
+// Quick Action 4: Quick Entry
 document.getElementById("qaQuickEntryBtn").onclick = () => {
   document.getElementById("quickActionsModal").classList.remove("open");
   document.getElementById("quickEntryNameInput").value = "";
@@ -2798,7 +3863,7 @@ document.getElementById("qaQuickWaterBtn").onclick = () => {
   day.water = (Number(day.water) || 0) + 250;
   saveState();
   document.getElementById("quickActionsModal").classList.remove("open");
-  renderHome();
+  renderAll();
   showToast(`💧 تمت إضافة كوب ماء (+250ml) • المجموع: ${day.water}ml`);
 };
 
@@ -2919,7 +3984,6 @@ document.getElementById("aiEstimateMealBtn").onclick = async () => {
     return;
   }
 
-  // If photo is attached but no Gemini API key yet -> guide directly to Settings
   if (hasPhoto && !hasKey) {
     showAiFeedback(
       "warn",
@@ -2929,7 +3993,6 @@ document.getElementById("aiEstimateMealBtn").onclick = async () => {
     return;
   }
 
-  // If text-only and no Gemini API key yet -> use smart local Arabic/English food estimator
   if (!hasPhoto && !hasKey) {
     const est = localSmartFoodEstimate(desc);
     document.getElementById("mealNameInput").value = est.name;
@@ -2946,7 +4009,6 @@ document.getElementById("aiEstimateMealBtn").onclick = async () => {
     return;
   }
 
-  // Full Gemini API Multimodal Analysis (Text and/or Photo)
   const origLabel = btn.innerHTML;
   btn.disabled = true;
   btn.innerHTML = "⏳ جاري التحليل...";
@@ -3061,12 +4123,22 @@ document.getElementById("closeWeightModalBtn").onclick = () => {
 };
 document.getElementById("saveWeightBtn").onclick = () => {
   const val = parseFloat(document.getElementById("weightValueInput").value);
-  if (isNaN(val) || val <= 0) return;
-  state.weights.push({ date: state.selectedDate, weight: val });
+  if (isNaN(val) || val <= 0) {
+    showToast("⚠️ أدخل وزناً صحيحاً أولاً");
+    return;
+  }
+  // Update if same date already exists, otherwise push
+  const existingIdx = state.weights.findIndex(w => w.date === state.selectedDate);
+  if (existingIdx >= 0) {
+    state.weights[existingIdx].weight = val;
+  } else {
+    state.weights.push({ date: state.selectedDate, weight: val });
+  }
   saveState();
   document.getElementById("weightValueInput").value = "";
   document.getElementById("weightModal").classList.remove("open");
   renderWeight();
+  showToast(`⚖️ تم تسجيل الوزن (${val} kg) وتحديث رحلة الوزن`);
 };
 
 // Wellness Activity
@@ -3075,7 +4147,8 @@ document.getElementById("saveActivityBtn").onclick = () => {
   day.steps = Number(document.getElementById("stepsInput").value) || 0;
   day.extraBurn = Number(document.getElementById("extraBurnInput").value) || 0;
   saveState();
-  renderHome();
+  renderAll();
+  showToast("✅ تم حفظ النشاط والخطوات");
 };
 
 // Settings, Gemini API Key & Language
@@ -3132,6 +4205,7 @@ document.getElementById("saveSettingsBtn").onclick = () => {
   saveState();
   document.getElementById("settingsModal").classList.remove("open");
   renderAll();
+  showToast("✅ تم حفظ الإعدادات");
 };
 
 document.getElementById("openLanguagePickerBtn").onclick = () => {
@@ -3154,7 +4228,7 @@ document.getElementById("exportDataBtn").onclick = () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "calsnap-backup.json";
+  a.download = "calsnap-v1.8-backup.json";
   a.click();
   URL.revokeObjectURL(url);
 };
