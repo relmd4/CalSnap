@@ -1,6 +1,6 @@
 {
   "appId": "com.masari.alsihhi",
-  "appName": "مساري الصحي",
+  "appName": "CalSnap",
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
