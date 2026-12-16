@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>CalSnap — v1.6</title>
+<title>CalSnap — v1.7</title>
 <meta name="theme-color" content="#0f172a" />
 <link rel="manifest" href="manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -787,6 +787,234 @@ body {
 .hidden {
   display: none !important;
 }
+
+/* Quick Actions Bottom Sheet */
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 0 auto 14px;
+}
+
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.qa-card {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 18px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.qa-card:active {
+  transform: scale(0.97);
+}
+
+.qa-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.qa-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.qa-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.qa-shortcuts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.qa-shortcut-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.qa-shortcut-btn:active {
+  transform: scale(0.98);
+}
+
+/* Portion Multiplier Bar */
+.portion-bar-wrap {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.portion-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.portion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.portion-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 8px 4px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  transition: all 0.15s ease;
+}
+
+.portion-btn .p-mult {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.portion-btn .p-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.portion-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+/* Voice Recorder UI */
+.voice-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 6px 6px;
+}
+
+.mic-btn {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.mic-btn.recording {
+  background: var(--danger);
+  animation: pulseMic 1.25s infinite;
+}
+
+@keyframes pulseMic {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  70% { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.voice-timer {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* Floating Toast */
+.app-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: 92vw;
+  text-align: center;
+}
+
+.app-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 </style>
 </head>
 <body>
@@ -798,7 +1026,7 @@ body {
       <span style="font-weight:800;color:var(--primary);">CalSnap</span>
       <span style="opacity:0.35;">|</span>
       <span id="currentDateLabel">اليوم</span>
-      <span class="version-tag">v1.6</span>
+      <span class="version-tag">v1.7</span>
     </button>
     <div style="display:flex;align-items:center;gap:6px;">
       <div class="icon-pill" id="streakPill">🔥 <span id="streakCount">0</span></div>
@@ -981,6 +1209,156 @@ body {
   </button>
 </nav>
 
+<!-- Floating Toast -->
+<div class="app-toast" id="appToast"></div>
+
+<!-- Hidden Quick Scan Inputs -->
+<input type="file" accept="image/*" id="quickMealScanInput" hidden />
+<input type="file" accept="image/*" capture="environment" id="quickLabelScanInput" hidden />
+
+<!-- 1. Quick Actions Bottom Sheet (+) -->
+<div class="modal-backdrop" id="quickActionsModal">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="section-title">
+      <span>إضافة سريعة</span>
+      <button class="mini-btn" id="closeQuickActionsBtn">✕</button>
+    </div>
+
+    <div class="qa-grid">
+      <button type="button" class="qa-card" id="qaMealScanBtn">
+        <div class="qa-circle" style="background:var(--primary-soft);color:var(--primary);">📸</div>
+        <div class="qa-title">مسح وجبة</div>
+        <div class="qa-sub">صوّر الصحن للتحليل التلقائي</div>
+      </button>
+
+      <button type="button" class="qa-card" id="qaVoiceLogBtn">
+        <div class="qa-circle" style="background:#e0e7ff;color:#4338ca;">🎙️</div>
+        <div class="qa-title">تسجيل صوتي</div>
+        <div class="qa-sub">اذكر وجبتك بالعربية صوتياً</div>
+      </button>
+
+      <button type="button" class="qa-card" id="qaLabelScanBtn">
+        <div class="qa-circle" style="background:var(--warn-soft);color:var(--warn);">🏷️</div>
+        <div class="qa-title">مسح ملصق التغذية</div>
+        <div class="qa-sub">قراءة جدول الحقائق الغذائية</div>
+      </button>
+
+      <button type="button" class="qa-card" id="qaQuickEntryBtn">
+        <div class="qa-circle" style="background:#f1f5f9;color:#0f172a;">⚡</div>
+        <div class="qa-title">إدخال سريع</div>
+        <div class="qa-sub">الاسم والتصنيف والسعرات فقط</div>
+      </button>
+    </div>
+
+    <div class="qa-shortcuts-row">
+      <button type="button" class="qa-shortcut-btn" id="qaQuickWaterBtn">
+        <span>💧</span>
+        <span>كوب ماء (+250ml)</span>
+      </button>
+      <button type="button" class="qa-shortcut-btn" id="qaQuickWorkoutBtn">
+        <span>🏃</span>
+        <span>تسجيل تمرين</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Voice Log Modal -->
+<div class="modal-backdrop" id="voiceLogModal">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="section-title">
+      <span>🎙️ تسجيل وجبة بالصوت</span>
+      <button class="mini-btn" id="closeVoiceLogBtn">✕</button>
+    </div>
+
+    <div class="voice-box">
+      <button type="button" class="mic-btn" id="voiceRecordBtn">🎙️</button>
+      <div class="voice-timer" id="voiceTimerDisplay">00:00</div>
+      <div class="voice-status" id="voiceStatusText">اضغط على المايكروفون وتحدث بالعربية<br>(مثال: «أكلت صحن عيش مع صدر دجاج مشوي»)</div>
+    </div>
+
+    <div id="voiceLiveTranscriptBox" class="ai-feedback" style="margin-top:10px;"></div>
+
+    <div class="field" style="margin-top:14px;">
+      <label>أو اكتب / استخدم مايكروفون لوحة المفاتيح مباشرة</label>
+      <div style="display:flex;gap:8px;">
+        <input class="input" id="voiceFallbackInput" placeholder="مثال: بيضتين مسلوقتين مع خبز أسمر" />
+        <button type="button" class="primary-btn" id="voiceAnalyzeTextBtn" style="width:auto;white-space:nowrap;padding:10px 14px;">✨ تحليل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Quick Entry Mini-Modal -->
+<div class="modal-backdrop" id="quickEntryModal">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="section-title">
+      <span>⚡ إدخال سريع خلال ثانيتين</span>
+      <button class="mini-btn" id="closeQuickEntryBtn">✕</button>
+    </div>
+
+    <div class="field">
+      <label>اسم الوجبة</label>
+      <input class="input" id="quickEntryNameInput" placeholder="مثال: قهوة لاتيه أو شاورما" />
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field">
+        <label>التصنيف</label>
+        <select class="select" id="quickEntryCatInput">
+          <option value="فطور">🌅 فطور</option>
+          <option value="غداء">☀️ غداء</option>
+          <option value="عشاء">🌙 عشاء</option>
+          <option value="سناك">🍎 سناك</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>السعرات (kcal)</label>
+        <input class="input" type="number" id="quickEntryKcalInput" placeholder="250" />
+      </div>
+    </div>
+
+    <button type="button" class="primary-btn" id="saveQuickEntryBtn">⚡ حفظ الوجبة فوراً</button>
+  </div>
+</div>
+
+<!-- 4. Quick Workout Mini-Modal -->
+<div class="modal-backdrop" id="quickWorkoutModal">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="section-title">
+      <span>🏃 تسجيل تمرين سريع</span>
+      <button class="mini-btn" id="closeQuickWorkoutBtn">✕</button>
+    </div>
+
+    <div class="field">
+      <label>اختر تمريناً جاهزاً بضغطة واحدة</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="chip-btn workout-preset-btn" data-wname="مشي سريع 30 دقيقة" data-wkcal="130" style="padding:10px;border-radius:12px;">🚶 مشي 30 د (130 سعرة)</button>
+        <button type="button" class="chip-btn workout-preset-btn" data-wname="جري 20 دقيقة" data-wkcal="210" style="padding:10px;border-radius:12px;">🏃 جري 20 د (210 سعرة)</button>
+        <button type="button" class="chip-btn workout-preset-btn" data-wname="تمارين مقاومة 30 دقيقة" data-wkcal="180" style="padding:10px;border-radius:12px;">💪 مقاومة 30 د (180 سعرة)</button>
+        <button type="button" class="chip-btn workout-preset-btn" data-wname="لعب كرة القدم ساعة" data-wkcal="480" style="padding:10px;border-radius:12px;">⚽ كرة قدم ساعة (480 سعرة)</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px;">
+      <div class="field">
+        <label>أو اكتب اسم التمرين</label>
+        <input class="input" id="customWorkoutNameInput" placeholder="مثال: سباحة 30 دقيقة" />
+      </div>
+      <div class="field">
+        <label>السعرات المحروقة</label>
+        <input class="input" type="number" id="customWorkoutKcalInput" placeholder="200" />
+      </div>
+    </div>
+
+    <button type="button" class="primary-btn" id="saveQuickWorkoutBtn">🏃 تسجيل التمرين</button>
+  </div>
+</div>
+
 <!-- Add / Edit Meal Modal with Meal Scan AI & Category Selector -->
 <div class="modal-backdrop" id="mealModal">
   <div class="sheet">
@@ -1022,6 +1400,32 @@ body {
         <button type="button" class="mini-btn hidden" id="removeMealPhotoBtn" style="color:var(--danger);">✕ حذف الصورة</button>
       </div>
       <img id="mealPhotoPreview" style="display:none;width:100%;max-height:175px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid var(--border);" alt="معاينة الوجبة" />
+    </div>
+
+    <!-- Portion Multiplier Bar -->
+    <div class="portion-bar-wrap" id="portionBarWrap">
+      <div class="portion-bar-header">
+        <span>⚖️ تعديل الكمية التلقائي (الحصة)</span>
+        <span id="activePortionLabel" style="color:var(--primary);">1x (كاملة)</span>
+      </div>
+      <div class="portion-grid">
+        <button type="button" class="portion-btn" data-mult="0.5">
+          <span class="p-mult">0.5x</span>
+          <span class="p-lbl">نصف</span>
+        </button>
+        <button type="button" class="portion-btn active" data-mult="1">
+          <span class="p-mult">1x</span>
+          <span class="p-lbl">كاملة</span>
+        </button>
+        <button type="button" class="portion-btn" data-mult="1.5">
+          <span class="p-mult">1.5x</span>
+          <span class="p-lbl">كمية ونصف</span>
+        </button>
+        <button type="button" class="portion-btn" data-mult="2">
+          <span class="p-mult">2x</span>
+          <span class="p-lbl">مضاعفة</span>
+        </button>
+      </div>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -1125,7 +1529,7 @@ body {
 
     <button class="primary-btn" style="margin-top:14px;" id="saveSettingsBtn">حفظ الإعدادات</button>
     <div style="text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;font-weight:700;color:var(--muted);">
-      CalSnap v1.6
+      CalSnap v1.7
     </div>
   </div>
 </div>
@@ -1431,6 +1835,84 @@ async function analyzeMealWithGemini(textDesc, imageDataUrl) {
   return JSON.parse(cleaned);
 }
 
+
+async function analyzeNutritionLabelWithGemini(imageDataUrl) {
+  const apiKey = (state.geminiApiKey || "").trim();
+  const [meta, base64Data] = imageDataUrl.split(",");
+  const mimeMatch = meta.match(/data:(.*?);base64/);
+  const mimeType = mimeMatch ? mimeMatch[1] : "image/jpeg";
+
+  const promptText = `أنت خبير قراءة ملصقات التغذية (Nutrition Facts / الحقائق الغذائية) بدقة عالية.
+اقرأ جدول الحقائق الغذائية في الصورة المرفقة بدقة واستخرج القيم الغذائية لـ **حصة واحدة فقط (Per Serving)** وليس لكل 100 جرام إلا إذا كانت الحصة الواحدة تساوي 100 جرام.
+إذا كان اسم المنتج ظاهراً اكتبه بالعربية، وإلا اكتب "منتج غذائي".
+أعد النتيجة بصيغة JSON فقط بدون أي نص إضافي:
+{
+  "name": "اسم المنتج بالعربية",
+  "category": "سناك",
+  "kcal": 150,
+  "protein": 5,
+  "carbs": 20,
+  "fat": 6,
+  "note": "لكل حصة واحدة (اذكر حجم الحصة المذكور على الملصق إن وجد)"
+}`;
+
+  const data = await callGeminiWithFallback(apiKey, {
+    contents: [{
+      parts: [
+        { inlineData: { mimeType, data: base64Data } },
+        { text: promptText }
+      ]
+    }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.1
+    }
+  });
+
+  const rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const cleaned = rawJsonText.replace(/```json|```/gi, "").trim();
+  return JSON.parse(cleaned);
+}
+
+async function analyzeVoiceAudioWithGemini(audioDataUrl, transcriptHint = "") {
+  const apiKey = (state.geminiApiKey || "").trim();
+  const [meta, base64Data] = audioDataUrl.split(",");
+  const mimeMatch = meta.match(/data:(.*?);base64/);
+  const mimeType = mimeMatch ? mimeMatch[1] : "audio/webm";
+
+  const promptText = `أنت خبير تغذية عربي متخصص في الأطعمة الخليجية والعُمانية والعالمية.
+استمع إلى التسجيل الصوتي المرفق للمستخدم وهو يصف وجبته باللغة العربية${transcriptHint ? ` (النص المبدئي: "${transcriptHint}")` : ""}.
+استخرج اسم الوجبة بالعربية بشكل واضح، وصنّفها إلى أحد التصنيفات الأربعة فقط ("فطور" أو "غداء" أو "عشاء" أو "سناك")، وقدّر السعرات الحرارية والماكروز بدقة واقعية.
+أعد النتيجة بصيغة JSON فقط بدون أي نص إضافي:
+{
+  "transcript": "ما قاله المستخدم نصياً",
+  "name": "اسم الوجبة بالعربية",
+  "category": "غداء",
+  "kcal": 450,
+  "protein": 30,
+  "carbs": 48,
+  "fat": 14,
+  "note": "ملاحظة قصيرة جداً بالعربية عن الكمية المقدرة"
+}`;
+
+  const data = await callGeminiWithFallback(apiKey, {
+    contents: [{
+      parts: [
+        { inlineData: { mimeType, data: base64Data } },
+        { text: promptText }
+      ]
+    }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.2
+    }
+  });
+
+  const rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const cleaned = rawJsonText.replace(/```json|```/gi, "").trim();
+  return JSON.parse(cleaned);
+}
+
 function applyLanguage() {
   const isAr = state.lang === "ar";
   document.documentElement.lang = state.lang;
@@ -1550,9 +2032,9 @@ function renderHome() {
   const macroGrid = document.getElementById("macroGrid");
   if (activeMacroTab === "main") {
     macroGrid.innerHTML = `
-      <div class="macro-box"><div class="macro-label">البروتين</div><div class="macro-val">${protein}g</div></div>
-      <div class="macro-box"><div class="macro-label">الكارب</div><div class="macro-val">${carbs}g</div></div>
-      <div class="macro-box"><div class="macro-label">الدهون</div><div class="macro-val">${fat}g</div></div>
+      <div class="macro-box"><div class="macro-label">البروتين</div><div class="macro-val">${Math.round(protein * 10) / 10}g</div></div>
+      <div class="macro-box"><div class="macro-label">الكارب</div><div class="macro-val">${Math.round(carbs * 10) / 10}g</div></div>
+      <div class="macro-box"><div class="macro-label">الدهون</div><div class="macro-val">${Math.round(fat * 10) / 10}g</div></div>
     `;
   } else if (activeMacroTab === "extra") {
     const sugar = Math.round(carbs * 0.2);
@@ -1626,6 +2108,7 @@ window.editMeal = function(idx) {
   document.getElementById("mealProteinInput").value = m.protein ?? "";
   document.getElementById("mealCarbsInput").value = m.carbs ?? "";
   document.getElementById("mealFatInput").value = m.fat ?? "";
+  setBaseMealValues(m.kcal, m.protein, m.carbs, m.fat);
   tempMealPhoto = m.photo || null;
   const img = document.getElementById("mealPhotoPreview");
   const remBtn = document.getElementById("removeMealPhotoBtn");
@@ -1863,21 +2346,503 @@ document.getElementById("resetWaterBtn").onclick = () => {
   renderHome();
 };
 
-// Meal Modal Open / Close / Photo Compression
-document.getElementById("openMealModalBtn").onclick = () => {
+// Toast Helper
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("appToast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+// Portion Multiplier Engine (Zero-Drift Base Values)
+let baseMealValues = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
+let currentPortionMult = 1;
+
+const PORTION_LABELS = {
+  "0.5": "0.5x (نصف)",
+  "1": "1x (كاملة)",
+  "1.5": "1.5x (كمية ونصف)",
+  "2": "2x (مضاعفة)"
+};
+
+function updatePortionButtonsUI(mult) {
+  document.querySelectorAll(".portion-btn").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.mult) === Number(mult));
+  });
+  const lbl = document.getElementById("activePortionLabel");
+  if (lbl) lbl.textContent = PORTION_LABELS[String(mult)] || `${mult}x`;
+}
+
+function setBaseMealValues(kcal, protein, carbs, fat) {
+  baseMealValues = {
+    kcal: Number(kcal) || 0,
+    protein: Number(protein) || 0,
+    carbs: Number(carbs) || 0,
+    fat: Number(fat) || 0
+  };
+  currentPortionMult = 1;
+  updatePortionButtonsUI(1);
+}
+
+function applyPortionMultiplier(mult) {
+  currentPortionMult = Number(mult) || 1;
+  updatePortionButtonsUI(currentPortionMult);
+  const fmt = v => Math.round(v * currentPortionMult * 10) / 10;
+  document.getElementById("mealKcalInput").value = Math.round(baseMealValues.kcal * currentPortionMult);
+  document.getElementById("mealProteinInput").value = fmt(baseMealValues.protein);
+  document.getElementById("mealCarbsInput").value = fmt(baseMealValues.carbs);
+  document.getElementById("mealFatInput").value = fmt(baseMealValues.fat);
+}
+
+document.querySelectorAll(".portion-btn").forEach(btn => {
+  btn.onclick = () => {
+    applyPortionMultiplier(Number(btn.dataset.mult));
+  };
+});
+
+// Keep base values synchronized when user manually edits any nutrition field
+["mealKcalInput", "mealProteinInput", "mealCarbsInput", "mealFatInput"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    const m = currentPortionMult || 1;
+    baseMealValues.kcal = (Number(document.getElementById("mealKcalInput").value) || 0) / m;
+    baseMealValues.protein = (Number(document.getElementById("mealProteinInput").value) || 0) / m;
+    baseMealValues.carbs = (Number(document.getElementById("mealCarbsInput").value) || 0) / m;
+    baseMealValues.fat = (Number(document.getElementById("mealFatInput").value) || 0) / m;
+  });
+});
+
+function openFullMealModal(options = {}) {
   editingMealIndex = null;
-  tempMealPhoto = null;
+  tempMealPhoto = options.photo || null;
   clearAiFeedback();
-  document.getElementById("mealModalTitle").textContent = "إضافة وجبة";
-  document.getElementById("mealCategoryInput").value = getDefaultCategoryByTime();
-  document.getElementById("mealNameInput").value = "";
-  document.getElementById("mealKcalInput").value = "";
-  document.getElementById("mealProteinInput").value = "";
-  document.getElementById("mealCarbsInput").value = "";
-  document.getElementById("mealFatInput").value = "";
-  document.getElementById("mealPhotoPreview").style.display = "none";
-  document.getElementById("removeMealPhotoBtn").classList.add("hidden");
+  document.getElementById("mealModalTitle").textContent = options.title || "إضافة وجبة";
+  document.getElementById("mealCategoryInput").value = options.category || getDefaultCategoryByTime();
+  document.getElementById("mealNameInput").value = options.name || "";
+  document.getElementById("mealKcalInput").value = options.kcal !== undefined ? options.kcal : "";
+  document.getElementById("mealProteinInput").value = options.protein !== undefined ? options.protein : "";
+  document.getElementById("mealCarbsInput").value = options.carbs !== undefined ? options.carbs : "";
+  document.getElementById("mealFatInput").value = options.fat !== undefined ? options.fat : "";
+  setBaseMealValues(options.kcal || 0, options.protein || 0, options.carbs || 0, options.fat || 0);
+
+  const img = document.getElementById("mealPhotoPreview");
+  const remBtn = document.getElementById("removeMealPhotoBtn");
+  if (tempMealPhoto) {
+    img.src = tempMealPhoto;
+    img.style.display = "block";
+    remBtn.classList.remove("hidden");
+  } else {
+    img.style.display = "none";
+    remBtn.classList.add("hidden");
+  }
   document.getElementById("mealModal").classList.add("open");
+}
+
+// Floating (+) Button -> Open Quick Actions Bottom Sheet
+document.getElementById("openMealModalBtn").onclick = () => {
+  document.getElementById("quickActionsModal").classList.add("open");
+};
+
+document.getElementById("closeQuickActionsBtn").onclick = () => {
+  document.getElementById("quickActionsModal").classList.remove("open");
+};
+
+// Backdrop click closes sheets cleanly
+["quickActionsModal", "voiceLogModal", "quickEntryModal", "quickWorkoutModal"].forEach(modalId => {
+  document.getElementById(modalId).addEventListener("click", (e) => {
+    if (e.target.id === modalId) {
+      if (modalId === "voiceLogModal") stopVoiceRecordingCleanup();
+      document.getElementById(modalId).classList.remove("open");
+    }
+  });
+});
+
+// Quick Action 1: Meal Scan (Camera/Gallery -> Auto AI Analysis)
+document.getElementById("qaMealScanBtn").onclick = () => {
+  const inp = document.getElementById("quickMealScanInput");
+  inp.value = "";
+  inp.click();
+};
+
+document.getElementById("quickMealScanInput").onchange = async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  document.getElementById("quickActionsModal").classList.remove("open");
+  try {
+    const dataUrl = await compressImageToDataUrl(file, 1024, 0.82);
+    openFullMealModal({ title: "📸 مسح وجبة ذكي", photo: dataUrl });
+    const hasKey = Boolean((state.geminiApiKey || "").trim());
+    if (!hasKey) {
+      showAiFeedback(
+        "warn",
+        `🔑 لتحليل صور الوجبات تلقائياً، أضف مفتاح <b>Gemini API</b> في الإعدادات.<br>
+         <button type="button" class="mini-btn" style="margin-top:6px;" onclick="openSettingsForApiKey()">⚙️ فتح الإعدادات لإضافة المفتاح</button>`
+      );
+      return;
+    }
+    document.getElementById("aiEstimateMealBtn").click();
+  } catch {
+    showToast("⚠️ تعذّر قراءة الصورة");
+  }
+};
+
+// Quick Action 3: Nutrition Label Scan (Camera -> Specialized Nutrition Facts AI)
+document.getElementById("qaLabelScanBtn").onclick = () => {
+  const inp = document.getElementById("quickLabelScanInput");
+  inp.value = "";
+  inp.click();
+};
+
+document.getElementById("quickLabelScanInput").onchange = async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  document.getElementById("quickActionsModal").classList.remove("open");
+  try {
+    const dataUrl = await compressImageToDataUrl(file, 1280, 0.86);
+    openFullMealModal({ title: "🏷️ مسح ملصق التغذية", category: "سناك", photo: dataUrl });
+    const hasKey = Boolean((state.geminiApiKey || "").trim());
+    if (!hasKey) {
+      showAiFeedback(
+        "warn",
+        `🔑 لقراءة جدول الحقائق الغذائية تلقائياً، أضف مفتاح <b>Gemini API</b> في الإعدادات.<br>
+         <button type="button" class="mini-btn" style="margin-top:6px;" onclick="openSettingsForApiKey()">⚙️ فتح الإعدادات لإضافة المفتاح</button>`
+      );
+      return;
+    }
+    const aiBtn = document.getElementById("aiEstimateMealBtn");
+    const origLabel = aiBtn.innerHTML;
+    aiBtn.disabled = true;
+    aiBtn.innerHTML = "⏳ جاري قراءة الملصق...";
+    showAiFeedback("success", "🏷️ جاري استخراج قيم الحصة الواحدة من جدول الحقائق الغذائية...");
+    try {
+      const res = await analyzeNutritionLabelWithGemini(dataUrl);
+      if (res.name) document.getElementById("mealNameInput").value = res.name;
+      if (res.category) document.getElementById("mealCategoryInput").value = res.category;
+      const kcal = Math.round(Number(res.kcal) || 0);
+      const protein = Math.round((Number(res.protein) || 0) * 10) / 10;
+      const carbs = Math.round((Number(res.carbs) || 0) * 10) / 10;
+      const fat = Math.round((Number(res.fat) || 0) * 10) / 10;
+      document.getElementById("mealKcalInput").value = kcal;
+      document.getElementById("mealProteinInput").value = protein;
+      document.getElementById("mealCarbsInput").value = carbs;
+      document.getElementById("mealFatInput").value = fat;
+      setBaseMealValues(kcal, protein, carbs, fat);
+      const noteHtml = res.note ? `<br><span style="font-weight:600;">${res.note}</span>` : "";
+      showAiFeedback("success", `✅ تمت قراءة ملصق التغذية للحصة الواحدة! استخدم شريط الكمية أعلاه لمضاعفة أو تنصيف الحصة.${noteHtml}`);
+    } catch (err) {
+      showAiFeedback("error", `⚠️ تعذّر قراءة الملصق: ${err.message}`);
+    } finally {
+      aiBtn.disabled = false;
+      aiBtn.innerHTML = origLabel;
+    }
+  } catch {
+    showToast("⚠️ تعذّر قراءة صورة الملصق");
+  }
+};
+
+// Quick Action 2: Voice Log (Android WebView / Capacitor Compatible Dual-Engine)
+let mediaRecorderRef = null;
+let audioChunksRef = [];
+let voiceStreamRef = null;
+let speechRecRef = null;
+let voiceTimerInterval = null;
+let voiceSeconds = 0;
+let isRecordingVoice = false;
+let liveSpeechText = "";
+
+function stopVoiceRecordingCleanup() {
+  isRecordingVoice = false;
+  clearInterval(voiceTimerInterval);
+  const btn = document.getElementById("voiceRecordBtn");
+  if (btn) {
+    btn.classList.remove("recording");
+    btn.textContent = "🎙️";
+  }
+  if (speechRecRef) {
+    try { speechRecRef.stop(); } catch {}
+    speechRecRef = null;
+  }
+  if (mediaRecorderRef && mediaRecorderRef.state !== "inactive") {
+    try { mediaRecorderRef.stop(); } catch {}
+  }
+  if (voiceStreamRef) {
+    voiceStreamRef.getTracks().forEach(t => t.stop());
+    voiceStreamRef = null;
+  }
+}
+
+document.getElementById("qaVoiceLogBtn").onclick = () => {
+  document.getElementById("quickActionsModal").classList.remove("open");
+  stopVoiceRecordingCleanup();
+  voiceSeconds = 0;
+  liveSpeechText = "";
+  document.getElementById("voiceTimerDisplay").textContent = "00:00";
+  document.getElementById("voiceStatusText").innerHTML = 'اضغط على المايكروفون وتحدث بالعربية<br>(مثال: «أكلت صحن عيش مع صدر دجاج مشوي»)';
+  const tBox = document.getElementById("voiceLiveTranscriptBox");
+  tBox.className = "ai-feedback";
+  tBox.innerHTML = "";
+  document.getElementById("voiceFallbackInput").value = "";
+  document.getElementById("voiceLogModal").classList.add("open");
+};
+
+document.getElementById("closeVoiceLogBtn").onclick = () => {
+  stopVoiceRecordingCleanup();
+  document.getElementById("voiceLogModal").classList.remove("open");
+};
+
+async function processVoiceTextDescription(text) {
+  const cleanText = (text || "").trim();
+  if (!cleanText) {
+    showToast("✍️ اكتب أو سجّل وصف الوجبة أولاً");
+    return;
+  }
+  document.getElementById("voiceLogModal").classList.remove("open");
+  const hasKey = Boolean((state.geminiApiKey || "").trim());
+  if (!hasKey) {
+    const est = localSmartFoodEstimate(cleanText);
+    openFullMealModal({
+      title: "🎙️ وجبة مسجلة",
+      category: getDefaultCategoryByTime(),
+      name: est.name,
+      kcal: est.kcal,
+      protein: est.protein,
+      carbs: est.carbs,
+      fat: est.fat
+    });
+    showAiFeedback("warn", "✅ تم التقدير المبدئي من النص! أضف مفتاح Gemini API في الإعدادات للحصول على دقة الذكاء الاصطناعي الكاملة.");
+    return;
+  }
+
+  openFullMealModal({ title: "🎙️ تحليل الوجبة صوتياً", name: cleanText });
+  document.getElementById("aiEstimateMealBtn").click();
+}
+
+document.getElementById("voiceAnalyzeTextBtn").onclick = () => {
+  processVoiceTextDescription(document.getElementById("voiceFallbackInput").value);
+};
+
+document.getElementById("voiceRecordBtn").onclick = async () => {
+  const btn = document.getElementById("voiceRecordBtn");
+  const statusEl = document.getElementById("voiceStatusText");
+  const tBox = document.getElementById("voiceLiveTranscriptBox");
+
+  // If currently recording -> stop and analyze!
+  if (isRecordingVoice) {
+    isRecordingVoice = false;
+    clearInterval(voiceTimerInterval);
+    btn.classList.remove("recording");
+    btn.textContent = "⏳";
+    statusEl.textContent = "⏳ جاري تحليل التسجيل الصوتي بالذكاء الاصطناعي...";
+    if (speechRecRef) {
+      try { speechRecRef.stop(); } catch {}
+    }
+    if (mediaRecorderRef && mediaRecorderRef.state !== "inactive") {
+      mediaRecorderRef.stop();
+    }
+    return;
+  }
+
+  // Start recording
+  liveSpeechText = "";
+  audioChunksRef = [];
+  voiceSeconds = 0;
+  document.getElementById("voiceTimerDisplay").textContent = "00:00";
+
+  // Start optional live Web Speech API preview if supported in Android WebView
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec) {
+    try {
+      speechRecRef = new SpeechRec();
+      speechRecRef.lang = "ar-OM";
+      speechRecRef.interimResults = true;
+      speechRecRef.continuous = true;
+      speechRecRef.onresult = (ev) => {
+        let txt = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          txt += ev.results[i][0].transcript + " ";
+        }
+        liveSpeechText = txt.trim();
+        if (liveSpeechText) {
+          tBox.className = "ai-feedback show success";
+          tBox.innerHTML = `🗣️ <b>النص الملتقط:</b> ${liveSpeechText}`;
+          document.getElementById("voiceFallbackInput").value = liveSpeechText;
+        }
+      };
+      speechRecRef.onerror = () => {};
+      speechRecRef.start();
+    } catch {}
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+    statusEl.innerHTML = "⚠️ المايكروفون المباشر غير متاح في هذه الواجهة.<br>استخدم مايكروفون لوحة المفاتيح 🎤 في الخانة أدناه:";
+    document.getElementById("voiceFallbackInput").focus();
+    return;
+  }
+
+  try {
+    voiceStreamRef = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mimeCandidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+    const supportedMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+    mediaRecorderRef = supportedMime ? new MediaRecorder(voiceStreamRef, { mimeType: supportedMime }) : new MediaRecorder(voiceStreamRef);
+
+    mediaRecorderRef.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) audioChunksRef.push(ev.data);
+    };
+
+    mediaRecorderRef.onstop = async () => {
+      if (voiceStreamRef) {
+        voiceStreamRef.getTracks().forEach(t => t.stop());
+        voiceStreamRef = null;
+      }
+      btn.textContent = "🎙️";
+
+      const blobType = mediaRecorderRef.mimeType || "audio/webm";
+      const audioBlob = new Blob(audioChunksRef, { type: blobType });
+      const hasKey = Boolean((state.geminiApiKey || "").trim());
+
+      if (!hasKey) {
+        if (liveSpeechText) {
+          processVoiceTextDescription(liveSpeechText);
+        } else {
+          statusEl.innerHTML = "🔑 لتحليل التسجيل الصوتي مباشرة، أضف مفتاح <b>Gemini API</b> في الإعدادات أو اكتب الوجبة في الخانة أدناه.";
+        }
+        return;
+      }
+
+      try {
+        const reader = new FileReader();
+        reader.onloadend = async () => {
+          const audioDataUrl = reader.result;
+          try {
+            const res = await analyzeVoiceAudioWithGemini(audioDataUrl, liveSpeechText);
+            document.getElementById("voiceLogModal").classList.remove("open");
+            openFullMealModal({
+              title: "🎙️ نتيجة التسجيل الصوتي",
+              category: ["فطور", "غداء", "عشاء", "سناك"].includes(res.category) ? res.category : getDefaultCategoryByTime(),
+              name: res.name || res.transcript || liveSpeechText || "وجبة صوتية",
+              kcal: Math.round(Number(res.kcal) || 0),
+              protein: Math.round((Number(res.protein) || 0) * 10) / 10,
+              carbs: Math.round((Number(res.carbs) || 0) * 10) / 10,
+              fat: Math.round((Number(res.fat) || 0) * 10) / 10
+            });
+            const spokenLine = res.transcript ? `🗣️ «${res.transcript}»<br>` : "";
+            const noteLine = res.note ? `<span style="font-weight:600;">${res.note}</span>` : "";
+            showAiFeedback("success", `✅ تم تحليل صوتك وتعبئة القيم تلقائياً!<br>${spokenLine}${noteLine}`);
+          } catch (err) {
+            if (liveSpeechText) {
+              processVoiceTextDescription(liveSpeechText);
+            } else {
+              statusEl.innerHTML = `⚠️ تعذّر تحليل الصوت: ${err.message}<br>يمكنك كتابة الوجبة في الخانة أدناه.`;
+            }
+          }
+        };
+        reader.readAsDataURL(audioBlob);
+      } catch {
+        statusEl.textContent = "⚠️ حدث خطأ أثناء معالجة الصوت.";
+      }
+    };
+
+    mediaRecorderRef.start();
+    isRecordingVoice = true;
+    btn.classList.add("recording");
+    btn.textContent = "⏹️";
+    statusEl.innerHTML = "🔴 <b>جاري التسجيل...</b> اذكر وجبتك ثم اضغط الزر للإيقاف والتحليل";
+    voiceTimerInterval = setInterval(() => {
+      voiceSeconds++;
+      const mm = String(Math.floor(voiceSeconds / 60)).padStart(2, "0");
+      const ss = String(voiceSeconds % 60).padStart(2, "0");
+      document.getElementById("voiceTimerDisplay").textContent = `${mm}:${ss}`;
+    }, 1000);
+  } catch {
+    btn.textContent = "🎙️";
+    statusEl.innerHTML = "⚠️ لم يتم منح إذن المايكروفون.<br>استخدم زر المايكروفون 🎤 في لوحة المفاتيح بالخانة أدناه:";
+    document.getElementById("voiceFallbackInput").focus();
+  }
+};
+
+// Quick Action 4: Quick Entry (2-Second Name + Category + Calories)
+document.getElementById("qaQuickEntryBtn").onclick = () => {
+  document.getElementById("quickActionsModal").classList.remove("open");
+  document.getElementById("quickEntryNameInput").value = "";
+  document.getElementById("quickEntryCatInput").value = getDefaultCategoryByTime();
+  document.getElementById("quickEntryKcalInput").value = "";
+  document.getElementById("quickEntryModal").classList.add("open");
+  setTimeout(() => document.getElementById("quickEntryNameInput").focus(), 120);
+};
+
+document.getElementById("closeQuickEntryBtn").onclick = () => {
+  document.getElementById("quickEntryModal").classList.remove("open");
+};
+
+document.getElementById("saveQuickEntryBtn").onclick = () => {
+  const name = document.getElementById("quickEntryNameInput").value.trim() || "وجبة سريعة";
+  const category = document.getElementById("quickEntryCatInput").value || getDefaultCategoryByTime();
+  const kcal = Number(document.getElementById("quickEntryKcalInput").value) || 0;
+  if (kcal <= 0) {
+    showToast("⚠️ أدخل عدد السعرات أولاً");
+    document.getElementById("quickEntryKcalInput").focus();
+    return;
+  }
+  const day = ensureDay(state.selectedDate);
+  day.meals.push({ category, name, kcal, protein: 0, carbs: 0, fat: 0, photo: null });
+  saveState();
+  document.getElementById("quickEntryModal").classList.remove("open");
+  renderAll();
+  showToast(`⚡ تمت إضافة «${name}» (${kcal} سعرة)`);
+};
+
+// Bottom Shortcut 1: One-Tap Cup of Water (+250 ml)
+document.getElementById("qaQuickWaterBtn").onclick = () => {
+  const day = ensureDay(state.selectedDate);
+  day.water = (Number(day.water) || 0) + 250;
+  saveState();
+  document.getElementById("quickActionsModal").classList.remove("open");
+  renderHome();
+  showToast(`💧 تمت إضافة كوب ماء (+250ml) • المجموع: ${day.water}ml`);
+};
+
+// Bottom Shortcut 2: Quick Workout Log
+document.getElementById("qaQuickWorkoutBtn").onclick = () => {
+  document.getElementById("quickActionsModal").classList.remove("open");
+  document.getElementById("customWorkoutNameInput").value = "";
+  document.getElementById("customWorkoutKcalInput").value = "";
+  document.getElementById("quickWorkoutModal").classList.add("open");
+};
+
+document.getElementById("closeQuickWorkoutBtn").onclick = () => {
+  document.getElementById("quickWorkoutModal").classList.remove("open");
+};
+
+function logWorkoutDone(title, kcal) {
+  state.challenges.push({
+    id: Date.now(),
+    title: title,
+    kcal: Math.max(1, Math.round(Number(kcal) || 0)),
+    done: true
+  });
+  saveState();
+  document.getElementById("quickWorkoutModal").classList.remove("open");
+  renderPlan();
+  renderHome();
+  showToast(`🏃 تم تسجيل «${title}» (-${Math.round(kcal)} سعرة)`);
+}
+
+document.querySelectorAll(".workout-preset-btn").forEach(btn => {
+  btn.onclick = () => {
+    logWorkoutDone(btn.dataset.wname, Number(btn.dataset.wkcal));
+  };
+});
+
+document.getElementById("saveQuickWorkoutBtn").onclick = () => {
+  const title = document.getElementById("customWorkoutNameInput").value.trim();
+  if (!title) {
+    showToast("⚠️ اكتب اسم التمرين أولاً");
+    return;
+  }
+  const rawKcal = Number(document.getElementById("customWorkoutKcalInput").value);
+  const kcal = rawKcal > 0 ? rawKcal : estimateChallengeKcal(title);
+  logWorkoutDone(title, kcal);
 };
 
 document.getElementById("closeMealModalBtn").onclick = () => {
@@ -1972,6 +2937,7 @@ document.getElementById("aiEstimateMealBtn").onclick = async () => {
     document.getElementById("mealProteinInput").value = est.protein;
     document.getElementById("mealCarbsInput").value = est.carbs;
     document.getElementById("mealFatInput").value = est.fat;
+    setBaseMealValues(est.kcal, est.protein, est.carbs, est.fat);
     showAiFeedback(
       "warn",
       `✅ تم التقدير المبدئي من الوصف النصي! يمكنك تعديل الأرقام يدوياً.<br>
@@ -1991,10 +2957,15 @@ document.getElementById("aiEstimateMealBtn").onclick = async () => {
     if (result.name) {
       document.getElementById("mealNameInput").value = result.name;
     }
-    document.getElementById("mealKcalInput").value = Math.round(Number(result.kcal) || 0);
-    document.getElementById("mealProteinInput").value = Math.round(Number(result.protein) || 0);
-    document.getElementById("mealCarbsInput").value = Math.round(Number(result.carbs) || 0);
-    document.getElementById("mealFatInput").value = Math.round(Number(result.fat) || 0);
+    const aiKcal = Math.round(Number(result.kcal) || 0);
+    const aiP = Math.round((Number(result.protein) || 0) * 10) / 10;
+    const aiC = Math.round((Number(result.carbs) || 0) * 10) / 10;
+    const aiF = Math.round((Number(result.fat) || 0) * 10) / 10;
+    document.getElementById("mealKcalInput").value = aiKcal;
+    document.getElementById("mealProteinInput").value = aiP;
+    document.getElementById("mealCarbsInput").value = aiC;
+    document.getElementById("mealFatInput").value = aiF;
+    setBaseMealValues(aiKcal, aiP, aiC, aiF);
 
     const noteHtml = result.note ? `<br><span style="font-weight:600;">${result.note}</span>` : "";
     showAiFeedback("success", `✅ تم التحليل وتعبئة الحقول تلقائياً! يمكنك تعديل أي قيمة يدوياً قبل الحفظ.${noteHtml}`);
