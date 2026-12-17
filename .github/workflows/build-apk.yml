@@ -45,30 +45,75 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Configure Android Permissions & App Metadata
+      - name: Configure Keystore, Permissions & App Metadata
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            python3 - << 'EOF'
-          import os
-          manifest_path = "android/app/src/main/AndroidManifest.xml"
-          with open(manifest_path, "r", encoding="utf-8") as f:
-              content = f.read()
-          perms = [
-              '<uses-permission android:name="android.permission.INTERNET" />',
-              '<uses-permission android:name="android.permission.CAMERA" />',
-              '<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />',
-              '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
-              '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />'
-          ]
-          for p in perms:
-              perm_name = p.split('"')[1]
-              if perm_name not in content:
-                  content = content.replace("<application", f"    {p}\n    <application", 1)
-          with open(manifest_path, "w", encoding="utf-8") as f:
-              f.write(content)
-          EOF
+          USE_RELEASE_SECRETS="false"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            USE_RELEASE_SECRETS="true"
           fi
+
+          if [ "$USE_RELEASE_SECRETS" = "false" ]; then
+            if [ ! -f "masari-debug.keystore" ]; then
+              echo "::error::masari-debug.keystore not found in repository root! Needed to match v1.8 signature."
+              exit 1
+            fi
+            cp masari-debug.keystore android/app/masari-debug.keystore
+          fi
+
+          python3 - << 'EOF'
+          import os
+          from pathlib import Path
+
+          use_release = bool(
+              os.environ.get("KEYSTORE_BASE64")
+              and os.environ.get("KEYSTORE_PASSWORD")
+              and os.environ.get("KEY_ALIAS")
+          )
+
+          # 1. Inject v1.8 keystore into debug signingConfig so updates preserve app data
+          if not use_release:
+              gradle_path = Path("android/app/build.gradle")
+              if gradle_path.exists():
+                  gradle_txt = gradle_path.read_text(encoding="utf-8")
+                  signing_block = '''
+              signingConfigs {
+                  debug {
+                      storeFile file("masari-debug.keystore")
+                      storePassword "Masari@2026"
+                      keyAlias "masari-key"
+                      keyPassword "Masari@2026"
+                  }
+              }
+          '''
+                  if "signingConfigs {" not in gradle_txt:
+                      if "buildTypes {" not in gradle_txt:
+                          raise RuntimeError("Could not find buildTypes block in android/app/build.gradle")
+                      gradle_txt = gradle_txt.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
+                      gradle_path.write_text(gradle_txt, encoding="utf-8")
+                  print("Configured debug signingConfig with masari-debug.keystore")
+
+          # 2. Ensure required Android permissions
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          if manifest_path.exists():
+              content = manifest_path.read_text(encoding="utf-8")
+              perms = [
+                  '<uses-permission android:name="android.permission.INTERNET" />',
+                  '<uses-permission android:name="android.permission.CAMERA" />',
+                  '<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />',
+                  '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
+                  '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />'
+              ]
+              for p in perms:
+                  perm_name = p.split('"')[1]
+                  if perm_name not in content:
+                      content = content.replace("<application", f"    {p}\n    <application", 1)
+              manifest_path.write_text(content, encoding="utf-8")
+              print("Configured AndroidManifest.xml permissions")
+          EOF
 
       - name: Build Android APK
         env:
