@@ -1,14 +1,14 @@
 {
-  "name": "masari-alsihhi",
-  "version": "1.3.0",
-  "description": "مساري الصحي V1.3 - تطبيق متابعة السعرات والصيام والوزن",
-  "private": true,
+  "name": "calsnap",
+  "version": "1.9.0",
+  "description": "CalSnap - تطبيق تتبع السعرات والوزن واللياقة الذكي",
+  "main": "www/index.html",
   "scripts": {
-    "build": "echo 'Static web app ready'"
+    "sync": "npx cap sync android"
   },
   "dependencies": {
-    "@capacitor/android": "^6.1.2",
-    "@capacitor/cli": "^6.1.2",
-    "@capacitor/core": "^6.1.2"
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
   }
 }
