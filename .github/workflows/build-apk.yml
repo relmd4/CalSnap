@@ -93,7 +93,7 @@ jobs:
           fi
           cd ..
           mkdir -p dist
-          cp "$APK_SRC" dist/CalSnap-v1.9.apk
+          cp "android/$APK_SRC" dist/CalSnap-v1.9.apk
           ls -lh dist/CalSnap-v1.9.apk
 
       - name: Upload CalSnap-v1.9 Artifact
