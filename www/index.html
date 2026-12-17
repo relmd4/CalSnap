@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0F9D7A" />
   <link rel="manifest" href="./manifest.json" />
-  <title>CalSnap v2.2 — مساري الصحي</title>
+  <title>CalSnap v2.3 — مساري الصحي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1223,12 +1223,13 @@
       <div class="brand">
         <div class="brand-logo">C</div>
         <div>
-          <div class="brand-title">CalSnap <span class="version-pill">v2.2</span></div>
+          <div class="brand-title">CalSnap <span class="version-pill">v2.3</span></div>
           <div class="brand-sub" id="greetingSub">مساري الصحي — إدخال ذكي فوري</div>
         </div>
       </div>
       <div class="topbar-actions">
         <div class="streak-badge" id="streakBadge" title="أيام الالتزام المتتالية">🔥 0</div>
+        <button class="icon-btn" onclick="App.switchTab('settings')" title="الإعدادات والنسخ الاحتياطي" id="topSettingsBtn" aria-label="الإعدادات">⚙️</button>
         <button class="icon-btn" onclick="App.toggleTheme()" title="تبديل المظهر" id="themeBtn">🌙</button>
       </div>
     </header>
@@ -1295,9 +1296,9 @@
 
       <!-- v2.2 Autopilot Weekly Review Card -->
       <section class="card autopilot-card" id="autopilotCard" style="padding:12px 14px;">
-        <div class="card-header" style="margin-bottom:6px;">
-          <h3 class="card-title">🧭 المراجعة الأسبوعية (الطيار الآلي الذكي)</h3>
-          <span class="badge" id="autopilotTdeeBadge">حساب الإنفاق...</span>
+        <div class="card-header" style="margin-bottom:8px;flex-wrap:wrap;gap:6px;align-items:flex-start;">
+          <h3 class="card-title" style="flex:1 1 100%;line-height:1.45;">🧭 المراجعة الأسبوعية <span class="text-muted" style="font-size:12px;font-weight:700;">(الطيار الآلي الذكي)</span></h3>
+          <span class="badge" id="autopilotTdeeBadge" style="white-space:nowrap;">حساب الإنفاق...</span>
         </div>
         <div id="autopilotBody" class="text-sm text-muted">جارٍ تحليل متوسط سعراتك مع اتجاه الوزن...</div>
       </section>
@@ -1310,7 +1311,7 @@
         </div>
         <div class="btn-row" style="margin-bottom:6px;">
           <button class="btn btn-primary btn-sm" onclick="App.runCoachAnalyzeDay()">📊 حلل يومي</button>
-          <button class="btn btn-secondary btn-sm" onclick="App.runCoachSuggestMeals(false)">🍽️ اقترح لي وجبة</button>
+          <button class="btn btn-secondary btn-sm" onclick="App.runCoachSuggestMeals(false)" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>اقترح لي وجبة</span></button>
         </div>
         <div id="coachStatus"></div>
         <div id="coachOutput" class="mt-2"></div>
@@ -1408,7 +1409,7 @@
       <section class="card">
         <div class="card-header">
           <h3 class="card-title">🏆 تحديات اليوم</h3>
-          <span class="badge portion-eq" id="challengeScoreBadge">0 / 5</span>
+          <span class="badge portion-eq" id="challengeScoreBadge" dir="ltr" style="unicode-bidi:isolate;direction:ltr;">0/5</span>
         </div>
         <div id="challengesList"></div>
       </section>
@@ -1604,7 +1605,7 @@
         </div>
         <div class="info-row">
           <span>إصدار التطبيق</span>
-          <span class="mono">CalSnap v2.2</span>
+          <span class="mono">CalSnap v2.3</span>
         </div>
         <div class="info-row">
           <span>معرّف التطبيق</span>
@@ -1717,15 +1718,56 @@
         <div class="fw-800" id="newVoiceStatus">اضغط للتسجيل الصوتي</div>
         <div class="text-sm text-muted" id="newVoiceTimer">مثلاً: «أكلت صحن كبسة دجاج مع سلطة ولبن»</div>
         <div id="newSpeechFallbackWrap" class="mt-2 hidden">
-          <button class="btn btn-secondary btn-sm" onclick="App.startWebSpeech('new')">🗣️ إملاء مباشر</button>
+          <button class="btn btn-secondary btn-sm" onclick="App.startWebSpeech('new')" style="border:1.5px solid var(--primary);color:var(--primary-dark);font-weight:800;">🗣️ إملاء مباشر (تحويل الصوت لنص)</button>
         </div>
       </div>
       <div class="field">
         <label>أو اكتب وصف الوجبة:</label>
-        <textarea class="textarea" id="newVoiceText" placeholder="مثال: بيضتين مسلوقة مع شريحة توست أسمر ونصف أفوكادو وكوب شاي بدون سكر"></textarea>
+        <textarea class="textarea" id="newVoiceText" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" onfocus="setTimeout(()=>this.scrollIntoView({behavior:'smooth',block:'center'}),250)" placeholder="مثال: بيضتين مسلوقة مع شريحة توست أسمر ونصف أفوكادو وكوب شاي بدون سكر"></textarea>
       </div>
       <button class="btn btn-primary" onclick="App.analyzeNewText()">✨ احسب السعرات والماكروز</button>
       <div id="newVoiceAiStatus"></div>
+    </div>
+  </div>
+
+  
+  <!-- MODAL: Target Weight Stepper & Slider (v2.3) -->
+  <div class="modal-backdrop" id="modal-target-weight">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">🎯 تعديل الوزن المستهدف</h3>
+        <button class="sheet-close" onclick="App.closeTargetWeightModal()">✕</button>
+      </div>
+      <div style="text-align:center;padding:8px 0 14px;">
+        <div class="text-sm text-muted" style="margin-bottom:6px;">الوزن المستهدف الجديد</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;">
+          <button class="btn btn-secondary" style="width:52px;height:52px;border-radius:16px;font-size:24px;padding:0;font-weight:800;" onclick="App.stepTargetWeight(-0.5)" aria-label="إنقاص">−</button>
+          <div style="min-width:128px;">
+            <span id="twModalVal" style="font-size:38px;font-weight:800;color:var(--primary-dark);">72.0</span>
+            <span class="text-sm text-muted fw-800"> كجم</span>
+          </div>
+          <button class="btn btn-secondary" style="width:52px;height:52px;border-radius:16px;font-size:24px;padding:0;font-weight:800;" onclick="App.stepTargetWeight(0.5)" aria-label="زيادة">+</button>
+        </div>
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:10px;">
+          <button class="chip" onclick="App.stepTargetWeight(-0.1)">−0.1 كجم</button>
+          <button class="chip" onclick="App.stepTargetWeight(0.1)">+0.1 كجم</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <input type="range" id="twModalSlider" min="35" max="200" step="0.1" value="72" oninput="App.onTargetWeightSlider(this.value)" style="width:100%;accent-color:var(--primary);" />
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px;">
+          <span>35 كجم</span>
+          <span>200 كجم</span>
+        </div>
+      </div>
+      <div class="card" style="background:var(--primary-soft);border-color:transparent;padding:10px 12px;margin-bottom:14px;">
+        <div id="twModalPreview" class="text-sm fw-800" style="color:var(--primary-dark);text-align:center;">—</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="App.closeTargetWeightModal()">إلغاء</button>
+        <button class="btn btn-primary" onclick="App.saveTargetWeightModal()">حفظ الهدف</button>
+      </div>
     </div>
   </div>
 
@@ -1858,7 +1900,7 @@
         <div class="fw-800" id="editVoiceStatus">اضغط وتكلم لتعديل الوجبة</div>
         <div class="text-sm text-muted" id="editVoiceTimer">مثلاً: «بدّل كوب الرز بنصف كوب، وزدت بيضة مسلوقة»</div>
         <div id="editSpeechFallbackWrap" class="mt-2 hidden">
-          <button class="btn btn-secondary btn-sm" onclick="App.startWebSpeech('edit')">🗣️ إملاء مباشر</button>
+          <button class="btn btn-secondary btn-sm" onclick="App.startWebSpeech('edit')" style="border:1.5px solid var(--primary);color:var(--primary-dark);font-weight:800;">🗣️ إملاء مباشر (تحويل الصوت لنص)</button>
         </div>
       </div>
 
@@ -1947,10 +1989,10 @@
   'use strict';
 
   const STORAGE_KEY = 'masari_alsihhi_v1_3_state';
-  const APP_VERSION = '2.2.0';
+  const APP_VERSION = '2.3.0';
   const APP_ID = 'com.masari.alsihhi';
   const GEMINI_MODEL = 'gemini-3.5-flash-lite';
-  const MAX_RETRIES = 4;
+  const MAX_RETRIES = 5;
   const RING_CIRC = 370.7;
   const FAST_CIRC = 452.4;
 
@@ -2389,7 +2431,7 @@
     let lastErr = null;
     for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
       const ctrl = new AbortController();
-      const timeoutId = setTimeout(() => ctrl.abort(), 35000);
+      const timeoutId = setTimeout(() => ctrl.abort(), 45000);
       try {
         if (onStatus) {
           onStatus(attempt === 1
@@ -2407,12 +2449,12 @@
         if (res.status === 429 || res.status === 500 || res.status === 502 || res.status === 503 || res.status === 504) {
           lastErr = new Error(`HTTP_${res.status}`);
           if (attempt < MAX_RETRIES) {
-            const delay = Math.round(1200 * Math.pow(1.8, attempt - 1) + Math.random() * 400);
+            const delay = Math.round(1600 * Math.pow(1.75, attempt - 1) + Math.random() * 600);
             if (onStatus) onStatus(`ضغط مؤقت (${res.status}) — إعادة المحاولة بعد ${(delay/1000).toFixed(1)} ث... (${attempt}/${MAX_RETRIES})`);
             await new Promise(r => setTimeout(r, delay));
             continue;
           }
-          lastErr.userMsg = 'الخادم يواجه ضغطاً حالياً بعد 4 محاولات تلقائية. حاول مجدداً بعد لحظات.';
+          lastErr.userMsg = `الخادم يواجه ضغطاً حالياً بعد ${MAX_RETRIES} محاولات تلقائية. حاول مجدداً بعد لحظات.`;
           throw lastErr;
         }
 
@@ -3360,24 +3402,42 @@
     if (state.recentFoods.length > 30) state.recentFoods = state.recentFoods.slice(0, 30);
   }
 
-  /* -------------------- Onboarding 7 Steps -------------------- */
+  /* -------------------- Onboarding v2.3 (Welcome + Interactive Steppers & Sliders) -------------------- */
   function renderOnboardingStep() {
-    el('obStepCounter').textContent = `خطوة ${obStep} من 7`;
-    el('obProgressFill').style.width = `${Math.round((obStep / 7) * 100)}%`;
-    el('obBackBtn').classList.toggle('hidden', obStep === 1);
+    const totalSteps = 7;
+    const isWelcome = (obStep === 0);
+    el('obStepCounter').textContent = isWelcome ? 'مرحباً بك' : `خطوة ${obStep} من ${totalSteps}`;
+    el('obProgressFill').style.width = isWelcome ? '8%' : `${Math.round((obStep / totalSteps) * 100)}%`;
+    el('obBackBtn').classList.toggle('hidden', obStep <= 1 && !obStep);
+    if (isWelcome) {
+      el('obBackBtn').classList.add('hidden');
+      el('obNextBtn').textContent = 'ابدأ الإعداد الآن ←';
+    } else {
+      el('obNextBtn').textContent = obStep === 7 ? '🚀 ابدأ رحلتي الآن' : 'التالي';
+    }
     el('obSkipBtn').classList.toggle('hidden', !obReturnMode && !state.onboardingDone);
-    el('obNextBtn').textContent = obStep === 7 ? '🚀 ابدأ رحلتي الآن' : 'التالي';
 
     const c = el('obStepContent');
-    if (obStep === 1) {
+    if (isWelcome) {
+      c.innerHTML = `<div class="text-center" style="padding:18px 6px 10px;">
+        <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,var(--primary),#0b7a5e);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;box-shadow:0 12px 26px rgba(15,157,122,.28);margin-bottom:14px;">C</div>
+        <h2 style="margin:0 0 8px;font-size:24px;">أهلاً بك في CalSnap</h2>
+        <p class="text-muted" style="margin:0 0 18px;font-size:14px;line-height:1.7;">رفيقك الذكي لتتبع السعرات والماكروز بالصورة والصوت والباركود. خطوات بسيطة ونجهّز لك خطتك الشخصية بدقة.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;">
+          <div class="card" style="padding:10px 6px;margin:0;text-align:center;"><div style="font-size:20px;">📸</div><div class="text-sm fw-800" style="margin-top:4px;">تصوير ذكي</div></div>
+          <div class="card" style="padding:10px 6px;margin:0;text-align:center;"><div style="font-size:20px;">🎤</div><div class="text-sm fw-800" style="margin-top:4px;">إدخال صوتي</div></div>
+          <div class="card" style="padding:10px 6px;margin:0;text-align:center;"><div style="font-size:20px;">📊</div><div class="text-sm fw-800" style="margin-top:4px;">متابعة دقيقة</div></div>
+        </div>
+      </div>`;
+    } else if (obStep === 1) {
       c.innerHTML = `<h2 style="margin:0 0 6px;">ما هو هدفك الرئيسي؟</h2>
         <p class="text-muted text-sm" style="margin:0 0 14px;">سنخصص لك السعرات والماكروز وتاريخ الوصول المتوقع بدقة.</p>
         ${[
           { id: 'lose', ico: '📉', t: 'خسارة الوزن', d: 'عجز سعرات آمن ومدروس' },
           { id: 'maintain', ico: '⚖️', t: 'تثبيت الوزن وتحسين اللياقة', d: 'الحفاظ على وزن صحي ومتوازن' },
           { id: 'gain', ico: '💪', t: 'بناء العضل وزيادة الوزن', d: 'فائض سعرات مع بروتين كافٍ' }
-        ].map(o => `<button class="ob-opt ${obDraft.goalType === o.id ? 'selected' : ''}" onclick="App.obSet('goalType','${o.id}')">
-          <span class="opt-ico">${o.ico}</span><div><div class="opt-title">${o.t}</div><div class="opt-desc">${o.d}</div></div>
+        ].map(o => `<button class="ob-opt ${obDraft.goalType === o.id ? 'selected' : ''}" style="padding:16px;border-radius:16px;margin-bottom:10px;border-width:2px;" onclick="App.obSet('goalType','${o.id}')">
+          <span class="opt-ico" style="font-size:28px;">${o.ico}</span><div><div class="opt-title" style="font-size:15px;">${o.t}</div><div class="opt-desc">${o.d}</div></div>
         </button>`).join('')}`;
     } else if (obStep === 2) {
       c.innerHTML = `<h2 style="margin:0 0 6px;">أخبرنا عنك</h2>
@@ -3385,20 +3445,56 @@
         <div class="field"><label>الاسم (اختياري)</label><input class="input" id="obName" value="${esc(obDraft.name)}" placeholder="مثلاً: محمد" /></div>
         <div class="field"><label>الجنس</label>
           <div class="btn-row">
-            <button class="ob-opt ${obDraft.gender === 'male' ? 'selected' : ''}" style="justify-content:center;" onclick="App.obSet('gender','male')"><span class="opt-ico">👨</span><span class="opt-title">ذكر</span></button>
-            <button class="ob-opt ${obDraft.gender === 'female' ? 'selected' : ''}" style="justify-content:center;" onclick="App.obSet('gender','female')"><span class="opt-ico">👩</span><span class="opt-title">أنثى</span></button>
+            <button class="ob-opt ${obDraft.gender === 'male' ? 'selected' : ''}" style="justify-content:center;padding:14px;border-radius:16px;border-width:2px;" onclick="App.obSet('gender','male')"><span class="opt-ico" style="font-size:24px;">👨</span><span class="opt-title">ذكر</span></button>
+            <button class="ob-opt ${obDraft.gender === 'female' ? 'selected' : ''}" style="justify-content:center;padding:14px;border-radius:16px;border-width:2px;" onclick="App.obSet('gender','female')"><span class="opt-ico" style="font-size:24px;">👩</span><span class="opt-title">أنثى</span></button>
           </div>
         </div>
-        <div class="field"><label>العمر (سنة)</label><input class="input" type="number" id="obAge" min="14" max="95" value="${obDraft.age}" /></div>`;
+        <div class="field"><label>العمر: <span id="obAgeLabel" class="fw-800" style="color:var(--primary-dark);">${obDraft.age} سنة</span></label>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('age',-1,14,95)">−</button>
+            <input type="range" id="obAge" min="14" max="95" step="1" value="${obDraft.age}" oninput="App.obSlideVal('age',this.value,'obAgeLabel',' سنة')" style="flex:1;accent-color:var(--primary);" />
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('age',1,14,95)">+</button>
+          </div>
+        </div>`;
     } else if (obStep === 3) {
       c.innerHTML = `<h2 style="margin:0 0 6px;">قياساتك الحالية</h2>
-        <p class="text-muted text-sm" style="margin:0 0 14px;">تُستخدم لحساب مؤشر كتلة الجسم والاحتياج اليومي.</p>
-        <div class="field"><label>الطول (سم)</label><input class="input" type="number" id="obHeight" min="120" max="230" value="${obDraft.heightCm}" /></div>
-        <div class="field"><label>الوزن الحالي (كجم)</label><input class="input" type="number" step="0.1" id="obWeight" min="30" max="300" value="${obDraft.currentWeightKg}" /></div>`;
+        <p class="text-muted text-sm" style="margin:0 0 14px;">اختر بسهولة عبر الأزرار أو شريط التمرير.</p>
+        <div class="card" style="padding:12px 14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="fw-800">الطول</span>
+            <span id="obHeightLabel" class="fw-800" style="color:var(--primary-dark);font-size:18px;">${obDraft.heightCm} سم</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('heightCm',-1,120,230)">−</button>
+            <input type="range" id="obHeight" min="120" max="230" step="1" value="${obDraft.heightCm}" oninput="App.obSlideVal('heightCm',this.value,'obHeightLabel',' سم')" style="flex:1;accent-color:var(--primary);" />
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('heightCm',1,120,230)">+</button>
+          </div>
+        </div>
+        <div class="card" style="padding:12px 14px;margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="fw-800">الوزن الحالي</span>
+            <span id="obWeightLabel" class="fw-800" style="color:var(--primary-dark);font-size:18px;">${Number(obDraft.currentWeightKg).toFixed(1)} كجم</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('currentWeightKg',-0.5,35,200)">−</button>
+            <input type="range" id="obWeight" min="35" max="200" step="0.5" value="${obDraft.currentWeightKg}" oninput="App.obSlideVal('currentWeightKg',this.value,'obWeightLabel',' كجم',true)" style="flex:1;accent-color:var(--primary);" />
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('currentWeightKg',0.5,35,200)">+</button>
+          </div>
+        </div>`;
     } else if (obStep === 4) {
       c.innerHTML = `<h2 style="margin:0 0 6px;">الوزن المستهدف وسرعة التقدم</h2>
         <p class="text-muted text-sm" style="margin:0 0 14px;">اختر وتيرة واقعية يسهل الالتزام بها.</p>
-        <div class="field"><label>الوزن المستهدف (كجم)</label><input class="input" type="number" step="0.1" id="obTarget" min="30" max="300" value="${obDraft.targetWeightKg}" /></div>
+        <div class="card" style="padding:12px 14px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="fw-800">الوزن المستهدف</span>
+            <span id="obTargetLabel" class="fw-800" style="color:var(--primary-dark);font-size:18px;">${Number(obDraft.targetWeightKg).toFixed(1)} كجم</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('targetWeightKg',-0.5,35,200)">−</button>
+            <input type="range" id="obTarget" min="35" max="200" step="0.5" value="${obDraft.targetWeightKg}" oninput="App.obSlideVal('targetWeightKg',this.value,'obTargetLabel',' كجم',true)" style="flex:1;accent-color:var(--primary);" />
+            <button class="btn btn-secondary" type="button" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:14px;" onclick="App.obStepVal('targetWeightKg',0.5,35,200)">+</button>
+          </div>
+        </div>
         <div class="field"><label>المعدل الأسبوعي</label>
           <div class="chips-wrap">
             ${[0.25, 0.5, 0.75, 1.0].map(p => `<button class="chip ${num(obDraft.weeklyPaceKg) === p ? 'active' : ''}" onclick="App.obSet('weeklyPaceKg',${p})">${p} كجم/أسبوع</button>`).join('')}
@@ -3413,8 +3509,8 @@
           { id: 'moderate', ico: '🏃', t: 'متوسط', d: 'تمرين 3–5 أيام أسبوعياً' },
           { id: 'active', ico: '🏋️', t: 'نشيط', d: 'تمرين 6–7 أيام أسبوعياً' },
           { id: 'very_active', ico: '⚡', t: 'عالي جداً', d: 'عمل بدني شاق أو رياضي' }
-        ].map(o => `<button class="ob-opt ${obDraft.activityLevel === o.id ? 'selected' : ''}" onclick="App.obSet('activityLevel','${o.id}')">
-          <span class="opt-ico">${o.ico}</span><div><div class="opt-title">${o.t}</div><div class="opt-desc">${o.d}</div></div>
+        ].map(o => `<button class="ob-opt ${obDraft.activityLevel === o.id ? 'selected' : ''}" style="padding:14px 16px;border-radius:16px;margin-bottom:8px;border-width:2px;" onclick="App.obSet('activityLevel','${o.id}')">
+          <span class="opt-ico" style="font-size:24px;">${o.ico}</span><div><div class="opt-title">${o.t}</div><div class="opt-desc">${o.d}</div></div>
         </button>`).join('')}`;
     } else if (obStep === 6) {
       c.innerHTML = `<h2 style="margin:0 0 6px;">نمط تغذيتك المفضّل</h2>
@@ -3424,27 +3520,29 @@
           { id: 'high_protein', ico: '🥩', t: 'عالي البروتين', d: 'ممتاز للشبع وحفظ الكتلة العضلية' },
           { id: 'low_carb', ico: '🥑', t: 'منخفض الكربوهيدرات', d: 'تقليل الرز والخبز والسكريات' },
           { id: 'intermittent_fasting', ico: '⏱️', t: 'صيام متقطع (16:8)', d: 'مع مؤقت صيام مدمج في خطتي' }
-        ].map(o => `<button class="ob-opt ${obDraft.dietStyle === o.id ? 'selected' : ''}" onclick="App.obSet('dietStyle','${o.id}')">
-          <span class="opt-ico">${o.ico}</span><div><div class="opt-title">${o.t}</div><div class="opt-desc">${o.d}</div></div>
+        ].map(o => `<button class="ob-opt ${obDraft.dietStyle === o.id ? 'selected' : ''}" style="padding:14px 16px;border-radius:16px;margin-bottom:8px;border-width:2px;" onclick="App.obSet('dietStyle','${o.id}')">
+          <span class="opt-ico" style="font-size:24px;">${o.ico}</span><div><div class="opt-title">${o.t}</div><div class="opt-desc">${o.d}</div></div>
         </button>`).join('')}`;
     } else if (obStep === 7) {
       const calc = calculatePlan(obDraft);
       c.innerHTML = `<div class="text-center">
-          <div style="font-size:40px;">🎉</div>
-          <h2 style="margin:4px 0;">خطتك المخصصة جاهزة!</h2>
-          <p class="text-muted text-sm" style="margin:0 0 14px;">محسوبة وفق بياناتك ومعدل حرقك (${calc.tdee} سعرة/يوم)</p>
+          <div style="font-size:38px;">🎉</div>
+          <h2 style="margin:4px 0;">خطتك جاهزة!</h2>
+          <p class="text-muted text-sm" style="margin:0 0 12px;">محسوبة وفق بياناتك ومعدل حرقك (${calc.tdee} سعرة/يوم)</p>
         </div>
-        <div class="card" style="background:var(--primary-soft);border-color:transparent;text-align:center;">
+        <div class="card" style="background:var(--primary-soft);border-color:transparent;text-align:center;padding:14px;">
           <div class="text-sm fw-800" style="color:var(--primary-dark);">هدفك اليومي</div>
-          <div style="font-size:36px;font-weight:800;color:var(--primary-dark);">${calc.caloriesGoal} <span style="font-size:15px;">سعرة</span></div>
-          <div class="grid-3 mt-2">
-            <div><div class="fw-800">${calc.proteinGoal} جم</div><div class="text-sm text-muted">بروتين</div></div>
-            <div><div class="fw-800">${calc.carbsGoal} جم</div><div class="text-sm text-muted">كارب</div></div>
-            <div><div class="fw-800">${calc.fatGoal} جم</div><div class="text-sm text-muted">دهون</div></div>
-          </div>
+          <div style="font-size:38px;font-weight:900;color:var(--primary-dark);">${calc.caloriesGoal} <span style="font-size:15px;">سعرة</span></div>
         </div>
-        <div class="info-row"><span>💧 هدف الماء اليومي</span><span class="fw-800">${calc.waterGoalMl} مل</span></div>
-        <div class="info-row"><span>📅 التاريخ المتوقع للوصول للهدف</span><span class="fw-800" style="color:var(--primary-dark);">${obDraft.goalType === 'maintain' ? 'تثبيت الوزن' : formatArDate(calc.projectedDate)}</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+          <div class="card" style="padding:10px 6px;margin:0;text-align:center;"><div class="fw-800" style="font-size:16px;">${calc.proteinGoal} جم</div><div class="text-sm text-muted">بروتين</div></div>
+          <div class="card" style="padding:10px 6px;margin:0;text-align:center;"><div class="fw-800" style="font-size:16px;">${calc.carbsGoal} جم</div><div class="text-sm text-muted">كارب</div></div>
+          <div class="card" style="padding:10px 6px;margin:0;text-align:center;"><div class="fw-800" style="font-size:16px;">${calc.fatGoal} جم</div><div class="text-sm text-muted">دهون</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;">
+          <div class="card" style="padding:10px;margin:0;text-align:center;"><div class="text-sm text-muted">💧 هدف الماء</div><div class="fw-800">${calc.waterGoalMl} مل</div></div>
+          <div class="card" style="padding:10px;margin:0;text-align:center;"><div class="text-sm text-muted">📅 الوصول المتوقع</div><div class="fw-800" style="color:var(--primary-dark);font-size:13px;">${obDraft.goalType === 'maintain' ? 'تثبيت الوزن' : formatArDate(calc.projectedDate)}</div></div>
+        </div>
         <div class="info-row"><span>🤖 محرك التحليل الذكي</span><span class="mono">gemini-3.5-flash-lite</span></div>`;
     }
   }
@@ -3455,12 +3553,11 @@
       obDraft.age = clamp(num(el('obAge')?.value, obDraft.age), 14, 95);
     } else if (obStep === 3) {
       obDraft.heightCm = clamp(num(el('obHeight')?.value, obDraft.heightCm), 120, 230);
-      obDraft.currentWeightKg = clamp(num(el('obWeight')?.value, obDraft.currentWeightKg), 30, 300);
+      obDraft.currentWeightKg = clamp(num(el('obWeight')?.value, obDraft.currentWeightKg), 35, 200);
     } else if (obStep === 4) {
-      obDraft.targetWeightKg = clamp(num(el('obTarget')?.value, obDraft.targetWeightKg), 30, 300);
+      obDraft.targetWeightKg = clamp(num(el('obTarget')?.value, obDraft.targetWeightKg), 35, 200);
     }
   }
-
 
   /* -------------------- v2.2 Autopilot (Adaptive TDEE) & Neutral Weekly Review -------------------- */
   let pendingAutopilotPlan = null;
@@ -4684,18 +4781,47 @@
     },
 
     /* Weight (v2.2: Edit, Confirm Delete, Quick Target, Waist, Progress Photos) */
+    _twDraft: 72,
+    _updateTargetWeightPreview() {
+      const val = r1(clamp(num(this._twDraft, 72), 35, 200));
+      this._twDraft = val;
+      if (el('twModalVal')) el('twModalVal').textContent = val.toFixed(1);
+      if (el('twModalSlider')) el('twModalSlider').value = String(val);
+      const currW = r1(state.profile.currentWeightKg || val);
+      const diff = r1(val - currW);
+      const tempProfile = { ...state.profile, targetWeightKg: val };
+      const calc = calculatePlan(tempProfile);
+      let txt = '';
+      if (Math.abs(diff) < 0.2) txt = 'مطابق لوزنك الحالي — هدف تثبيت';
+      else if (diff < 0) txt = `المتبقي للنزول: ${Math.abs(diff).toFixed(1)} كجم • متوقع: ${formatArDate(calc.projectedDate)}`;
+      else txt = `المتبقي للزيادة: ${diff.toFixed(1)} كجم • متوقع: ${formatArDate(calc.projectedDate)}`;
+      if (el('twModalPreview')) el('twModalPreview').textContent = txt;
+    },
     quickEditTargetWeight() {
-      const curr = r1(state.profile.targetWeightKg || 72);
-      const inp = prompt('أدخل الوزن المستهدف الجديد (كجم):', String(curr));
-      if (inp === null) return;
-      const val = r1(num(inp, 0));
-      if (val < 30 || val > 300) { showToast('أدخل وزناً صحيحاً بين 30 و300 كجم'); return; }
+      this._twDraft = r1(clamp(num(state.profile.targetWeightKg || 72, 72), 35, 200));
+      this._updateTargetWeightPreview();
+      openModal('modal-target-weight');
+    },
+    closeTargetWeightModal() {
+      closeModal('modal-target-weight');
+    },
+    stepTargetWeight(delta) {
+      this._twDraft = r1(clamp(num(this._twDraft, 72) + delta, 35, 200));
+      this._updateTargetWeightPreview();
+    },
+    onTargetWeightSlider(val) {
+      this._twDraft = r1(clamp(num(val, 72), 35, 200));
+      this._updateTargetWeightPreview();
+    },
+    saveTargetWeightModal() {
+      const val = r1(clamp(num(this._twDraft, 72), 35, 200));
       state.profile.targetWeightKg = val;
       state.profile.projectedDate = calculatePlan(state.profile).projectedDate;
       saveState();
       renderAll();
+      closeModal('modal-target-weight');
       playChime('ok');
-      showToast(`تم تحديث الوزن المستهدف إلى ${val} كجم`);
+      showToast(`تم تحديث الوزن المستهدف إلى ${val.toFixed(1)} كجم`);
     },
 
     async handleWeightPhotoSelected(e) {
@@ -4935,6 +5061,16 @@
       el('onboardingOverlay').classList.remove('open');
     },
 
+    obStepVal(key, delta, minV, maxV) {
+      const next = r1(clamp(num(obDraft[key], minV) + delta, minV, maxV));
+      obDraft[key] = next;
+      renderOnboardingStep();
+    },
+    obSlideVal(key, val, labelId, suffix, oneDec = false) {
+      const v = oneDec ? r1(num(val, 0)) : Math.round(num(val, 0));
+      obDraft[key] = v;
+      if (el(labelId)) el(labelId).textContent = (oneDec ? v.toFixed(1) : v) + suffix;
+    },
     obSet(key, val) {
       obDraft[key] = val;
       if (key === 'dietStyle' && val === 'intermittent_fasting') obDraft.fastingPlan = '16:8';
@@ -4976,7 +5112,7 @@
         el('onboardingOverlay').classList.remove('open');
         renderAll();
         playChime('ok');
-        showToast('أهلاً بك في CalSnap v2.2! خطتك جاهزة 🚀');
+        showToast('أهلاً بك في CalSnap v2.3! خطتك جاهزة 🚀');
       }
     },
 
