@@ -1,14 +1,17 @@
 {
-  "name": "calsnap",
-  "version": "1.9.0",
-  "description": "CalSnap - تطبيق تتبع السعرات والوزن واللياقة الذكي",
-  "main": "www/index.html",
+  "name": "calsnap-masari-alsihhi",
+  "version": "2.2.0",
+  "private": true,
+  "description": "CalSnap v2.2 (Masari Al-Sihhi) - Smart Arabic Calorie & Wellness Tracker",
   "scripts": {
-    "sync": "npx cap sync android"
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
   },
   "dependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/cli": "^6.0.0",
-    "@capacitor/core": "^6.0.0"
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
   }
 }
