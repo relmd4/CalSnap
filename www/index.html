@@ -1214,6 +1214,24 @@
     .text-sm { font-size: 12px; }
     .text-center { text-align: center; }
     .fw-800 { font-weight: 800; }
+
+    /* v2.4 Accordion Meal Rows */
+    .meal-group-head { cursor: pointer; user-select: none; }
+    .meal-group-chevron { display: inline-block; font-size: 12px; color: var(--text-muted); transition: transform 0.2s ease; margin-right: 4px; }
+    .meal-group.collapsed .meal-group-chevron { transform: rotate(90deg); }
+    .meal-group.collapsed .meal-group-body { display: none; }
+    .meal-group.collapsed .meal-group-head { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .input-clear-wrap { position: relative; display: flex; align-items: center; }
+    .input-clear-wrap .input, .input-clear-wrap .textarea { padding-left: 34px; }
+    .input-clear-btn {
+      position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--border); color: var(--text);
+      font-size: 12px; font-weight: 800; display: grid; place-items: center;
+      opacity: 0.75; z-index: 2;
+    }
+    .input-clear-btn:hover { opacity: 1; }
+
   </style>
 </head>
 <body>
@@ -1223,13 +1241,13 @@
       <div class="brand">
         <div class="brand-logo">C</div>
         <div>
-          <div class="brand-title">CalSnap <span class="version-pill">v2.3</span></div>
+          <div class="brand-title">CalSnap <span class="version-pill">v2.4</span></div>
           <div class="brand-sub" id="greetingSub">مساري الصحي — إدخال ذكي فوري</div>
         </div>
       </div>
       <div class="topbar-actions">
         <div class="streak-badge" id="streakBadge" title="أيام الالتزام المتتالية">🔥 0</div>
-        <button class="icon-btn" onclick="App.switchTab('settings')" title="الإعدادات والنسخ الاحتياطي" id="topSettingsBtn" aria-label="الإعدادات">⚙️</button>
+        <button class="icon-btn" onclick="App.openModal('modal-settings')" title="الإعدادات والنسخ الاحتياطي" id="topSettingsBtn" aria-label="الإعدادات">⚙️</button>
         <button class="icon-btn" onclick="App.toggleTheme()" title="تبديل المظهر" id="themeBtn">🌙</button>
       </div>
     </header>
@@ -1315,36 +1333,6 @@
         </div>
         <div id="coachStatus"></div>
         <div id="coachOutput" class="mt-2"></div>
-      </section>
-
-      <!-- Quick Water & Veggies Shortcut -->
-      <section class="card" style="padding:11px 14px;display:flex;flex-direction:column;gap:10px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:20px;">💧</span>
-            <div>
-              <div style="font-weight:800;font-size:13px;">الماء السريع</div>
-              <div class="text-sm text-muted" id="homeWaterSub">0 / 2500 مل</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-secondary btn-sm" onclick="App.addWater(250)">+250</button>
-            <button class="btn btn-primary btn-sm" style="background:var(--water);" onclick="App.addWater(500)">+500</button>
-          </div>
-        </div>
-        <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:20px;">🥦</span>
-            <div>
-              <div style="font-weight:800;font-size:13px;">عادة الخضار اليومية</div>
-              <div class="text-sm text-muted" id="homeVeggiesSub">0 / 2 حصة خضار</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-secondary btn-sm" onclick="App.addVeggieServing(-1)">−</button>
-            <button class="btn btn-primary btn-sm" style="background:#10b981;" onclick="App.addVeggieServing(1)">+1 حصة</button>
-          </div>
-        </div>
       </section>
 
       <!-- Meal Logs -->
@@ -2410,13 +2398,13 @@ function calculatePlan(p) {
     return JSON.parse(clean);
   }
 
-  async const OMANI_FOOD_SYSTEM_CONTEXT = `
+  const OMANI_FOOD_SYSTEM_CONTEXT = `
 ملاحظة اللهجة والمطبخ العماني والخليجي:
 افهم بدقة المقاييس العمانية: كوب بارسل كرتون، قوطي، فنجان، ملة، حبة صمون، شوية سمن/زيت، خفيف/بدون سكر.
 وافهم الأكلات العمانية والخليجية: السويويا المحروقة، الرخال، اللولاه، المندازي، الجولة والعسل، الخبز العماني، بطاطس عمان، الداقوص، الكرك، شاهي الحليب، الماهوه، القبولي، العرسية، الهريس، الشواء، المشاكيك، المضبي، المكبوس، الصالونة، المالح، البرياني، السحناة.
 مثال مرجعي: كوب بارسل كورن فليكس مع شاهي حليب ≈ 200–250 سعرة، ومع كرك ≈ 240–300 سعرة.
 `;
-function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2 }) {
+async function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2 }) {
     const apiKey = (state.apiKey || '').trim();
     if (!apiKey) {
       const err = new Error('NO_API_KEY');
@@ -2969,7 +2957,7 @@ function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2
     const water = num(state.waterByDate[activeDate], 0);
     const waterGoal = Math.max(500, num(state.profile.waterGoalMl, 2500));
     el('statWater').textContent = `${water} / ${waterGoal}`;
-    el('homeWaterSub').textContent = `${water} / ${waterGoal} مل`;
+    if (el('homeWaterSub')) el('homeWaterSub').textContent = `${water} / ${waterGoal} مل`;
     const veg = num(state.veggiesByDate?.[activeDate], 0);
     const hv = el('homeVeggiesSub');
     if (hv) hv.textContent = `${veg} / 2 حصة خضار${veg >= 2 ? ' ✓' : ''}`;
@@ -3067,15 +3055,15 @@ function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2
             </div>`;
           }).join('');
 
-      return `<section class="card meal-group">
-        <div class="meal-group-head">
-          <div class="meal-group-title"><span>${meta.icon}</span><span>${meta.label}</span></div>
+      return `<section class="card meal-group" id="mg-${type}">
+        <div class="meal-group-head" onclick="this.parentElement.classList.toggle('collapsed')">
+          <div class="meal-group-title"><span>${meta.icon}</span><span>${meta.label}</span><span class="badge" style="font-size:10px;">${items.length}</span><span class="meal-group-chevron">▼</span></div>
           <div class="meal-group-right">
             <span class="meal-group-kcal">${subKcal} سعرة</span>
-            <button class="mini-add-btn" onclick="App.openSmartEntry('${type}')" title="إضافة إلى ${meta.label}">+</button>
+            <button class="mini-add-btn" onclick="event.stopPropagation();App.openSmartEntry('${type}')" title="إضافة إلى ${meta.label}">+</button>
           </div>
         </div>
-        ${itemsHtml}
+        <div class="meal-group-body">${itemsHtml}</div>
       </section>`;
     }).join('');
   }
@@ -5158,7 +5146,12 @@ function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2
     if (e.key === 'Escape' && isBarcodeModalOpen()) App.closeBarcodeModal();
   });
 
-  // Init
+  // Init (Safe loadState check before renderAll)
+  try {
+    state = loadState();
+  } catch (e) {
+    console.warn('Safe loadState fallback:', e);
+  }
   renderAll();
   if (!state.onboardingDone) {
     App.openOnboarding(false);
@@ -5200,6 +5193,27 @@ function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2
         <button class="sheet-close" onclick="App.closeModal('modal-view-photo')">✕</button>
       </div>
       <img id="vpImg" src="" alt="" style="width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:var(--card-alt);" />
+    </div>
+  </div>
+
+
+  <!-- MODAL: Settings Hub (v2.4) -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title">⚙️ الإعدادات — CalSnap v2.4</h3>
+        <button class="sheet-close" onclick="App.closeModal('modal-settings')">✕</button>
+      </div>
+      <div class="btn-row" style="margin-bottom:10px;flex-direction:column;">
+        <button class="btn btn-primary" onclick="App.closeModal('modal-settings');App.switchTab('wellness');setTimeout(()=>el('apiKeyInput')?.focus(),250);">🔑 مفتاح Gemini API والنسخ الاحتياطي</button>
+        <button class="btn btn-secondary" onclick="App.closeModal('modal-settings');App.switchTab('plan');setTimeout(()=>el('editCalGoal')?.focus(),250);">🎯 تعديل الأهداف اليومية</button>
+        <button class="btn btn-secondary" onclick="App.closeModal('modal-settings');App.openOnboarding(true);">🧭 إعادة اختبار البداية (دون حذف السجلات)</button>
+        <button class="btn btn-secondary" onclick="App.exportBackup();">⬇️ تصدير نسخة احتياطية JSON</button>
+      </div>
+      <div class="info-row"><span>إصدار التطبيق</span><span class="mono">CalSnap v2.4</span></div>
+      <div class="info-row"><span>معرّف التطبيق</span><span class="mono">com.masari.alsihhi</span></div>
+      <div class="info-row"><span>مفتاح التخزين</span><span class="mono">masari_alsihhi_v1_3_state</span></div>
     </div>
   </div>
 
