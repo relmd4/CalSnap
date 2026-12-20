@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0F9D7A" />
   <link rel="manifest" href="./manifest.json" />
-  <title>CalSnap v2.3 — مساري الصحي</title>
+  <title>CalSnap v2.4 — مساري الصحي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1605,7 +1605,7 @@
         </div>
         <div class="info-row">
           <span>إصدار التطبيق</span>
-          <span class="mono">CalSnap v2.3</span>
+          <span class="mono">CalSnap v2.4</span>
         </div>
         <div class="info-row">
           <span>معرّف التطبيق</span>
@@ -1989,7 +1989,7 @@
   'use strict';
 
   const STORAGE_KEY = 'masari_alsihhi_v1_3_state';
-  const APP_VERSION = '2.3.0';
+  const APP_VERSION = '2.4.0';
   const APP_ID = 'com.masari.alsihhi';
   const GEMINI_MODEL = 'gemini-3.5-flash-lite';
   const MAX_RETRIES = 5;
@@ -2354,7 +2354,9 @@
   }
 
   /* -------------------- Nutrition Goal Calculator -------------------- */
-  function calculatePlan(p) {
+  const CAL_FLOOR_MALE = 1500;
+const CAL_FLOOR_FEMALE = 1200;
+function calculatePlan(p) {
     const w = clamp(num(p.currentWeightKg, 75), 30, 300);
     const h = clamp(num(p.heightCm, 170), 120, 230);
     const age = clamp(num(p.age, 25), 14, 95);
@@ -2408,7 +2410,13 @@
     return JSON.parse(clean);
   }
 
-  async function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2 }) {
+  async const OMANI_FOOD_SYSTEM_CONTEXT = `
+ملاحظة اللهجة والمطبخ العماني والخليجي:
+افهم بدقة المقاييس العمانية: كوب بارسل كرتون، قوطي، فنجان، ملة، حبة صمون، شوية سمن/زيت، خفيف/بدون سكر.
+وافهم الأكلات العمانية والخليجية: السويويا المحروقة، الرخال، اللولاه، المندازي، الجولة والعسل، الخبز العماني، بطاطس عمان، الداقوص، الكرك، شاهي الحليب، الماهوه، القبولي، العرسية، الهريس، الشواء، المشاكيك، المضبي، المكبوس، الصالونة، المالح، البرياني، السحناة.
+مثال مرجعي: كوب بارسل كورن فليكس مع شاهي حليب ≈ 200–250 سعرة، ومع كرك ≈ 240–300 سعرة.
+`;
+function callGemini({ parts, systemText = '', onStatus = null, temperature = 0.2 }) {
     const apiKey = (state.apiKey || '').trim();
     if (!apiKey) {
       const err = new Error('NO_API_KEY');
@@ -5112,7 +5120,7 @@
         el('onboardingOverlay').classList.remove('open');
         renderAll();
         playChime('ok');
-        showToast('أهلاً بك في CalSnap v2.3! خطتك جاهزة 🚀');
+        showToast('أهلاً بك في CalSnap v2.4! خطتك جاهزة 🚀');
       }
     },
 
