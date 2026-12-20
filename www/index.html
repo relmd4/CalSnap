@@ -1221,6 +1221,8 @@
     .meal-group.collapsed .meal-group-chevron { transform: rotate(90deg); }
     .meal-group.collapsed .meal-group-body { display: none; }
     .meal-group.collapsed .meal-group-head { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .meal-item.collapsed .meal-macros-line, .meal-item.collapsed .meal-actions { display: none; }
+    .meal-item-top { cursor: pointer; }
     .input-clear-wrap { position: relative; display: flex; align-items: center; }
     .input-clear-wrap .input, .input-clear-wrap .textarea { padding-left: 34px; }
     .input-clear-btn {
@@ -1329,7 +1331,7 @@
         </div>
         <div class="btn-row" style="margin-bottom:6px;">
           <button class="btn btn-primary btn-sm" onclick="App.runCoachAnalyzeDay()">📊 حلل يومي</button>
-          <button class="btn btn-secondary btn-sm" onclick="App.runCoachSuggestMeals(false)" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>اقترح لي وجبة</span></button>
+          <button class="btn btn-secondary btn-sm" onclick="App.runCoachSuggestMeals(false)">🍽️ اقترح لي وجبة</button>
         </div>
         <div id="coachStatus"></div>
         <div id="coachOutput" class="mt-2"></div>
@@ -1344,7 +1346,7 @@
       <section class="card hero-card">
         <div class="card-header">
           <h3 class="card-title">🎯 خطتك الشخصية</h3>
-          <button class="btn btn-secondary btn-sm" onclick="App.openOnboarding(true)">إعادة الاختبار</button>
+          
         </div>
         <div class="grid-2">
           <div class="stat-row" style="flex-direction:column;align-items:flex-start;gap:2px;">
@@ -1402,19 +1404,6 @@
         <div id="challengesList"></div>
       </section>
 
-      <!-- Manual Goals Override -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title">⚙️ تعديل الأهداف اليومية</h3>
-        </div>
-        <div class="grid-2">
-          <div class="field"><label>السعرات (سعرة)</label><input class="input" type="number" id="editCalGoal" min="1000" max="6000" /></div>
-          <div class="field"><label>البروتين (جم)</label><input class="input" type="number" id="editProtGoal" min="30" max="400" /></div>
-          <div class="field"><label>الكربوهيدرات (جم)</label><input class="input" type="number" id="editCarbGoal" min="20" max="700" /></div>
-          <div class="field"><label>الدهون (جم)</label><input class="input" type="number" id="editFatGoal" min="20" max="250" /></div>
-        </div>
-        <button class="btn btn-primary" onclick="App.saveCustomGoals()">حفظ الأهداف</button>
-      </section>
     </main>
 
     <!-- TAB 3: WEIGHT (الوزن) -->
@@ -1489,7 +1478,7 @@
         </div>
         <div class="grid-2">
           <div class="field"><label>محيط الخصر (cm - اختياري)</label><input class="input" type="number" step="0.5" id="newWeightWaist" placeholder="مثلاً 86" /></div>
-          <div class="field"><label>صورة التقدم (اختياري)</label><input class="input" type="file" accept="image/*" id="newWeightPhotoInput" onchange="App.handleWeightPhotoSelected(event)" /></div>
+          <div class="field"><label>صورة التقدم (اختياري)</label><input type="file" accept="image/*" id="newWeightPhotoInput" class="hidden" onchange="App.handleWeightPhotoSelected(event)" /><button type="button" class="btn btn-secondary" style="width:100%;" onclick="document.getElementById('newWeightPhotoInput').click()">📷 اختيار صورة</button></div>
         </div>
         <div id="newWeightPhotoPreview" class="hidden" style="margin-bottom:8px;"></div>
         <div class="field"><label>ملاحظة (اختياري)</label><input class="input" type="text" id="newWeightNote" placeholder="مثلاً: الصباح قبل الفطور" /></div>
@@ -1564,57 +1553,6 @@
         </div>
       </section>
 
-      <!-- Settings Card -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title">🔧 الإعدادات والنسخ الاحتياطي</h3>
-          <span class="badge portion-eq">gemini-3.5-flash-lite</span>
-        </div>
-        <div class="field">
-          <label>مفتاح Gemini API (يُحفظ محلياً فقط على جهازك)</label>
-          <div style="display:flex;gap:6px;">
-            <input class="input" style="direction:ltr;" type="password" id="apiKeyInput" placeholder="AIza..." />
-            <button class="btn btn-secondary btn-sm" onclick="App.toggleApiKeyVisibility()" id="eyeKeyBtn">👁️</button>
-          </div>
-        </div>
-        <div class="btn-row" style="margin-bottom:12px;">
-          <button class="btn btn-primary btn-sm" onclick="App.saveApiKey()">حفظ المفتاح</button>
-          <button class="btn btn-secondary btn-sm" onclick="App.testGeminiKey()">اختبار الاتصال</button>
-        </div>
-        <div id="apiTestStatus"></div>
-
-        <div class="info-row">
-          <span>الوضع الداكن</span>
-          <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()" id="themeSettingBtn">تبديل</button>
-        </div>
-        <div class="info-row">
-          <span>المؤثرات الصوتية الخفيفة</span>
-          <button class="btn btn-secondary btn-sm" onclick="App.toggleSound()" id="soundSettingBtn">مفعّل</button>
-        </div>
-        <div class="info-row">
-          <span>إصدار التطبيق</span>
-          <span class="mono">CalSnap v2.4</span>
-        </div>
-        <div class="info-row">
-          <span>معرّف التطبيق</span>
-          <span class="mono">com.masari.alsihhi</span>
-        </div>
-        <div class="info-row">
-          <span>مفتاح التخزين</span>
-          <span class="mono">masari_alsihhi_v1_3_state</span>
-        </div>
-        <div class="info-row">
-          <span>حجم التخزين المحلي</span>
-          <span id="storageSizeLabel">—</span>
-        </div>
-
-        <div class="btn-row mt-3">
-          <button class="btn btn-secondary btn-sm" onclick="App.exportBackup()">⬇️ تصدير نسخة JSON</button>
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ استيراد نسخة</button>
-          <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" onchange="App.importBackup(event)" />
-        </div>
-        <button class="btn btn-secondary mt-2" onclick="App.openOnboarding(true)">🧭 إعادة اختبار البداية (دون حذف السجلات)</button>
-      </section>
     </main>
 
     <!-- Bottom Nav + Center FAB -->
@@ -1686,7 +1624,7 @@
       </div>
       <div class="field">
         <label>تفصيل اختياري لتحسين الدقة (مثلاً: بدون خبز، زيت قليل)</label>
-        <input class="input" id="photoHintInput" placeholder="اختياري..." />
+        <div class="input-clear-wrap"><input class="input" id="photoHintInput" placeholder="اختياري..." /><button type="button" class="input-clear-btn" onclick="App.clearInput('photoHintInput')" aria-label="مسح النص" title="مسح">×</button></div>
       </div>
       <button class="btn btn-primary" id="analyzePhotoBtn" onclick="App.analyzeSelectedPhoto()" disabled>✨ حلّل الصورة الآن</button>
       <div id="photoAiStatus"></div>
@@ -1711,7 +1649,7 @@
       </div>
       <div class="field">
         <label>أو اكتب وصف الوجبة:</label>
-        <textarea class="textarea" id="newVoiceText" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" onfocus="setTimeout(()=>this.scrollIntoView({behavior:'smooth',block:'center'}),250)" placeholder="مثال: بيضتين مسلوقة مع شريحة توست أسمر ونصف أفوكادو وكوب شاي بدون سكر"></textarea>
+        <div class="input-clear-wrap"><textarea class="textarea" id="newVoiceText" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" placeholder="مثال: بيضتين مسلوقة مع شريحة توست أسمر ونصف أفوكادو وكوب شاي بدون سكر"></textarea><button type="button" class="input-clear-btn" onclick="App.clearInput('newVoiceText')" aria-label="مسح النص" title="مسح">×</button></div>
       </div>
       <button class="btn btn-primary" onclick="App.analyzeNewText()">✨ احسب السعرات والماكروز</button>
       <div id="newVoiceAiStatus"></div>
@@ -1902,7 +1840,7 @@
 
       <div class="field">
         <label>أو اكتب التعديل المطلوب:</label>
-        <textarea class="textarea" id="editVoiceText" placeholder="اكتب التعديل باللهجة العادية أو الفصحى..."></textarea>
+        <div class="input-clear-wrap"><textarea class="textarea" id="editVoiceText" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="اكتب التعديل باللهجة العادية أو الفصحى..."></textarea><button type="button" class="input-clear-btn" onclick="App.clearInput('editVoiceText')" aria-label="مسح النص" title="مسح">×</button></div>
       </div>
       <button class="btn btn-primary" onclick="App.runAiEditText()">✨ احسب التعديل الجديد</button>
       <div id="editVoiceStatusBox"></div>
@@ -1940,7 +1878,7 @@
         <button class="seg-btn" id="favSeg-recent" onclick="App.switchFavTab('recent')">الأخيرة</button>
       </div>
       <div class="field">
-        <input class="input" id="favSearchInput" placeholder="🔎 ابحث باسم الوجبة..." oninput="App.renderFavoritesModal()" />
+        <div class="input-clear-wrap"><input class="input" id="favSearchInput" placeholder="🔎 ابحث باسم الوجبة..." oninput="App.renderFavoritesModal()" /><button type="button" class="input-clear-btn" onclick="App.clearInput('favSearchInput', () => App.renderFavoritesModal())" aria-label="مسح البحث" title="مسح">×</button></div>
       </div>
       <div id="favModalContent"></div>
     </div>
@@ -3024,8 +2962,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
             const thumbHtml = m.image
               ? `<img class="meal-thumb" src="${esc(m.image)}" alt="" onerror="this.outerHTML='<div class=\\'meal-thumb\\'>${meta.icon}</div>'" />`
               : `<div class="meal-thumb">${meta.icon}</div>`;
-            return `<div class="meal-item">
-              <div class="meal-item-top">
+            return `<div class="meal-item collapsed">
+              <div class="meal-item-top" onclick="this.parentElement.classList.toggle('collapsed')">
                 ${thumbHtml}
                 <div class="meal-info">
                   <div class="meal-name"><span class="meal-color-dot ${calmDotClass}"></span>${esc(m.name)}</div>
@@ -5112,6 +5050,15 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       }
     },
 
+    clearInput(id, cb) {
+      const inp = el(id);
+      if (!inp) return;
+      inp.value = '';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      if (typeof cb === 'function') cb();
+      inp.focus();
+    },
+
     triggerUndo() {
       if (undoCallback) {
         const fn = undoCallback;
@@ -5205,15 +5152,70 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
         <h3 class="sheet-title">⚙️ الإعدادات — CalSnap v2.4</h3>
         <button class="sheet-close" onclick="App.closeModal('modal-settings')">✕</button>
       </div>
-      <div class="btn-row" style="margin-bottom:10px;flex-direction:column;">
-        <button class="btn btn-primary" onclick="App.closeModal('modal-settings');App.switchTab('wellness');setTimeout(()=>el('apiKeyInput')?.focus(),250);">🔑 مفتاح Gemini API والنسخ الاحتياطي</button>
-        <button class="btn btn-secondary" onclick="App.closeModal('modal-settings');App.switchTab('plan');setTimeout(()=>el('editCalGoal')?.focus(),250);">🎯 تعديل الأهداف اليومية</button>
-        <button class="btn btn-secondary" onclick="App.closeModal('modal-settings');App.openOnboarding(true);">🧭 إعادة اختبار البداية (دون حذف السجلات)</button>
-        <button class="btn btn-secondary" onclick="App.exportBackup();">⬇️ تصدير نسخة احتياطية JSON</button>
-      </div>
-      <div class="info-row"><span>إصدار التطبيق</span><span class="mono">CalSnap v2.4</span></div>
-      <div class="info-row"><span>معرّف التطبيق</span><span class="mono">com.masari.alsihhi</span></div>
-      <div class="info-row"><span>مفتاح التخزين</span><span class="mono">masari_alsihhi_v1_3_state</span></div>
+      <!-- Manual Goals Override -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">⚙️ تعديل الأهداف اليومية</h3>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>السعرات (سعرة)</label><input class="input" type="number" id="editCalGoal" min="1000" max="6000" /></div>
+          <div class="field"><label>البروتين (جم)</label><input class="input" type="number" id="editProtGoal" min="30" max="400" /></div>
+          <div class="field"><label>الكربوهيدرات (جم)</label><input class="input" type="number" id="editCarbGoal" min="20" max="700" /></div>
+          <div class="field"><label>الدهون (جم)</label><input class="input" type="number" id="editFatGoal" min="20" max="250" /></div>
+        </div>
+        <button class="btn btn-primary" onclick="App.saveCustomGoals()">حفظ الأهداف</button>
+      </section>
+      <!-- Settings Card -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">🔧 الإعدادات والنسخ الاحتياطي</h3>
+          <span class="badge portion-eq">gemini-3.5-flash-lite</span>
+        </div>
+        <div class="field">
+          <label>مفتاح Gemini API (يُحفظ محلياً فقط على جهازك)</label>
+          <div style="display:flex;gap:6px;">
+            <input class="input" style="direction:ltr;" type="password" id="apiKeyInput" placeholder="AIza..." />
+            <button class="btn btn-secondary btn-sm" onclick="App.toggleApiKeyVisibility()" id="eyeKeyBtn">👁️</button>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button class="btn btn-primary btn-sm" onclick="App.saveApiKey()">حفظ المفتاح</button>
+          <button class="btn btn-secondary btn-sm" onclick="App.testGeminiKey()">اختبار الاتصال</button>
+        </div>
+        <div id="apiTestStatus"></div>
+
+        <div class="info-row">
+          <span>الوضع الداكن</span>
+          <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()" id="themeSettingBtn">تبديل</button>
+        </div>
+        <div class="info-row">
+          <span>المؤثرات الصوتية الخفيفة</span>
+          <button class="btn btn-secondary btn-sm" onclick="App.toggleSound()" id="soundSettingBtn">مفعّل</button>
+        </div>
+        <div class="info-row">
+          <span>إصدار التطبيق</span>
+          <span class="mono">CalSnap v2.4</span>
+        </div>
+        <div class="info-row">
+          <span>معرّف التطبيق</span>
+          <span class="mono">com.masari.alsihhi</span>
+        </div>
+        <div class="info-row">
+          <span>مفتاح التخزين</span>
+          <span class="mono">masari_alsihhi_v1_3_state</span>
+        </div>
+        <div class="info-row">
+          <span>حجم التخزين المحلي</span>
+          <span id="storageSizeLabel">—</span>
+        </div>
+
+        <div class="btn-row mt-3">
+          <button class="btn btn-secondary btn-sm" onclick="App.exportBackup()">⬇️ تصدير نسخة JSON</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ استيراد نسخة</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" onchange="App.importBackup(event)" />
+        </div>
+        <button class="btn btn-secondary mt-2" onclick="App.openOnboarding(true)">🧭 إعادة اختبار البداية (دون حذف السجلات)</button>
+      </section>
     </div>
   </div>
 
