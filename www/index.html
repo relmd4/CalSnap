@@ -1234,6 +1234,56 @@
     }
     .input-clear-btn:hover { opacity: 1; }
 
+
+    /* v2.4-fix Settings Hub (Me & App Settings Accordion) */
+    .settings-group {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .settings-row-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      background: var(--card);
+      text-align: right;
+      border: none;
+    }
+    .settings-row-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .settings-row-meta { flex: 1; min-width: 0; }
+    .settings-row-title { font-weight: 800; font-size: 13.5px; color: var(--text); }
+    .settings-row-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+    .settings-row-chev {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .settings-group.open .settings-row-chev { transform: rotate(-90deg); color: var(--primary); }
+    .settings-group-body {
+      display: none;
+      padding: 12px 13px;
+      border-top: 1px solid var(--border);
+      background: var(--card-alt);
+    }
+    .settings-group.open .settings-row-body,
+    .settings-group.open .settings-group-body { display: block; }
+    .brand-logo svg { width: 24px; height: 24px; display: block; }
+
   </style>
 </head>
 <body>
@@ -1241,7 +1291,7 @@
     <!-- Top Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-logo">C</div>
+        <div class="brand-logo" aria-label="CalSnap"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M19.5 6.5c2.8 0 6 1.5 6 5.5 0 3.2-2.5 5-5.5 5.5-.3-3 .5-8 5-10.5" fill="rgba(255,255,255,0.9)"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></svg></div>
         <div>
           <div class="brand-title">CalSnap <span class="version-pill">v2.4</span></div>
           <div class="brand-sub" id="greetingSub">مساري الصحي — إدخال ذكي فوري</div>
@@ -1530,6 +1580,7 @@
         </div>
         <div class="macro-bar" style="height:10px;margin-bottom:10px;"><div class="macro-fill" id="stepsBar" style="width:0%;background:var(--success)"></div></div>
         <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" onclick="App.addSteps(-500)">-500</button>
           <button class="btn btn-secondary btn-sm" onclick="App.addSteps(500)">+500</button>
           <button class="btn btn-secondary btn-sm" onclick="App.addSteps(1000)">+1000</button>
           <button class="btn btn-primary btn-sm" onclick="App.addSteps(2500)">+2500</button>
@@ -3216,6 +3267,13 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     }).join('');
 
     el('apiKeyInput').value = state.apiKey || '';
+    if (el('editWaterGoal')) el('editWaterGoal').value = r0(state.profile.waterGoalMl || 2500);
+    if (el('editStepsGoal')) el('editStepsGoal').value = r0(state.profile.stepsGoal || 8000);
+    if (el('setSumName')) el('setSumName').textContent = state.profile.name || 'غير محدد';
+    if (el('setSumHeightAge')) el('setSumHeightAge').textContent = `${r0(state.profile.heightCm || 175)} سم • ${r0(state.profile.age || 26)} سنة`;
+    if (el('setSumWeights')) el('setSumWeights').textContent = `${r1(state.profile.currentWeightKg || 78)} / ${r1(state.profile.targetWeightKg || 72)} كجم`;
+    const actMap = { sedentary: 'خامل', light: 'خفيف', moderate: 'متوسط', active: 'نشيط', very_active: 'عالي جداً' };
+    if (el('setSumActivity')) el('setSumActivity').textContent = actMap[state.profile.activityLevel] || 'متوسط';
     const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || '']).size;
     el('storageSizeLabel').textContent = `${(bytes / 1024).toFixed(1)} ك.ب`;
   }
@@ -3256,9 +3314,10 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     el('pvPortionPctBadge').textContent = `${r0(pct)}%`;
     el('pvPortionTrackFill').style.width = `${clamp((pct / 300) * 100, 3, 100)}%`;
 
-    el('pvPortionPresets').innerHTML = PORTION_PRESETS.map(pr =>
-      `<button class="preset-pill ${r0(pct) === pr.pct ? 'active' : ''}" onclick="App.setPreviewPortion(${pr.pct})">${pr.label} (${pr.pct}%)</button>`
-    ).join('');
+    el('pvPortionPresets').innerHTML = PORTION_PRESETS.map(pr => {
+      const lbl = pr.pct >= 125 ? `${pr.pct}%` : `${pr.label} (${pr.pct}%)`;
+      return `<button class="preset-pill ${r0(pct) === pr.pct ? 'active' : ''}" onclick="App.setPreviewPortion(${pr.pct})">${lbl}</button>`;
+    }).join('');
 
     const scaled = scaleNutrition(previewDraft.base, pct);
     el('pvCalories').value = scaled.calories;
@@ -4589,6 +4648,15 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       showToast('تم تحديث أهدافك اليومية بنجاح');
     },
 
+    saveDailyGoals() {
+      state.profile.waterGoalMl = clamp(num(el('editWaterGoal')?.value, 2500), 1000, 6000);
+      state.profile.stepsGoal = clamp(num(el('editStepsGoal')?.value, 8000), 1000, 30000);
+      saveState();
+      renderAll();
+      playChime('ok');
+      showToast('تم تحديث أهداف الماء والخطوات بنجاح');
+    },
+
     /* v2.2 Autopilot Actions */
     acceptAutopilotPlan() {
       if (!pendingAutopilotPlan) return;
@@ -4886,8 +4954,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       state.stepsByDate[activeDate] = next;
       saveState();
       renderWellness();
-      playChime('ok');
-      showToast(`+${s} خطوة`);
+      if (s > 0) playChime('ok');
+      showToast(s > 0 ? `+${s} خطوة (${next.toLocaleString('en-US')})` : `تم تحديث الخطوات إلى ${next.toLocaleString('en-US')}`);
     },
 
     setMood(moodId) {
@@ -5054,9 +5122,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       const inp = el(id);
       if (!inp) return;
       inp.value = '';
-      inp.dispatchEvent(new Event('input', { bubbles: true }));
       if (typeof cb === 'function') cb();
-      inp.focus();
+      setTimeout(() => { try { inp.focus(); } catch {} }, 0);
     },
 
     triggerUndo() {
@@ -5144,78 +5211,131 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
   </div>
 
 
-  <!-- MODAL: Settings Hub (v2.4) -->
+  <!-- MODAL: Settings Hub (v2.4-fix Me & App Settings Style) -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3 class="sheet-title">⚙️ الإعدادات — CalSnap v2.4</h3>
+        <h3 class="sheet-title">⚙️ الإعدادات</h3>
         <button class="sheet-close" onclick="App.closeModal('modal-settings')">✕</button>
       </div>
-      <!-- Manual Goals Override -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title">⚙️ تعديل الأهداف اليومية</h3>
+
+      <!-- 1. معلوماتي الشخصية -->
+      <div class="settings-group" id="sg-personal">
+        <button type="button" class="settings-row-btn" onclick="this.parentElement.classList.toggle('open')">
+          <div class="settings-row-ico">👤</div>
+          <div class="settings-row-meta">
+            <div class="settings-row-title">معلوماتي الشخصية</div>
+            <div class="settings-row-sub">الطول، الوزن، العمر، مستوى النشاط، وإعادة اختبار البداية</div>
+          </div>
+          <span class="settings-row-chev">‹</span>
+        </button>
+        <div class="settings-group-body">
+          <div class="info-row"><span>الاسم</span><strong id="setSumName">—</strong></div>
+          <div class="info-row"><span>الطول / العمر</span><strong id="setSumHeightAge">—</strong></div>
+          <div class="info-row"><span>الوزن الحالي / الهدف</span><strong id="setSumWeights">—</strong></div>
+          <div class="info-row"><span>مستوى النشاط</span><strong id="setSumActivity">—</strong></div>
+          <button class="btn btn-secondary mt-2" onclick="App.closeModal('modal-settings');App.openOnboarding(true)">🧭 إعادة اختبار البداية (دون حذف السجلات)</button>
         </div>
-        <div class="grid-2">
-          <div class="field"><label>السعرات (سعرة)</label><input class="input" type="number" id="editCalGoal" min="1000" max="6000" /></div>
-          <div class="field"><label>البروتين (جم)</label><input class="input" type="number" id="editProtGoal" min="30" max="400" /></div>
-          <div class="field"><label>الكربوهيدرات (جم)</label><input class="input" type="number" id="editCarbGoal" min="20" max="700" /></div>
-          <div class="field"><label>الدهون (جم)</label><input class="input" type="number" id="editFatGoal" min="20" max="250" /></div>
+      </div>
+
+      <!-- 2. خطتي وأهدافي -->
+      <div class="settings-group" id="sg-plan">
+        <button type="button" class="settings-row-btn" onclick="this.parentElement.classList.toggle('open')">
+          <div class="settings-row-ico">🎯</div>
+          <div class="settings-row-meta">
+            <div class="settings-row-title">خطتي وأهدافي</div>
+            <div class="settings-row-sub">السعرات اليومية، البروتين/الكارب/الدهون، وتعديل سرعة النزول</div>
+          </div>
+          <span class="settings-row-chev">‹</span>
+        </button>
+        <div class="settings-group-body">
+          <div class="grid-2">
+            <div class="field"><label>السعرات (سعرة)</label><input class="input" type="number" id="editCalGoal" min="1000" max="6000" /></div>
+            <div class="field"><label>البروتين (جم)</label><input class="input" type="number" id="editProtGoal" min="30" max="400" /></div>
+            <div class="field"><label>الكربوهيدرات (جم)</label><input class="input" type="number" id="editCarbGoal" min="20" max="700" /></div>
+            <div class="field"><label>الدهون (جم)</label><input class="input" type="number" id="editFatGoal" min="20" max="250" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="App.saveCustomGoals()">حفظ الأهداف</button>
         </div>
-        <button class="btn btn-primary" onclick="App.saveCustomGoals()">حفظ الأهداف</button>
-      </section>
-      <!-- Settings Card -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title">🔧 الإعدادات والنسخ الاحتياطي</h3>
-          <span class="badge portion-eq">gemini-3.5-flash-lite</span>
+      </div>
+
+      <!-- 3. إعدادات الذكاء (AI Settings) -->
+      <div class="settings-group" id="sg-ai">
+        <button type="button" class="settings-row-btn" onclick="this.parentElement.classList.toggle('open')">
+          <div class="settings-row-ico">🤖</div>
+          <div class="settings-row-meta">
+            <div class="settings-row-title">إعدادات الذكاء (AI Settings)</div>
+            <div class="settings-row-sub">مفتاح Gemini API ونموذج gemini-3.5-flash-lite</div>
+          </div>
+          <span class="settings-row-chev">‹</span>
+        </button>
+        <div class="settings-group-body">
+          <div class="field">
+            <label>مفتاح Gemini API (يُحفظ محلياً فقط على جهازك)</label>
+            <div style="display:flex;gap:6px;">
+              <input class="input" style="direction:ltr;" type="password" id="apiKeyInput" placeholder="AIza..." />
+              <button class="btn btn-secondary btn-sm" onclick="App.toggleApiKeyVisibility()" id="eyeKeyBtn">👁️</button>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn btn-primary btn-sm" onclick="App.saveApiKey()">حفظ المفتاح</button>
+            <button class="btn btn-secondary btn-sm" onclick="App.testGeminiKey()">اختبار الاتصال</button>
+          </div>
+          <div id="apiTestStatus"></div>
+          <div class="info-row"><span>النموذج النشط</span><span class="mono">gemini-3.5-flash-lite</span></div>
         </div>
-        <div class="field">
-          <label>مفتاح Gemini API (يُحفظ محلياً فقط على جهازك)</label>
-          <div style="display:flex;gap:6px;">
-            <input class="input" style="direction:ltr;" type="password" id="apiKeyInput" placeholder="AIza..." />
-            <button class="btn btn-secondary btn-sm" onclick="App.toggleApiKeyVisibility()" id="eyeKeyBtn">👁️</button>
+      </div>
+
+      <!-- 4. تسجيل اليوم والماء -->
+      <div class="settings-group" id="sg-daily">
+        <button type="button" class="settings-row-btn" onclick="this.parentElement.classList.toggle('open')">
+          <div class="settings-row-ico">💧</div>
+          <div class="settings-row-meta">
+            <div class="settings-row-title">تسجيل اليوم والماء</div>
+            <div class="settings-row-sub">هدف الماء اليومي وهدف الخطوات</div>
+          </div>
+          <span class="settings-row-chev">‹</span>
+        </button>
+        <div class="settings-group-body">
+          <div class="grid-2">
+            <div class="field"><label>هدف الماء (مل)</label><input class="input" type="number" id="editWaterGoal" min="1000" max="6000" step="100" /></div>
+            <div class="field"><label>هدف الخطوات</label><input class="input" type="number" id="editStepsGoal" min="1000" max="30000" step="500" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="App.saveDailyGoals()">حفظ أهداف اليوم</button>
+        </div>
+      </div>
+
+      <!-- 5. النسخ الاحتياطي والمظهر -->
+      <div class="settings-group" id="sg-backup">
+        <button type="button" class="settings-row-btn" onclick="this.parentElement.classList.toggle('open')">
+          <div class="settings-row-ico">💾</div>
+          <div class="settings-row-meta">
+            <div class="settings-row-title">النسخ الاحتياطي والمظهر</div>
+            <div class="settings-row-sub">تصدير/استيراد JSON، الوضع الداكن، والأصوات</div>
+          </div>
+          <span class="settings-row-chev">‹</span>
+        </button>
+        <div class="settings-group-body">
+          <div class="info-row">
+            <span>الوضع الداكن</span>
+            <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()" id="themeSettingBtn">تبديل</button>
+          </div>
+          <div class="info-row">
+            <span>المؤثرات الصوتية الخفيفة</span>
+            <button class="btn btn-secondary btn-sm" onclick="App.toggleSound()" id="soundSettingBtn">مفعّل</button>
+          </div>
+          <div class="info-row"><span>إصدار التطبيق</span><span class="mono">CalSnap v2.4</span></div>
+          <div class="info-row"><span>معرّف التطبيق</span><span class="mono">com.masari.alsihhi</span></div>
+          <div class="info-row"><span>مفتاح التخزين</span><span class="mono">masari_alsihhi_v1_3_state</span></div>
+          <div class="info-row"><span>حجم التخزين المحلي</span><span id="storageSizeLabel">—</span></div>
+          <div class="btn-row mt-3">
+            <button class="btn btn-secondary btn-sm" onclick="App.exportBackup()">⬇️ تصدير نسخة JSON</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ استيراد نسخة</button>
+            <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" onchange="App.importBackup(event)" />
           </div>
         </div>
-        <div class="btn-row" style="margin-bottom:12px;">
-          <button class="btn btn-primary btn-sm" onclick="App.saveApiKey()">حفظ المفتاح</button>
-          <button class="btn btn-secondary btn-sm" onclick="App.testGeminiKey()">اختبار الاتصال</button>
-        </div>
-        <div id="apiTestStatus"></div>
-
-        <div class="info-row">
-          <span>الوضع الداكن</span>
-          <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()" id="themeSettingBtn">تبديل</button>
-        </div>
-        <div class="info-row">
-          <span>المؤثرات الصوتية الخفيفة</span>
-          <button class="btn btn-secondary btn-sm" onclick="App.toggleSound()" id="soundSettingBtn">مفعّل</button>
-        </div>
-        <div class="info-row">
-          <span>إصدار التطبيق</span>
-          <span class="mono">CalSnap v2.4</span>
-        </div>
-        <div class="info-row">
-          <span>معرّف التطبيق</span>
-          <span class="mono">com.masari.alsihhi</span>
-        </div>
-        <div class="info-row">
-          <span>مفتاح التخزين</span>
-          <span class="mono">masari_alsihhi_v1_3_state</span>
-        </div>
-        <div class="info-row">
-          <span>حجم التخزين المحلي</span>
-          <span id="storageSizeLabel">—</span>
-        </div>
-
-        <div class="btn-row mt-3">
-          <button class="btn btn-secondary btn-sm" onclick="App.exportBackup()">⬇️ تصدير نسخة JSON</button>
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ استيراد نسخة</button>
-          <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" onchange="App.importBackup(event)" />
-        </div>
-        <button class="btn btn-secondary mt-2" onclick="App.openOnboarding(true)">🧭 إعادة اختبار البداية (دون حذف السجلات)</button>
-      </section>
+      </div>
     </div>
   </div>
 
