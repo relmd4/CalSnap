@@ -1,4 +1,4 @@
-name: Build CalSnap v2.4 APK
+name: Build CalSnap v2.5 APK
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-apk:
-    name: Build CalSnap-v2.4.apk
+    name: Build CalSnap-v2.5.apk
     runs-on: ubuntu-latest
 
     steps:
@@ -30,13 +30,13 @@ jobs:
       - name: Prepare Web Assets & Capacitor Project
         run: |
           mkdir -p www
-          if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
+          if [ -f "index.html" ] && [ ! -f "www/index.html" ]; then
             cp index.html www/index.html
           fi
           if [ ! -f "package.json" ]; then
             npm init -y
           fi
-          npm install @capacitor/core@^6.2.0 @capacitor/cli@^6.2.0 @capacitor/android@^6.2.0
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
           if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
             npx cap init "CalSnap" "com.masari.alsihhi" --web-dir www
           fi
@@ -56,27 +56,30 @@ jobs:
             USE_RELEASE_SECRETS="true"
           fi
 
-          USE_CUSTOM_DEBUG="false"
           if [ "$USE_RELEASE_SECRETS" = "false" ]; then
-            if [ -f "masari-debug.keystore" ]; then
-              cp masari-debug.keystore android/app/masari-debug.keystore
-              USE_CUSTOM_DEBUG="true"
-            else
-              echo "::warning::masari-debug.keystore not found in repo root. Falling back to default debug keystore (export JSON backup first if updating over an older signed build)."
+            if [ ! -f "masari-debug.keystore" ]; then
+              echo "::error::masari-debug.keystore not found in repository root! Needed to match v1.8 signature."
+              exit 1
             fi
+            cp masari-debug.keystore android/app/masari-debug.keystore
           fi
 
-          USE_CUSTOM_DEBUG="$USE_CUSTOM_DEBUG" python3 - << 'EOF'
+          python3 - << 'EOF'
           import os
           from pathlib import Path
 
-          use_custom_debug = os.environ.get("USE_CUSTOM_DEBUG") == "true"
+          use_release = bool(
+              os.environ.get("KEYSTORE_BASE64")
+              and os.environ.get("KEYSTORE_PASSWORD")
+              and os.environ.get("KEY_ALIAS")
+          )
 
-          if use_custom_debug:
+          # 1. Inject v1.8 keystore into debug signingConfig so updates preserve app data
+          if not use_release:
               gradle_path = Path("android/app/build.gradle")
               if gradle_path.exists():
                   gradle_txt = gradle_path.read_text(encoding="utf-8")
-                  signing_block = """
+                  signing_block = '''
               signingConfigs {
                   debug {
                       storeFile file("masari-debug.keystore")
@@ -85,7 +88,7 @@ jobs:
                       keyPassword "Masari@2026"
                   }
               }
-          """
+          '''
                   if "signingConfigs {" not in gradle_txt:
                       if "buildTypes {" not in gradle_txt:
                           raise RuntimeError("Could not find buildTypes block in android/app/build.gradle")
@@ -93,15 +96,13 @@ jobs:
                       gradle_path.write_text(gradle_txt, encoding="utf-8")
                   print("Configured debug signingConfig with masari-debug.keystore")
 
+          # 2. Ensure required Android permissions
           manifest_path = Path("android/app/src/main/AndroidManifest.xml")
           if manifest_path.exists():
               content = manifest_path.read_text(encoding="utf-8")
               perms = [
                   '<uses-permission android:name="android.permission.INTERNET" />',
                   '<uses-permission android:name="android.permission.CAMERA" />',
-                  '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
-                  '<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
-                  '<uses-permission android:name="android.permission.VIBRATE" />',
                   '<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />',
                   '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
                   '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />'
@@ -111,7 +112,7 @@ jobs:
                   if perm_name not in content:
                       content = content.replace("<application", f"    {p}\n    <application", 1)
               manifest_path.write_text(content, encoding="utf-8")
-              print("Configured AndroidManifest.xml permissions for CalSnap v2.4")
+              print("Configured AndroidManifest.xml permissions")
           EOF
 
       - name: Build Android APK
@@ -137,12 +138,12 @@ jobs:
           fi
           cd ..
           mkdir -p dist
-          cp "android/$APK_SRC" dist/CalSnap-v2.4.apk
-          ls -lh dist/CalSnap-v2.4.apk
+          cp "android/$APK_SRC" dist/CalSnap-v2.5.apk
+          ls -lh dist/CalSnap-v2.5.apk
 
-      - name: Upload CalSnap-v2.3 Artifact
+      - name: Upload CalSnap-v1.9 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CalSnap-v2.4-APK
-          path: dist/CalSnap-v2.4.apk
+          name: CalSnap-v1.9
+          path: dist/CalSnap-v2.5.apk
           if-no-files-found: error
