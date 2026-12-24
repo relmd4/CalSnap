@@ -1436,12 +1436,12 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 42%, #0d2b24 0%, #07120f 65%, #040a08 100%);
+      background: #0B1120;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #v26Splash.hide {
@@ -1450,18 +1450,18 @@
       pointer-events: none;
     }
     .splash-logo-wrap {
-      width: 96px;
-      height: 96px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, #0F9D7A, #059669);
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      background: #0B1120;
       display: grid;
       place-items: center;
-      box-shadow: 0 12px 36px rgba(16, 185, 129, 0.42);
-      animation: splashPop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 12px 40px rgba(16, 185, 129, 0.25);
+      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .splash-logo-wrap svg { width: 58px; height: 58px; }
-    .splash-title { color: #ECF5F2; font-size: 26px; font-weight: 800; letter-spacing: 0.3px; }
-    .splash-sub { color: #6EE7B7; font-size: 13px; font-weight: 700; opacity: 0.9; }
+    .splash-logo-wrap svg { width: 100px; height: 100px; }
+    .splash-title { color: #ECF5F2; font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+    .splash-sub { color: #6EE7B7; font-size: 15px; font-weight: 700; opacity: 0.95; }
     @keyframes splashPop {
       0% { transform: scale(0.65); opacity: 0; }
       60% { transform: scale(1.06); opacity: 1; }
@@ -1517,13 +1517,48 @@
   </style>
 </head>
 <body>
-  <div id="v26Splash" onclick="this.classList.add('hide')">
+    <div id="v26Splash" onclick="this.classList.add('hide')">
     <div class="splash-logo-wrap">
-      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M19.5 6.5c2.8 0 6 1.5 6 5.5 0 3.2-2.5 5-5.5 5.5-.3-3 .5-8 5-10.5" fill="rgba(255,255,255,0.92)"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></svg>
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CalSnap">
+        <!-- Corner viewfinder brackets -->
+        <path d="M18 36V26C18 21.5817 21.5817 18 26 18H36" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+        <path d="M84 18H94C98.4183 18 102 21.5817 102 26V36" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+        <path d="M18 84V94C18 98.4183 21.5817 102 26 102H36" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+        <path d="M84 102H94C98.4183 102 102 98.4183 102 94V84" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+        <!-- Camera aperture ring in emerald -->
+        <path d="M60 28C43.5 28 30 40.2 28.2 56.2L50.5 56.2L60 28Z" fill="#10B981"/>
+        <path d="M28.2 61.5C29.4 76.2 40.2 88.2 54.5 91.2L65.5 72.2L28.2 61.5Z" fill="#10B981"/>
+        <path d="M60 92C70.5 92 79.8 86.9 85.6 79.1C76.2 82.8 66.8 78.2 62.5 70.5L51.5 90.2C54.2 91.4 57.1 92 60 92Z" fill="#10B981"/>
+        <path d="M65.8 28.6L55.2 47.2C61.5 46.8 68 48.2 73.5 51.2L82.2 35.8C77.5 31.8 71.9 29.4 65.8 28.6Z" fill="#10B981"/>
+        <!-- Leaf -->
+        <path d="M74 52C76 39 86 35 92 34C91 42 86 52 74 52Z" fill="#10B981"/>
+        <!-- Orange Flame -->
+        <path d="M84 52C84 52 70 62 70 74.5C70 82 75.8 88 83.2 88C90.6 88 96 82 96 74.5C96 68 92 62.5 89.5 60C89.5 63.5 87.5 66 85.2 67.2C86.2 61.2 84 52 84 52Z" fill="#F59E0B"/>
+        <path d="M83.5 68C83.5 68 78 73 78 78.5C78 82.2 80.5 85 83.5 85C86.5 85 88.8 82.2 88.8 78.5C88.8 74.8 86 71.2 83.5 68Z" fill="#0B1120"/>
+      </svg>
     </div>
-    <div class="splash-title">CalSnap <span style="font-size:13px;color:#34D399;vertical-align:middle;">v2.6</span></div>
-    <div class="splash-sub">مساري الصحي — إدخال ذكي فوري</div>
+    <div class="splash-title">CalSnap</div>
+    <div class="splash-sub">توازُنك يبدأ من هنا</div>
   </div>
+
+  <script>
+    (function () {
+      function hideSplash() {
+        var sp = document.getElementById('v26Splash');
+        if (sp) {
+          sp.classList.add('hide');
+          setTimeout(function () {
+            if (sp && sp.parentNode) sp.style.display = 'none';
+          }, 500);
+        }
+      }
+      setTimeout(hideSplash, 1600);
+      window.addEventListener('load', function () {
+        setTimeout(hideSplash, 900);
+      });
+    })();
+  </script>
+
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="topbar">
@@ -4026,12 +4061,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       };
       state.stepsByDate[activeDate] = steps;
       saveState();
-      // v2.6 Splash auto-dismiss
-  setTimeout(() => {
-    const sp = document.getElementById('v26Splash');
-    if (sp) sp.classList.add('hide');
-  }, 1150);
-
+    
   renderAll();
       playChime('ok');
       showToast(`تم حفظ نشاط السوارة: ${steps.toLocaleString('en-US')} خطوة • حرق ${burnedKcal} سعرة ✓`);
