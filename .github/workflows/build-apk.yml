@@ -2,15 +2,18 @@ name: Build CalSnap v2.6 APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
-  build:
+  build-apk:
+    name: Build CalSnap-v2.6.apk
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js
@@ -18,42 +21,220 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Set up Java 17
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Add Android platform
+      - name: Prepare Web Assets & Capacitor Project
         run: |
+          mkdir -p www
+          if [ -f "index.html" ] && [ ! -f "www/index.html" ]; then
+            cp index.html www/index.html
+          fi
+          if [ ! -f "package.json" ]; then
+            npm init -y
+          fi
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
+          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
+            npx cap init "CalSnap" "com.masari.alsihhi" --web-dir www
+          fi
           if [ ! -d "android" ]; then
             npx cap add android
           fi
 
-      - name: Generate Android icons from assets/icon.png
+      - name: Generate Android Launcher Icons from assets/icon.png
         run: |
-          if [ -f "assets/icon.png" ]; then
-            npx @capacitor/assets generate --android --iconBackgroundColor '#0b1120' --splashBackgroundColor '#0b1120' || true
+          if [ ! -f "assets/icon.png" ]; then
+            echo "::error::assets/icon.png not found in repository root!"
+            exit 1
           fi
+          mkdir -p resources
+          cp assets/icon.png resources/icon.png
+          cp assets/icon.png resources/icon-only.png
+          cp assets/icon.png resources/icon-foreground.png
+          cp assets/icon.png resources/icon-background.png
+
+          python3 - << 'EOF'
+          import os
+          import sys
+          import subprocess
+          from pathlib import Path
+
+          # Ensure Pillow is available for deterministic mipmap generation
+          try:
+              from PIL import Image, ImageDraw
+          except ImportError:
+              subprocess.check_call([sys.executable, "-m", "pip", "install", "Pillow"])
+              from PIL import Image, ImageDraw
+
+          src_path = Path("assets/icon.png")
+          img = Image.open(src_path).convert("RGBA")
+          res_dir = Path("android/app/src/main/res")
+
+          sizes = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          for folder, (legacy_sz, fg_sz) in sizes.items():
+              out_dir = res_dir / folder
+              out_dir.mkdir(parents=True, exist_ok=True)
+
+              # 1. ic_launcher.png
+              legacy = img.resize((legacy_sz, legacy_sz), Image.Resampling.LANCZOS)
+              legacy.save(out_dir / "ic_launcher.png", "PNG")
+
+              # 2. ic_launcher_round.png
+              mask = Image.new("L", (legacy_sz, legacy_sz), 0)
+              draw = ImageDraw.Draw(mask)
+              draw.ellipse((0, 0, legacy_sz, legacy_sz), fill=255)
+              round_img = Image.new("RGBA", (legacy_sz, legacy_sz), (0, 0, 0, 0))
+              round_img.paste(legacy, (0, 0), mask=mask)
+              round_img.save(out_dir / "ic_launcher_round.png", "PNG")
+
+              # 3. ic_launcher_foreground.png (centered with safe zone padding)
+              fg_canvas = Image.new("RGBA", (fg_sz, fg_sz), (0, 0, 0, 0))
+              inner = int(fg_sz * 0.72)
+              offset = (fg_sz - inner) // 2
+              fg_icon = img.resize((inner, inner), Image.Resampling.LANCZOS)
+              fg_canvas.paste(fg_icon, (offset, offset), fg_icon)
+              fg_canvas.save(out_dir / "ic_launcher_foreground.png", "PNG")
+
+          # Ensure adaptive icon background matches CalSnap dark emerald theme
+          bg_color_xml = res_dir / "values" / "ic_launcher_background.xml"
+          bg_color_xml.parent.mkdir(parents=True, exist_ok=True)
+          bg_color_xml.write_text(
+              '<?xml version="1.0" encoding="utf-8"?>
+'
+              '<resources>
+'
+              '    <color name="ic_launcher_background">#0B1120</color>
+'
+              '</resources>
+',
+              encoding="utf-8"
+          )
+
+          # Verify all generated files exist and are non-empty
+          for folder in sizes:
+              for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  p = res_dir / folder / fname
+                  if not p.exists() or p.stat().st_size == 0:
+                      raise RuntimeError(f"Failed to generate icon file: {p}")
+
+          print("Successfully generated all Android mipmap icons from assets/icon.png!")
+          EOF
 
       - name: Sync Capacitor Android
         run: npx cap sync android
 
-      - name: Build Debug APK
-        working-directory: android
+      - name: Configure Keystore, Permissions & App Metadata
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
+          USE_RELEASE_SECRETS="false"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            USE_RELEASE_SECRETS="true"
+          fi
+
+          if [ "$USE_RELEASE_SECRETS" = "false" ]; then
+            if [ ! -f "masari-debug.keystore" ]; then
+              echo "::error::masari-debug.keystore not found in repository root! Needed to match v2.4/v2.5 signature."
+              exit 1
+            fi
+            cp masari-debug.keystore android/app/masari-debug.keystore
+          fi
+
+          python3 - << 'EOF'
+          import os
+          from pathlib import Path
+
+          use_release = bool(
+              os.environ.get("KEYSTORE_BASE64")
+              and os.environ.get("KEYSTORE_PASSWORD")
+              and os.environ.get("KEY_ALIAS")
+          )
+
+          # 1. Inject masari-debug.keystore into debug signingConfig so updates preserve app data
+          if not use_release:
+              gradle_path = Path("android/app/build.gradle")
+              if gradle_path.exists():
+                  gradle_txt = gradle_path.read_text(encoding="utf-8")
+                  signing_block = '''
+              signingConfigs {
+                  debug {
+                      storeFile file("masari-debug.keystore")
+                      storePassword "Masari@2026"
+                      keyAlias "masari-key"
+                      keyPassword "Masari@2026"
+                  }
+              }
+          '''
+                  if "signingConfigs {" not in gradle_txt:
+                      if "buildTypes {" not in gradle_txt:
+                          raise RuntimeError("Could not find buildTypes block in android/app/build.gradle")
+                      gradle_txt = gradle_txt.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
+                      gradle_path.write_text(gradle_txt, encoding="utf-8")
+                  print("Configured debug signingConfig with masari-debug.keystore")
+
+          # 2. Ensure required Android permissions
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          if manifest_path.exists():
+              content = manifest_path.read_text(encoding="utf-8")
+              perms = [
+                  '<uses-permission android:name="android.permission.INTERNET" />',
+                  '<uses-permission android:name="android.permission.CAMERA" />',
+                  '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+                  '<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
+                  '<uses-permission android:name="android.permission.VIBRATE" />',
+                  '<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />',
+                  '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
+                  '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />'
+              ]
+              for p in perms:
+                  perm_name = p.split('"')[1]
+                  if perm_name not in content:
+                      content = content.replace("<application", f"    {p}\n    <application", 1)
+              manifest_path.write_text(content, encoding="utf-8")
+              print("Configured AndroidManifest.xml permissions for CalSnap v2.6")
+          EOF
+
+      - name: Build Android APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > app/release-keystore.jks
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file=$(pwd)/app/release-keystore.jks \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+            APK_SRC=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          else
+            ./gradlew assembleDebug
+            APK_SRC=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          fi
+          cd ..
+          mkdir -p dist
+          cp "android/$APK_SRC" dist/CalSnap-v2.6.apk
+          ls -lh dist/CalSnap-v2.6.apk
 
-      - name: Rename APK
-        run: |
-          mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/CalSnap-v2.6.apk
-
-      - name: Upload CalSnap v2.6 APK
+      - name: Upload CalSnap-v2.6-APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: CalSnap-v2.6-APK
-          path: android/app/build/outputs/apk/debug/CalSnap-v2.6.apk
+          path: dist/CalSnap-v2.6.apk
+          if-no-files-found: error
