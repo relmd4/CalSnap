@@ -1,11 +1,19 @@
 {
-  "name": "CalSnap — مساري الصحي",
+  "name": "CalSnap",
   "short_name": "CalSnap",
-  "version": "2.5.0",
+  "description": "مسارك الصحي لتتبع السعرات والماكروز باللهجة العمانية",
+  "version": "2.6",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F3F7F5",
-  "theme_color": "#0F9D7A",
-  "lang": "ar",
-  "dir": "rtl"
+  "background_color": "#0b1120",
+  "theme_color": "#10b981",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "../assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
