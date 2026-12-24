@@ -1,7 +1,7 @@
 {
   "name": "CalSnap — مساري الصحي",
   "short_name": "CalSnap",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F3F7F5",
