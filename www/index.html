@@ -1514,6 +1514,204 @@
     }
     html[data-theme="dark"] .band-badge { color: #38BDF8; }
 
+
+    /* ===== v2.6 Final Polish Styles ===== */
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      touch-action: manipulation;
+    }
+
+    /* Green Flame Hero Gauge */
+    .flame-gauge-wrap {
+      position: relative;
+      width: 138px;
+      height: 152px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flame-gauge-wrap svg.flame-gauge-svg {
+      width: 138px;
+      height: 152px;
+      overflow: visible;
+      filter: drop-shadow(0 6px 16px rgba(16, 185, 129, 0.20));
+      transition: filter 0.35s ease;
+    }
+    .flame-gauge-wrap.glow-100 svg.flame-gauge-svg {
+      filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.65));
+    }
+    .flame-gauge-wrap.is-over svg.flame-gauge-svg {
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.50));
+    }
+    @keyframes flameWaveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-60px); }
+    }
+    .flame-wave-anim {
+      animation: flameWaveMove 2.8s linear infinite;
+    }
+    .flame-gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 22px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .flame-gauge-center .ring-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text);
+      text-shadow: 0 1px 6px rgba(255,255,255,0.65);
+    }
+    html[data-theme="dark"] .flame-gauge-center .ring-val {
+      text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+    }
+    .flame-gauge-center .ring-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .flame-gauge-center .ring-pct {
+      font-size: 10px;
+      font-weight: 800;
+      color: #059669;
+      margin-top: 2px;
+    }
+    html[data-theme="dark"] .flame-gauge-center .ring-pct { color: #34D399; }
+    .flame-gauge-wrap.is-over .flame-gauge-center .ring-pct { color: #D97706; }
+
+    /* Sleek 3-col macros & secondary Fiber/Sugar bar */
+    .macros-grid.sleek {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .macros-grid.sleek .macro-box {
+      padding: 8px 9px;
+      border-radius: 12px;
+    }
+    .macros-grid.sleek .macro-bar {
+      height: 5px;
+    }
+    .secondary-macros-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sec-macro-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 9px;
+    }
+    .sec-macro-ico {
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .sec-macro-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .sec-macro-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .sec-macro-bar {
+      height: 4px;
+      background: var(--card-alt);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .sec-macro-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* Week strip today highlight */
+    .week-day-pill.is-today {
+      border-color: #10B981;
+      box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.25);
+    }
+    .week-day-pill .wd-today-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #059669;
+      line-height: 1;
+    }
+    .week-day-pill.active .wd-today-tag {
+      color: #ECF5F2;
+    }
+    .streak-day-cell.is-today {
+      border-color: #10B981;
+      box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.30);
+    }
+
+    /* Compact Smart Band Card */
+    .band-compact-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .band-stat-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .band-stat-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .band-stat-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .band-stat-lbl {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Bike animation on weight chart */
+    @keyframes bikeGlideIn {
+      from { opacity: 0; transform: translate(-28px, 6px) scale(0.85); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    .bike-marker-anim {
+      animation: bikeGlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
   </style>
 </head>
 <body>
@@ -1607,15 +1805,35 @@
       </div>
       <section class="card hero-card">
         <div class="hero-grid">
-          <div class="ring-wrap">
-            <svg viewBox="0 0 142 142">
-              <circle class="ring-bg" cx="71" cy="71" r="59"></circle>
-              <circle class="ring-fg" id="calRingFg" cx="71" cy="71" r="59" stroke-dasharray="370.7" stroke-dashoffset="370.7"></circle>
+          <div class="flame-gauge-wrap" id="calFlameWrap">
+            <svg class="flame-gauge-svg" viewBox="0 0 120 136" xmlns="http://www.w3.org/2000/svg" aria-label="شعلة السعرات اليومية">
+              <defs>
+                <clipPath id="calFlameClip">
+                  <path d="M62 8C62 8 92 34 96 62C99 82 88 106 72 118C65 123 56 125 48 122C28 115 16 96 18 72C20 50 38 38 42 22C42 22 44 38 52 44C54 28 62 8 62 8Z" />
+                </clipPath>
+                <linearGradient id="flameFillGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" id="flameStop1" stop-color="#059669" />
+                  <stop offset="100%" id="flameStop2" stop-color="#34D399" />
+                </linearGradient>
+              </defs>
+              <!-- Background Flame Silhouette -->
+              <path d="M62 8C62 8 92 34 96 62C99 82 88 106 72 118C65 123 56 125 48 122C28 115 16 96 18 72C20 50 38 38 42 22C42 22 44 38 52 44C54 28 62 8 62 8Z" fill="var(--card-alt)" stroke="var(--border)" stroke-width="2.5" />
+              <!-- Clipped Animated Liquid Wave Fill -->
+              <g clip-path="url(#calFlameClip)">
+                <g id="calFlameLiquidGroup" transform="translate(0, 128)" style="transition: transform 0.6s cubic-bezier(.22,.61,.36,1);">
+                  <g class="flame-wave-anim">
+                    <path d="M0 10 Q15 0 30 10 T60 10 T90 10 T120 10 T150 10 T180 10 V140 H0 Z" fill="url(#flameFillGrad)" opacity="0.92" />
+                    <path d="M0 13 Q15 21 30 13 T60 13 T90 13 T120 13 T150 13 T180 13 V140 H0 Z" fill="url(#flameFillGrad)" opacity="0.65" />
+                  </g>
+                </g>
+              </g>
+              <!-- Crisp Flame Outline -->
+              <path d="M62 8C62 8 92 34 96 62C99 82 88 106 72 118C65 123 56 125 48 122C28 115 16 96 18 72C20 50 38 38 42 22C42 22 44 38 52 44C54 28 62 8 62 8Z" fill="none" id="calFlameOutline" stroke="#10B981" stroke-width="2.5" opacity="0.65" />
             </svg>
-            <div class="ring-center">
+            <div class="flame-gauge-center">
               <div class="ring-val" id="calRemaining">0</div>
               <div class="ring-lbl" id="calRemainLabel">متبقي سعرة</div>
-              <div class="ring-pct" id="calPctLabel">0% من الهدف</div>
+              <div class="ring-pct" id="calPctLabel">0%</div>
             </div>
           </div>
           <div class="hero-stats">
@@ -1631,7 +1849,7 @@
           </div>
         </div>
 
-        <div class="macros-grid">
+        <div class="macros-grid sleek">
           <div class="macro-box">
             <div class="macro-top"><span>بروتين</span><span id="pPct">0%</span></div>
             <div class="macro-bar"><div class="macro-fill" id="pBar" style="width:0%;background:var(--protein)"></div></div>
@@ -1646,6 +1864,22 @@
             <div class="macro-top"><span>دهون</span><span id="fPct">0%</span></div>
             <div class="macro-bar"><div class="macro-fill" id="fBar" style="width:0%;background:var(--fat)"></div></div>
             <div class="macro-nums"><strong id="fVal">0</strong> / <span id="fGoal">0</span> جم</div>
+          </div>
+        </div>
+        <div class="secondary-macros-row">
+          <div class="sec-macro-pill">
+            <span class="sec-macro-ico">🌾</span>
+            <div class="sec-macro-meta">
+              <div class="sec-macro-top"><span>ألياف <strong id="fibVal">0</strong>/<span id="fibGoal">28</span>جم</span><span id="fibPct">0%</span></div>
+              <div class="sec-macro-bar"><div class="sec-macro-fill" id="fibBar" style="width:0%;background:var(--fiber)"></div></div>
+            </div>
+          </div>
+          <div class="sec-macro-pill">
+            <span class="sec-macro-ico">🍬</span>
+            <div class="sec-macro-meta">
+              <div class="sec-macro-top"><span>سكر <strong id="sugVal">0</strong>/<span id="sugGoal">35</span>جم</span><span id="sugPct">0%</span></div>
+              <div class="sec-macro-bar"><div class="sec-macro-fill" id="sugBar" style="width:0%;background:#EC4899"></div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -1863,26 +2097,51 @@
         </div>
       </section>
 
-      <!-- Smart Band Activity (v2.5: replaces Mood/Sleep/Energy & duplicate Steps counter) -->
+      <!-- Smart Band Activity (v2.6 compact: summary chips + collapsible editor) -->
       <section class="card">
-        <div class="card-header">
+        <div class="card-header" style="margin-bottom:6px;">
           <h3 class="card-title">⌚ نشاط السوارة الذكية</h3>
-          <span class="badge portion-eq" id="stepsKcalBadge">حرق: 0 سعرة</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="bandEditToggleBtn" onclick="App.toggleBandEditor()">✏️ تعديل / إدخال</button>
         </div>
-        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px;font-size:12.5px;">
+        <div class="band-compact-row">
+          <div class="band-stat-chip">
+            <span class="band-stat-ico">👟</span>
+            <span class="band-stat-val" id="bandChipSteps">0</span>
+            <span class="band-stat-lbl">خطوة</span>
+          </div>
+          <div class="band-stat-chip">
+            <span class="band-stat-ico">🔥</span>
+            <span class="band-stat-val" id="bandChipBurn">0</span>
+            <span class="band-stat-lbl">حرق</span>
+          </div>
+          <div class="band-stat-chip">
+            <span class="band-stat-ico">📏</span>
+            <span class="band-stat-val" id="bandChipDist">—</span>
+            <span class="band-stat-lbl">كم</span>
+          </div>
+          <div class="band-stat-chip">
+            <span class="band-stat-ico">😴</span>
+            <span class="band-stat-val" id="bandChipSleep">—</span>
+            <span class="band-stat-lbl">ساعة</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;font-size:11px;">
           <span id="stepsTotalLabel">0 خطوة</span>
-          <span class="text-muted text-sm" id="stepsGoalLabel">الهدف: 8,000</span>
+          <span class="text-muted" id="stepsGoalLabel">الهدف: 8,000</span>
         </div>
-        <div class="macro-bar" style="height:10px;margin-bottom:12px;"><div class="macro-fill" id="stepsBar" style="width:0%;background:var(--success)"></div></div>
-        <div class="grid-2">
-          <div class="field"><label>👟 الخطوات اليوم</label><input class="input" type="number" min="0" step="100" id="bandStepsInput" placeholder="مثلاً: 7500" /></div>
-          <div class="field"><label>🔥 السعرات المحروقة</label><input class="input" type="number" min="0" step="10" id="bandBurnInput" placeholder="مثلاً: 320" /></div>
+        <div class="macro-bar" style="height:6px;"><div class="macro-fill" id="stepsBar" style="width:0%;background:var(--success)"></div></div>
+        <span id="stepsKcalBadge" class="hidden"></span>
+        <div id="bandEditorWrap" class="hidden mt-3">
+          <div class="grid-2">
+            <div class="field"><label>👟 الخطوات اليوم</label><input class="input" type="number" min="0" step="100" id="bandStepsInput" placeholder="مثلاً: 7500" /></div>
+            <div class="field"><label>🔥 السعرات المحروقة</label><input class="input" type="number" min="0" step="10" id="bandBurnInput" placeholder="مثلاً: 320" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>📏 المسافة (كم — اختياري)</label><input class="input" type="number" min="0" step="0.1" id="bandDistInput" placeholder="مثلاً: 5.2" /></div>
+            <div class="field"><label>😴 النوم (ساعات — اختياري)</label><input class="input" type="number" min="0" max="20" step="0.5" id="bandSleepInput" placeholder="مثلاً: 7.5" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="App.saveSmartBand()">💾 حفظ نشاط السوارة</button>
         </div>
-        <div class="grid-2">
-          <div class="field"><label>📏 المسافة (كم — اختياري)</label><input class="input" type="number" min="0" step="0.1" id="bandDistInput" placeholder="مثلاً: 5.2" /></div>
-          <div class="field"><label>😴 النوم (ساعات — اختياري)</label><input class="input" type="number" min="0" max="20" step="0.5" id="bandSleepInput" placeholder="مثلاً: 7.5" /></div>
-        </div>
-        <button class="btn btn-primary" onclick="App.saveSmartBand()">💾 حفظ نشاط السوارة</button>
       </section>
 
     </main>
@@ -2124,7 +2383,10 @@
         <div class="field mb-0"><label>الكربوهيدرات (جم)</label><input class="input" type="number" step="0.1" id="pvCarbs" oninput="App.onManualMacroEdit()" /></div>
         <div class="field mb-0"><label>الدهون (جم)</label><input class="input" type="number" step="0.1" id="pvFat" oninput="App.onManualMacroEdit()" /></div>
       </div>
-      <div class="field"><label>الألياف (جم) — اختياري</label><input class="input" type="number" step="0.1" id="pvFiber" oninput="App.onManualMacroEdit()" /></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field mb-0"><label>الألياف (جم) — اختياري</label><input class="input" type="number" step="0.1" id="pvFiber" oninput="App.onManualMacroEdit()" /></div>
+        <div class="field mb-0"><label>السكر (جم) — اختياري</label><input class="input" type="number" step="0.1" id="pvSugar" oninput="App.onManualMacroEdit()" /></div>
+      </div>
 
       <div class="stat-row" style="margin-bottom:10px;background:var(--primary-soft);border-color:transparent;">
         <span class="k" style="color:var(--text);">أثر الوجبة على هدف اليوم:</span>
@@ -2450,7 +2712,8 @@
       protein: r1(num(base.protein) * factor),
       carbs: r1(num(base.carbs) * factor),
       fat: r1(num(base.fat) * factor),
-      fiber: r1(num(base.fiber) * factor)
+      fiber: r1(num(base.fiber) * factor),
+      sugar: r1(num(base.sugar) * factor)
     };
   }
 
@@ -2481,14 +2744,16 @@
           protein: r1(m.base.protein),
           carbs: r1(m.base.carbs),
           fat: r1(m.base.fat),
-          fiber: r1(m.base.fiber)
+          fiber: r1(m.base.fiber),
+          sugar: r1(m.base.sugar || 0)
         }
       : {
           calories: r0((num(m.calories) * 100) / pct),
           protein: r1((num(m.protein) * 100) / pct),
           carbs: r1((num(m.carbs) * 100) / pct),
           fat: r1((num(m.fat) * 100) / pct),
-          fiber: r1((num(m.fiber) * 100) / pct)
+          fiber: r1((num(m.fiber) * 100) / pct),
+          sugar: r1((num(m.sugar || 0) * 100) / pct)
         };
     const scaled = scaleNutrition(base, pct);
     return {
@@ -3096,7 +3361,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
         protein: r1(nut.proteins_100g || 0),
         carbs: r1(nut.carbohydrates_100g || 0),
         fat: r1(nut.fat_100g || 0),
-        fiber: r1(nut.fiber_100g || 0)
+        fiber: r1(nut.fiber_100g || 0),
+        sugar: r1(nut.sugars_100g || 0)
       };
 
       const servingG = clamp(num(prod.serving_quantity, 100), 10, 500);
@@ -3175,16 +3441,17 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     const strip = el('homeWeekStrip');
     if (!strip) return;
     const dayNames = ['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'];
-    const base = new Date();
+    const tStr = todayStr();
     const cells = [];
     for (let i = 6; i >= 0; i--) {
-      const d = new Date(base);
-      d.setDate(base.getDate() - i);
-      const ds = toDateStr(d);
+      const ds = addDays(tStr, -i);
+      const [yy, mm, dd] = ds.split('-').map(Number);
+      const d = new Date(yy, mm - 1, dd);
       const hasLog = Array.isArray(state.mealsByDate[ds]) && state.mealsByDate[ds].length > 0;
       const isActive = ds === activeDate;
-      cells.push(`<button type="button" class="week-day-pill ${isActive ? 'active' : ''} ${hasLog ? 'has-log' : ''}" onclick="App.setDate('${ds}')">
-        <span class="wd-name">${dayNames[d.getDay()]}</span>
+      const isToday = ds === tStr;
+      cells.push(`<button type="button" class="week-day-pill ${isActive ? 'active' : ''} ${isToday ? 'is-today' : ''} ${hasLog ? 'has-log' : ''}" onclick="App.setDate('${ds}')">
+        <span class="wd-name">${isToday ? 'اليوم' : dayNames[d.getDay()]}</span>
         <span class="wd-num">${d.getDate()}</span>
         <span class="wd-dot"></span>
       </button>`);
@@ -3243,8 +3510,9 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       acc.carbs += num(m.carbs);
       acc.fat += num(m.fat);
       acc.fiber += num(m.fiber);
+      acc.sugar += num(m.sugar);
       return acc;
-    }, { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 });
+    }, { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, sugar: 0 });
   }
 
   function renderAll() {
@@ -3280,10 +3548,33 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     const gCal = Math.max(1, num(state.profile.caloriesGoal, 2000));
     const rem = r0(gCal - netCals);
     const pct = Math.round((Math.max(0, netCals) / gCal) * 100);
-    const ringEl = el('calRingFg');
+    const flameWrap = el('calFlameWrap');
+    const flameLiquid = el('calFlameLiquidGroup');
+    const flameStop1 = el('flameStop1');
+    const flameStop2 = el('flameStop2');
+    const flameOutline = el('calFlameOutline');
     const clampedPct = clamp(Math.max(0, netCals) / gCal, 0, 1);
-    ringEl.style.strokeDashoffset = (RING_CIRC * (1 - clampedPct)).toFixed(1);
-    ringEl.classList.toggle('over', netCals > gCal);
+    const isOver = netCals > gCal;
+    const isGoalMet = pct >= 95 && !isOver;
+    if (flameLiquid) {
+      const yTrans = Math.round(122 - clampedPct * 114);
+      flameLiquid.setAttribute('transform', `translate(0, ${yTrans})`);
+    }
+    if (flameWrap) {
+      flameWrap.classList.toggle('is-over', isOver);
+      flameWrap.classList.toggle('glow-100', isGoalMet);
+    }
+    if (flameStop1 && flameStop2 && flameOutline) {
+      if (isOver) {
+        flameStop1.setAttribute('stop-color', '#D97706');
+        flameStop2.setAttribute('stop-color', '#FBBF24');
+        flameOutline.setAttribute('stroke', '#F59E0B');
+      } else {
+        flameStop1.setAttribute('stop-color', '#059669');
+        flameStop2.setAttribute('stop-color', '#34D399');
+        flameOutline.setAttribute('stroke', '#10B981');
+      }
+    }
 
     el('calRemaining').textContent = rem >= 0 ? rem : Math.abs(rem);
     el('calRemainLabel').textContent = rem >= 0 ? 'متبقي (صافي)' : 'فوق الهدف (صافي)';
@@ -3315,6 +3606,17 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     setMacro('p', totals.protein, state.profile.proteinGoal);
     setMacro('c', totals.carbs, state.profile.carbsGoal);
     setMacro('f', totals.fat, state.profile.fatGoal);
+    const fibG = 28, sugG = 35;
+    const fibP = Math.round((totals.fiber / fibG) * 100);
+    const sugP = Math.round((totals.sugar / sugG) * 100);
+    if (el('fibVal')) el('fibVal').textContent = r1(totals.fiber);
+    if (el('fibGoal')) el('fibGoal').textContent = fibG;
+    if (el('fibPct')) el('fibPct').textContent = `${fibP}%`;
+    if (el('fibBar')) el('fibBar').style.width = `${clamp(fibP, 0, 100)}%`;
+    if (el('sugVal')) el('sugVal').textContent = r1(totals.sugar);
+    if (el('sugGoal')) el('sugGoal').textContent = sugG;
+    if (el('sugPct')) el('sugPct').textContent = `${sugP}%`;
+    if (el('sugBar')) el('sugBar').style.width = `${clamp(sugP, 0, 100)}%`;
 
     // Quick Repeat & Favorites strip
     const yestDate = addDays(activeDate, -1);
@@ -3386,6 +3688,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
                 <span><i class="dot" style="background:var(--carbs)"></i>كارب ${r1(m.carbs)} جم</span>
                 <span><i class="dot" style="background:var(--fat)"></i>دهون ${r1(m.fat)} جم</span>
                 ${num(m.fiber) > 0 ? `<span><i class="dot" style="background:var(--fiber)"></i>ألياف ${r1(m.fiber)} جم</span>` : ''}
+                ${num(m.sugar) > 0 ? `<span><i class="dot" style="background:#EC4899"></i>سكر ${r1(m.sugar)} جم</span>` : ''}
               </div>
               ${m.originalText ? `<div class="meal-original-text">📝 <strong>وصفي الأصلي:</strong> ${esc(m.originalText)}</div>` : ''}
               <div class="meal-actions">
@@ -3551,7 +3854,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       const progFrac = clamp(pct / 100, 0.08, 0.96);
       const bikeX = (lastX + (targetX - lastX) * (progFrac * 0.65)).toFixed(1);
       const bikeY = (lastY + (targetY - lastY) * (progFrac * 0.65) - 6).toFixed(1);
-      const bikeMarker = `<g><text x="${bikeX}" y="${bikeY}" text-anchor="middle" font-size="16" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.18));">🚴</text></g>`;
+      const bikeMarker = `<g class="bike-marker-anim"><text x="${bikeX}" y="${bikeY}" text-anchor="middle" font-size="17" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.18));">🚴‍♂️</text></g>`;
 
       const pts = logs.map((l, i) => `${xOf(i).toFixed(1)},${yOf(num(l.weightKg)).toFixed(1)}`).join(' ');
       const areaPts = `${xOf(0).toFixed(1)},${H - padB} ${pts} ${lastX.toFixed(1)},${H - padB}`;
@@ -3562,10 +3865,12 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
         return `<circle cx="${cx}" cy="${cy}" r="5.5" fill="var(--primary)" stroke="var(--card)" stroke-width="2" style="cursor:pointer" onclick="App.showWeightTip('${safeLbl}')" />`;
       }).join('');
 
-      const xLabels = logs.length > 1
-        ? `<text x="${xOf(0)}" y="${H - 12}" text-anchor="start" fill="var(--text-muted)" font-size="10.5" font-weight="700">${esc(formatShortArDate(logs[0].date))}</text>
-           <text x="${lastX}" y="${H - 12}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="700">${esc(formatShortArDate(logs[logs.length - 1].date))}</text>`
-        : `<text x="${xOf(0)}" y="${H - 12}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="700">${esc(formatShortArDate(logs[0].date))}</text>`;
+      const projShort = state.profile.goalType === 'maintain' ? 'تثبيت' : formatShortArDate(calc.projectedDate);
+      const startLbl = formatShortArDate(logs[0].date);
+      const todayLbl = 'اليوم';
+      const xLabels = `<text x="${padL}" y="${H - 12}" text-anchor="start" fill="var(--text-muted)" font-size="9.5" font-weight="700">${esc(startLbl)}</text>
+        <text x="${lastX.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="800">${esc(todayLbl)}</text>
+        <text x="${targetX}" y="${H - 12}" text-anchor="end" fill="var(--primary)" font-size="9.5" font-weight="800">${esc(projShort)}</text>`;
 
       svg.innerHTML = `<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F9D7A" stop-opacity="0.30"/><stop offset="100%" stop-color="#0F9D7A" stop-opacity="0.02"/></linearGradient></defs>
         ${gridLines}${targetLine}${goalDashed}
@@ -3616,6 +3921,10 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     if (el('stepsGoalLabel')) el('stepsGoalLabel').textContent = `الهدف: ${sGoal.toLocaleString('en-US')}`;
     if (el('stepsBar')) el('stepsBar').style.width = `${sPct}%`;
     if (el('stepsKcalBadge')) el('stepsKcalBadge').textContent = `حرق: ${r0(burned)} سعرة`;
+    if (el('bandChipSteps')) el('bandChipSteps').textContent = steps.toLocaleString('en-US');
+    if (el('bandChipBurn')) el('bandChipBurn').textContent = r0(burned);
+    if (el('bandChipDist')) el('bandChipDist').textContent = band.distanceKm ? r1(band.distanceKm) : '—';
+    if (el('bandChipSleep')) el('bandChipSleep').textContent = band.sleepHours ? r1(band.sleepHours) : '—';
     if (el('bandStepsInput')) el('bandStepsInput').value = steps > 0 ? r0(steps) : '';
     if (el('bandBurnInput')) el('bandBurnInput').value = burned > 0 ? r0(burned) : '';
     if (el('bandDistInput')) el('bandDistInput').value = band.distanceKm ? r1(band.distanceKm) : '';
@@ -3680,6 +3989,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     el('pvCarbs').value = scaled.carbs;
     el('pvFat').value = scaled.fat;
     el('pvFiber').value = scaled.fiber;
+    if (el('pvSugar')) el('pvSugar').value = scaled.sugar || 0;
 
     const scaledG = previewDraft.baseGrams ? r0(previewDraft.baseGrams * pct / 100) : null;
     el('pvServingHint').textContent = previewDraft.servingLabel
@@ -4046,6 +4356,14 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
   /* -------------------- Public API (window.App) -------------------- */
   const App = {
     /* v2.5 Smart Band Activity, Streak Modal & Logo Interaction */
+    toggleBandEditor() {
+      const wrap = el('bandEditorWrap');
+      const btn = el('bandEditToggleBtn');
+      if (!wrap) return;
+      const isHidden = wrap.classList.toggle('hidden');
+      if (btn) btn.textContent = isHidden ? '✏️ تعديل / إدخال' : '✕ إغلاق';
+    },
+
     saveSmartBand() {
       const steps = Math.max(0, r0(num(el('bandStepsInput')?.value, 0)));
       const burnedKcal = Math.max(0, r0(num(el('bandBurnInput')?.value, 0)));
@@ -4064,6 +4382,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     
   renderAll();
       playChime('ok');
+      if (el('bandEditorWrap')) el('bandEditorWrap').classList.add('hidden');
+      if (el('bandEditToggleBtn')) el('bandEditToggleBtn').textContent = '✏️ تعديل / إدخال';
       showToast(`تم حفظ نشاط السوارة: ${steps.toLocaleString('en-US')} خطوة • حرق ${burnedKcal} سعرة ✓`);
     },
 
@@ -4078,19 +4398,23 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       const grid = [];
       for (let i = 6; i >= 0; i--) {
         const dStr = addDays(tStr, -i);
-        const dt = new Date(dStr + 'T12:00:00');
+        const [yy, mm, dd] = dStr.split('-').map(Number);
+        const dt = new Date(yy, mm - 1, dd);
         const has = Array.isArray(state.mealsByDate[dStr]) && state.mealsByDate[dStr].length > 0;
-        grid.push(`<div class="streak-day-cell ${has ? 'active green' : ''}">
+        const isToday = dStr === tStr;
+        grid.push(`<div class="streak-day-cell ${has ? 'active green' : ''} ${isToday ? 'is-today' : ''}">
           <div style="font-size:15px;">${has ? '🔥' : '•'}</div>
-          <div>${dayNames[dt.getDay()]}</div>
+          <div>${isToday ? 'اليوم' : dayNames[dt.getDay()]}</div>
+          <div style="font-size:9px;opacity:0.75;">${dt.getDate()}</div>
         </div>`);
       }
       if (el('streakWeekGrid')) el('streakWeekGrid').innerHTML = grid.join('');
       let badgeTxt = '🌱 بداية موفقة! سجّل وجباتك يومياً لإشعال سلسلتك.';
-      if (curr >= 30) badgeTxt = '👑 بطل الاستمرارية — 30 يوماً فأكثر!';
-      else if (curr >= 14) badgeTxt = '🏅 أسبوعان متتاليان من الالتزام الرائع!';
-      else if (curr >= 7) badgeTxt = '⭐ أسبوع كامل متواصل — ممتاز!';
-      else if (curr >= 3) badgeTxt = '💪 3 أيام متتالية — واصل التقدم!';
+      if (curr >= 30) badgeTxt = `👑 بطل الاستمرارية — ${curr} يوماً متتالياً!`;
+      else if (curr >= 14) badgeTxt = `🏅 إنجاز رائع — ${curr} يوماً متتالياً من الالتزام!`;
+      else if (curr >= 7) badgeTxt = `⭐ ممتاز جداً — ${curr} أيام متتالية متواصلة!`;
+      else if (curr >= 2) badgeTxt = `💪 ${curr} أيام متتالية — واصل التقدم!`;
+      else if (curr === 1) badgeTxt = '🔥 يوم واحد متتالي — استمر غداً لبناء سلسلتك!';
       if (el('streakMotivBadge')) el('streakMotivBadge').textContent = badgeTxt;
       App.openModal('modal-streak');
     },
@@ -4236,8 +4560,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       const hint = el('photoHintInput').value.trim();
       el('analyzePhotoBtn').disabled = true;
       const prompt = photoMode === 'nutrition'
-        ? `اقرأ جدول القيم الغذائية من هذه الصورة واستخرج القيم لحصة واحدة (أو 100 جم إذا لم يُذكر حجم الحصة). ${hint ? 'ملاحظة: ' + hint : ''} أعد JSON فقط بهذا الشكل: {"name":"اسم المنتج","servingLabel":"حجم الحصة","grams":100,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"notes":"ملاحظة مختصرة"}`
-        : `حلّل صورة هذه الوجبة وقدّر السعرات والماكروز للكمية الظاهرة (مع مراعاة الأطباق العربية والخليجية). ${hint ? 'ملاحظة المستخدم: ' + hint : ''} أعد JSON فقط بهذا الشكل: {"name":"اسم الوجبة بالعربية","servingLabel":"وصف الكمية","grams":250,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"notes":"مكونات مختصرة"}`;
+        ? `اقرأ جدول القيم الغذائية من هذه الصورة واستخرج القيم لحصة واحدة (أو 100 جم إذا لم يُذكر حجم الحصة). ${hint ? 'ملاحظة: ' + hint : ''} أعد JSON فقط بهذا الشكل: {"name":"اسم المنتج","servingLabel":"حجم الحصة","grams":100,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"sugar":0,"notes":"ملاحظة مختصرة"}`
+        : `حلّل صورة هذه الوجبة وقدّر السعرات والماكروز للكمية الظاهرة (مع مراعاة الأطباق العربية والخليجية). ${hint ? 'ملاحظة المستخدم: ' + hint : ''} أعد JSON فقط بهذا الشكل: {"name":"اسم الوجبة بالعربية","servingLabel":"وصف الكمية","grams":250,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"sugar":0,"notes":"مكونات مختصرة"}`;
       try {
         const res = await callGemini({
           parts: [
@@ -4264,7 +4588,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
             protein: r1(res.protein),
             carbs: r1(res.carbs),
             fat: r1(res.fat),
-            fiber: r1(res.fiber)
+            fiber: r1(res.fiber),
+            sugar: r1(res.sugar)
           },
           notes: res.notes || '',
           isFavorite: false
@@ -4379,7 +4704,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
     },
 
     async processNewVoiceAudio(b64, mimeType) {
-      const prompt = `استمع لتسجيل المستخدم وهو يصف وجبته بالعربية (قد يكون بلهجة خليجية أو عمانية أو فصحى). فرّغ الكلام وقدّر السعرات والماكروز بدقة. أعد JSON فقط بهذا الشكل: {"transcript":"النص المسموع","name":"اسم الوجبة بالعربية","servingLabel":"وصف الكمية","grams":250,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"notes":"تفصيل مختصر"}`;
+      const prompt = `استمع لتسجيل المستخدم وهو يصف وجبته بالعربية (قد يكون بلهجة خليجية أو عمانية أو فصحى). فرّغ الكلام وقدّر السعرات والماكروز بدقة. أعد JSON فقط بهذا الشكل: {"transcript":"النص المسموع","name":"اسم الوجبة بالعربية","servingLabel":"وصف الكمية","grams":250,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"sugar":0,"notes":"تفصيل مختصر"}`;
       try {
         const res = await callGemini({
           parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: b64 } }],
@@ -4399,7 +4724,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
           baseGrams: num(res.grams, 0) || null,
           grams: num(res.grams, 0) || null,
           portionPct: 100,
-          base: { calories: r0(res.calories), protein: r1(res.protein), carbs: r1(res.carbs), fat: r1(res.fat), fiber: r1(res.fiber) },
+          base: { calories: r0(res.calories), protein: r1(res.protein), carbs: r1(res.carbs), fat: r1(res.fat), fiber: r1(res.fiber), sugar: r1(res.sugar) },
           isFavorite: false
         };
         el('previewModalTitle').textContent = '🎤 نتيجة التحليل الصوتي';
@@ -4417,7 +4742,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
         renderStatus('newVoiceAiStatus', 'اكتب وصف الوجبة أو سجّل صوتك أولاً.', false, true);
         return;
       }
-      const prompt = `قدّر السعرات والماكروز للوجبة التالية بدقة (مع مراعاة الأطعمة العربية والعمانية والخليجية): "${txt}". أعد JSON فقط بهذا الشكل: {"name":"اسم مختصر واضح للوجبة","servingLabel":"وصف الكمية","grams":250,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"notes":"تفصيل مختصر"}`;
+      const prompt = `قدّر السعرات والماكروز للوجبة التالية بدقة (مع مراعاة الأطعمة العربية والعمانية والخليجية): "${txt}". أعد JSON فقط بهذا الشكل: {"name":"اسم مختصر واضح للوجبة","servingLabel":"وصف الكمية","grams":250,"calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"sugar":0,"notes":"تفصيل مختصر"}`;
       try {
         const res = await callGemini({
           parts: [{ text: prompt }],
@@ -4435,7 +4760,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
           baseGrams: num(res.grams, 0) || null,
           grams: num(res.grams, 0) || null,
           portionPct: 100,
-          base: { calories: r0(res.calories), protein: r1(res.protein), carbs: r1(res.carbs), fat: r1(res.fat), fiber: r1(res.fiber) },
+          base: { calories: r0(res.calories), protein: r1(res.protein), carbs: r1(res.carbs), fat: r1(res.fat), fiber: r1(res.fiber), sugar: r1(res.sugar) },
           isFavorite: false
         };
         el('previewModalTitle').textContent = '✨ نتيجة التحليل الذكي';
@@ -4607,7 +4932,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
         protein: r1(num(el('pvProtein').value) / factor),
         carbs: r1(num(el('pvCarbs').value) / factor),
         fat: r1(num(el('pvFat').value) / factor),
-        fiber: r1(num(el('pvFiber').value) / factor)
+        fiber: r1(num(el('pvFiber').value) / factor),
+        sugar: r1(num(el('pvSugar')?.value || 0) / factor)
       };
       const newDay = r0(getDayTotals(activeDate).calories - (previewDraft.editingMealId ? num((state.mealsByDate[activeDate]||[]).find(m=>m.id===previewDraft.editingMealId)?.calories) : 0) + num(el('pvCalories').value));
       const goal = r0(state.profile.caloriesGoal || 2000);
@@ -4760,7 +5086,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       const cur = editVoiceTarget.meal;
       const prompt = `الوجبة الحالية: {"name":"${cur.name}","calories":${r0(cur.calories)},"protein":${r1(cur.protein)},"carbs":${r1(cur.carbs)},"fat":${r1(cur.fat)},"fiber":${r1(cur.fiber || 0)}}.
 استمع لطلب التعديل الصوتي من المستخدم بالعربية وعدّل القيم الغذائية بدقة (مثلاً: أكل نصف الكمية، أضاف زيت، استبدل مكوّن).
-أعد JSON فقط بهذا الشكل: {"transcript":"النص المسموع","updatedName":"الاسم المحدّث","servingLabel":"وصف الكمية","calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"changeSummary":"شرح عربي مختصر للتعديل"}`;
+أعد JSON فقط بهذا الشكل: {"transcript":"النص المسموع","updatedName":"الاسم المحدّث","servingLabel":"وصف الكمية","calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"sugar":0,"changeSummary":"شرح عربي مختصر للتعديل"}`;
       try {
         const res = await callGemini({
           parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: b64 } }],
@@ -4784,7 +5110,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       const cur = editVoiceTarget.meal;
       const prompt = `الوجبة الحالية: {"name":"${cur.name}","calories":${r0(cur.calories)},"protein":${r1(cur.protein)},"carbs":${r1(cur.carbs)},"fat":${r1(cur.fat)},"fiber":${r1(cur.fiber || 0)}}.
 طلب التعديل من المستخدم: "${txt}".
-عدّل القيم الغذائية بدقة وأعد JSON فقط بهذا الشكل: {"updatedName":"الاسم المحدّث","servingLabel":"وصف الكمية","calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"changeSummary":"شرح عربي مختصر للتعديل"}`;
+عدّل القيم الغذائية بدقة وأعد JSON فقط بهذا الشكل: {"updatedName":"الاسم المحدّث","servingLabel":"وصف الكمية","calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"sugar":0,"changeSummary":"شرح عربي مختصر للتعديل"}`;
       try {
         const res = await callGemini({
           parts: [{ text: prompt }],
@@ -4805,7 +5131,8 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
         protein: r1(res.protein),
         carbs: r1(res.carbs),
         fat: r1(res.fat),
-        fiber: r1(res.fiber)
+        fiber: r1(res.fiber),
+        sugar: r1(res.sugar)
       };
 
       if (editVoiceTarget.mode === 'preview' && previewDraft) {
@@ -5187,7 +5514,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
       const altHint = isAlt && lastCoachSuggestions.length ? `تجنّب تكرار هذه الخيارات: ${lastCoachSuggestions.map(x => x.name).join('، ')}.` : '';
       const prompt = `اقترح 3 خيارات وجبات عربية/خليجية/بيتية مناسبة للهدف (${p.goalType}) وأسلوب الأكل (${DIET_LABELS[p.dietStyle] || p.dietStyle}).
 السعرات المتبقية لليوم: حوالي ${remCal} سعرة، والبروتين المتبقي: ${remProt} جم. ${altHint}
-أعد JSON فقط بهذا الشكل: {"options":[{"name":"اسم الوجبة","servingLabel":"وصف الحصة","calories":350,"protein":28,"carbs":30,"fat":10,"fiber":5,"mealType":"lunch"}]}`;
+أعد JSON فقط بهذا الشكل: {"options":[{"name":"اسم الوجبة","servingLabel":"وصف الحصة","calories":350,"protein":28,"carbs":30,"fat":10,"fiber":5,"sugar":0,"mealType":"lunch"}]}`;
       try {
         const res = await callGemini({
           parts: [{ text: prompt }],
@@ -5224,7 +5551,7 @@ async function callGemini({ parts, systemText = '', onStatus = null, temperature
         source: 'ai_text',
         servingLabel: o.servingLabel || 'حصة واحدة',
         portionPct: 100,
-        base: { calories: r0(o.calories), protein: r1(o.protein), carbs: r1(o.carbs), fat: r1(o.fat), fiber: r1(o.fiber) },
+        base: { calories: r0(o.calories), protein: r1(o.protein), carbs: r1(o.carbs), fat: r1(o.fat), fiber: r1(o.fiber), sugar: r1(o.sugar) },
         isFavorite: false,
         createdAt: Date.now()
       });
